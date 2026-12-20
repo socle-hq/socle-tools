@@ -5,8 +5,14 @@ import { DroppedNotice } from '@/components/dropped-notice'
 import { JobAnnouncer } from '@/components/job-announcer'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { UpdateDialog } from '@/components/update-dialog'
+import { QuitDialog } from '@/components/quit-dialog'
 import { api } from '@/lib/api/api'
-import { connectAppUpdateEvents, connectJobEvents, loadJobs } from '@/lib/api/bridge'
+import {
+  connectAppUpdateEvents,
+  connectJobEvents,
+  connectQuitWarningEvents,
+  loadJobs,
+} from '@/lib/api/bridge'
 import { findTool } from '@/lib/catalog'
 import { classifyDroppedFiles } from '@/lib/dropped-files'
 import { useFluent } from '@/lib/i18n/context'
@@ -85,10 +91,12 @@ export function AppShell() {
   useEffect(() => {
     const disconnectJobs = connectJobEvents()
     const disconnectUpdates = connectAppUpdateEvents()
+    const disconnectQuit = connectQuitWarningEvents()
     void loadJobs()
     return () => {
       disconnectJobs()
       disconnectUpdates()
+      disconnectQuit()
     }
   }, [])
 
@@ -219,6 +227,7 @@ export function AppShell() {
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <DroppedNotice toolId={activeToolId} />
       <UpdateDialog />
+      <QuitDialog />
     </TooltipProvider>
   )
 }

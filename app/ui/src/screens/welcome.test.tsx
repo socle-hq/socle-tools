@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
@@ -68,7 +68,7 @@ describe('criterion 1: a first launch plays the Socle animation and shows the lo
     renderApp('/')
 
     expect(await screen.findByRole('heading', { name: HEADLINE })).toBeTruthy()
-    expect(screen.getByRole('img', { name: 'Socle Tools' })).toBeTruthy()
+    expect(within(screen.getByRole('main')).getByRole('img', { name: 'Socle Tools' })).toBeTruthy()
     expect(
       screen.getByText(
         'Compress, convert and merge PDFs, images and videos. Free, open source, and yours to keep.',

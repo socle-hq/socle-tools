@@ -664,3 +664,13 @@ update-found = Version { $version } is available.
 error-update-check-failed = The update could not be checked. Check your connection, then try again.
 error-update-download-failed = The update could not be downloaded. Check your connection, then try again.
 error-update-signature-invalid = This update did not pass its security check and was refused. Nothing was installed.
+
+## JOB-16
+
+quit-title = Quit Socle Tools?
+quit-body = { $count ->
+    [one] { $count } job is still running or waiting. Quitting stops it; files already finished are kept.
+   *[other] { $count } jobs are still running or waiting. Quitting stops them; files already finished are kept.
+  }
+quit-keep-working = Keep working
+quit-anyway = Quit anyway

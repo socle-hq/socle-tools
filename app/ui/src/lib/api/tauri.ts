@@ -37,6 +37,7 @@ import type {
   JsRuntimeProgressEvent,
   JsRuntimeStatus,
   LinkAnalysis,
+  QuitWarningEvent,
   Settings,
   SettingsChanges,
   StartJobInput,
@@ -318,6 +319,10 @@ export function createTauriApi(fallback: AppApi): AppApi {
       }
     },
 
+    async quit_anyway(): Promise<void> {
+      await commands.quit_anyway()
+    },
+
     async pick_files(): Promise<string[]> {
       return commands.pick_files()
     },
@@ -443,6 +448,12 @@ export function createTauriApi(fallback: AppApi): AppApi {
           const onAvailable = handler as (event: AppUpdate) => void
           return attach('app-update-available', () =>
             events.app_update_available((payload) => onAvailable(toAppUpdate(payload))),
+          )
+        }
+        case 'quit-warning': {
+          const onWarning = handler as (event: QuitWarningEvent) => void
+          return attach('quit-warning', () =>
+            events.quit_warning((payload) => onWarning({ count: payload.count })),
           )
         }
         default:

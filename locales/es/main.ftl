@@ -664,3 +664,13 @@ update-found = La versión { $version } está disponible.
 error-update-check-failed = No se pudo comprobar la actualización. Comprueba tu conexión y vuelve a intentarlo.
 error-update-download-failed = No se pudo descargar la actualización. Comprueba tu conexión y vuelve a intentarlo.
 error-update-signature-invalid = Esta actualización no ha superado su comprobación de seguridad y se ha rechazado. No se ha instalado nada.
+
+## JOB-16
+
+quit-title = ¿Salir de Socle Tools?
+quit-body = { $count ->
+    [one] { $count } tarea sigue en curso o en espera. Salir la detendrá; los archivos ya terminados se conservan.
+   *[other] { $count } tareas siguen en curso o en espera. Salir las detendrá; los archivos ya terminados se conservan.
+  }
+quit-keep-working = Seguir trabajando
+quit-anyway = Salir de todos modos

@@ -124,7 +124,7 @@ What every feature relies on, delivered in 0.1:
 - **Home**: one place to start: a drop zone and a "What do you want to do?" field that understands everyday words, four common tasks as shortcuts, and "Browse all tools". Dropping files suggests the tools that fit their type. Every tool is also in the sidebar, by category.
 - **Navigation**: a collapsible sidebar (Home, Queue, the tool categories, Settings), a Back button on tool screens that names where it returns, and the command palette (Ctrl/Cmd+K).
 - **Tool screen**: the files, a few clear options with sensible defaults, the output folder, one action button.
-- **Task queue**: every job with progress, time left, cancel, and "show in folder" when done. Jobs keep running while the user moves to another tool.
+- **Task queue**: every job with progress, time left, cancel, and "show in folder" when done. Jobs keep running while the user moves to another tool. Quitting while jobs run or wait asks first, and Keep working is the default.
 - **Output**: new files next to the originals by default (`report-compressed.pdf`), or in a chosen folder. Never overwrite: a number is added if the name exists.
 - **Plain words everywhere**: errors say what went wrong and what to do, never a raw technical error; the interface never names internal tools (FFmpeg, yt-dlp, qpdf), which appear only in the licences and the logs.
 - **Settings**: language, output folder, theme (light, dark, system), storage (space used, with "Free up space" for everything not essential; user files are never touched), About with "Report a problem", modules (0.5), updates (0.2), statistics (0.6).

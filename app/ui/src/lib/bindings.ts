@@ -27,6 +27,7 @@ export const commands = {
   remove_job: (jobId: string) => invoke<null>('remove_job', { jobId }),
   clear_finished: () => invoke<null>('clear_finished'),
   reveal_in_folder: (path: string) => invoke<null>('reveal_in_folder', { path }),
+  quit_anyway: () => invoke<null>('quit_anyway'),
   analyze_link: (url: string) => invoke<DownloadInfo>('analyze_link', { url }),
   get_js_runtime: () => invoke<JsRuntimeStatus>('get_js_runtime'),
   install_js_runtime: () => invoke<JsRuntimeStatus>('install_js_runtime'),
@@ -47,6 +48,7 @@ export const events = {
   js_runtime_progress: (handler: (payload: JsRuntimeProgress) => void) => listen<JsRuntimeProgress>('js-runtime-progress', (event) => handler(event.payload)),
   app_update_progress: (handler: (payload: AppUpdateProgress) => void) => listen<AppUpdateProgress>('app-update-progress', (event) => handler(event.payload)),
   app_update_available: (handler: (payload: AppUpdate) => void) => listen<AppUpdate>('app-update-available', (event) => handler(event.payload)),
+  quit_warning: (handler: (payload: QuitWarning) => void) => listen<QuitWarning>('quit-warning', (event) => handler(event.payload)),
 };
 
 export const optionDefaults = {
@@ -310,6 +312,11 @@ quality?: number, };
  * How far an item is: a percentage from 0 to 100, or unknown when the tool cannot tell.
  */
 export type Progress = { "type": "percent", "value": number } | { "type": "unknown" } | { "type": "downloading", "value": { percent: number, speed_bps: number | null, eta_seconds: number | null, } } | { "type": "finishing" };
+
+/**
+ * Sent to the interface when a close or quit is held because jobs are still running or waiting.
+ */
+export type QuitWarning = { count: number, };
 
 export type ResizeOptions = { mode?: Mode, 
 /**
