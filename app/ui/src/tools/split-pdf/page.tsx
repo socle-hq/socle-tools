@@ -82,14 +82,16 @@ export function SplitPdfPage() {
             onChange={setMode}
           />
           {mode === 'pages' ? (
-            <TextField
-              id="split-pages"
-              label={t('pages-to-extract')}
-              value={range}
-              onChange={setRange}
-              hint={t('pages-hint')}
-              error={rangeError}
-            />
+            <div className="swap-in">
+              <TextField
+                id="split-pages"
+                label={t('pages-to-extract')}
+                value={range}
+                onChange={setRange}
+                hint={t('pages-hint')}
+                error={rangeError}
+              />
+            </div>
           ) : null}
           <OutputRow outputFolder={tool.outputFolder} onChoose={tool.chooseOutputFolder} />
           <JobStatus job={tool.job} onCancel={() => void tool.cancel()} onDismiss={tool.dismiss} />

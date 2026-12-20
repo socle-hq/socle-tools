@@ -69,6 +69,18 @@ body {
   translate: -3px 0;
 }
 
+/* What a selector swaps in fades up into place, as on the website. */
+.swap-in {
+  animation: swap-in var(--duration-swap-in) var(--ease-out);
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
 /* A menu drops in from its trigger, as on the website. */
 .menu-drop-in {
   animation: menu-drop-in var(--duration-pop-in) var(--ease-out);

@@ -362,7 +362,10 @@ export function DownloadVideoPage() {
                 />
               </div>
             ) : null}
-            <div className="flex flex-col overflow-hidden rounded-xl border border-border">
+            <div
+              key={kind}
+              className="swap-in flex flex-col overflow-hidden rounded-2xl border border-border"
+            >
               {shown.map((quality) => {
                 const checked = quality.id === selectedId
                 return (
