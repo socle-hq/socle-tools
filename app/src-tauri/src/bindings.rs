@@ -81,6 +81,7 @@ commands! {
     app_version::system_info() -> String;
     app_version::download_support_version() -> String;
     app_update::check_app_update() -> Option<AppUpdate>;
+    app_update::found_app_update() -> Option<AppUpdate>;
     app_update::download_app_update() -> ();
     app_update::install_app_update() -> ();
     clipboard::read_clipboard_text() -> String;

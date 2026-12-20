@@ -35,11 +35,23 @@ export async function loadJobs(client: AppApi = api): Promise<void> {
   useJobsStore.getState().mergeJobs(await client.list_jobs())
 }
 
-// Turns the scheduled check's result into the sidebar's quiet "Update available" line.
+// Turns the scheduled check's result into the sidebar's quiet "Update available" line. The event
+// is sent once, so an update found before this listener was attached is asked for as well.
 export function connectAppUpdateEvents(client: AppApi = api): () => void {
-  return client.subscribe('app-update-available', (update) => {
+  const disconnect = client.subscribe('app-update-available', (update) => {
     useAppUpdateStore.getState().announce(update)
   })
+  void client
+    .found_app_update()
+    .then((update) => {
+      if (update && !useAppUpdateStore.getState().update) {
+        useAppUpdateStore.getState().announce(update)
+      }
+    })
+    .catch((error: unknown) => {
+      console.error('found update not read', error)
+    })
+  return disconnect
 }
 
 // Turns the held-close event into the "Quit Socle Tools?" dialog (JOB-16).

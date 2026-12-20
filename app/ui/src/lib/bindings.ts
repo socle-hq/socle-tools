@@ -8,6 +8,7 @@ export const commands = {
   system_info: () => invoke<string>('system_info'),
   download_support_version: () => invoke<string>('download_support_version'),
   check_app_update: () => invoke<AppUpdate | null>('check_app_update'),
+  found_app_update: () => invoke<AppUpdate | null>('found_app_update'),
   download_app_update: () => invoke<null>('download_app_update'),
   install_app_update: () => invoke<null>('install_app_update'),
   read_clipboard_text: () => invoke<string>('read_clipboard_text'),
