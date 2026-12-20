@@ -58,17 +58,17 @@ export function fileNames(): string[] {
   return screen.getAllByTestId('file-row').map((row) => row.querySelector('b')?.textContent ?? '')
 }
 
+// Drags a row by its handle with the mouse, as on Windows: pointer events, rows 40 px tall.
 export function dragRow(from: number, to: number): void {
   const rows = screen.getAllByTestId('file-row')
-  const store = new Map<string, string>()
-  const dataTransfer = {
-    types: ['text/plain'],
-    files: [],
-    setData: (type: string, value: string) => store.set(type, value),
-    getData: (type: string) => store.get(type) ?? '',
-    effectAllowed: 'move',
+  rows.forEach((row, index) => {
+    row.getBoundingClientRect = () => new DOMRect(0, index * 40, 300, 40)
+  })
+  const handle = rows[from].querySelector('button')
+  if (!handle) {
+    throw new Error('the row has no move handle')
   }
-  fireEvent.dragStart(rows[from], { dataTransfer })
-  fireEvent.dragOver(rows[to], { dataTransfer })
-  fireEvent.drop(rows[to], { dataTransfer })
+  fireEvent.pointerDown(handle, { button: 0, clientY: from * 40 + 20 })
+  fireEvent.pointerMove(window, { clientY: to * 40 + 20 })
+  fireEvent.pointerUp(window, { clientY: to * 40 + 20 })
 }

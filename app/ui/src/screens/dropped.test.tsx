@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { api } from '@/lib/api/api'
 import { mockApi } from '@/lib/api/mock'
@@ -36,8 +36,8 @@ describe('START-04 criterion 1: three PDFs dropped on Home suggest PDF tools, an
 
     expect(await screen.findByRole('heading', { name: 'Merge PDF' })).toBeTruthy()
     expect(fileNames()).toEqual(['scan.pdf', 'report.pdf', 'invoice.pdf'])
-    const notice = await screen.findByRole('status')
-    expect(notice.textContent).toContain('3 files added to Merge PDF')
+    // Every file was added: the list shows them, no notice is needed.
+    expect(screen.queryByText(/added to Merge PDF/)).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'Back to Home' }))
     expect(await screen.findByRole('heading', { name: HOME_HEADING })).toBeTruthy()
@@ -190,8 +190,9 @@ describe('START-04: dropped files are delivered to a tool once', () => {
     await screen.findByRole('heading', { name: 'Compress PDF' })
 
     dropFiles('scan.pdf', 'report.pdf')
-    await screen.findByRole('status')
-    expect(fileNames()).toEqual(['scan.pdf', 'report.pdf'])
+    await waitFor(() => {
+      expect(fileNames()).toEqual(['scan.pdf', 'report.pdf'])
+    })
     first.unmount()
 
     renderApp('/tools/pdf/compress-pdf')

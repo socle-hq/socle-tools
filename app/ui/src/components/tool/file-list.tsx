@@ -1,5 +1,5 @@
 import { File, FileImage, FileText, GripVertical, Plus, X } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { FileKind } from '@/lib/api/api'
 import { useFluent } from '@/lib/i18n/context'
 import { cn } from '@/lib/cn'
@@ -36,14 +36,40 @@ export function FileList({
   const [over, setOver] = useState<number | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const moveHintId = useId()
+  const rows = useRef<Array<HTMLDivElement | null>>([])
 
-  function moveTo(from: number, index: number): void {
-    if (onMove && Number.isInteger(from) && from !== index) {
-      onMove(from, index)
+  // Reordering follows the pointer, not HTML5 drag and drop: Tauri's file drop turns the
+  // webview's HTML5 drag events off on Windows (PDF-01, ARCHITECTURE §7.2).
+  useEffect(() => {
+    if (dragging === null || !onMove) {
+      return
     }
-    setDragging(null)
-    setOver(null)
-  }
+    const from = dragging
+    let target = from
+    const follow = (event: PointerEvent) => {
+      target = rowAt(rows.current, event.clientY, target)
+      setOver(target)
+    }
+    const drop = () => {
+      if (target !== from) {
+        onMove(from, target)
+      }
+      setDragging(null)
+      setOver(null)
+    }
+    const cancel = () => {
+      setDragging(null)
+      setOver(null)
+    }
+    window.addEventListener('pointermove', follow)
+    window.addEventListener('pointerup', drop)
+    window.addEventListener('pointercancel', cancel)
+    return () => {
+      window.removeEventListener('pointermove', follow)
+      window.removeEventListener('pointerup', drop)
+      window.removeEventListener('pointercancel', cancel)
+    }
+  }, [dragging, onMove])
 
   function moveWithKeyboard(from: number, to: number): void {
     const moved = files[from]
@@ -74,34 +100,13 @@ export function FileList({
             return (
               <div
                 key={file.path}
+                ref={(element) => {
+                  rows.current[index] = element
+                }}
                 data-testid="file-row"
-                draggable={Boolean(onMove)}
-                onDragStart={(event) => {
-                  setDragging(index)
-                  event.dataTransfer.setData('text/plain', String(index))
-                  event.dataTransfer.effectAllowed = 'move'
-                }}
-                onDragOver={(event) => {
-                  if (!onMove) {
-                    return
-                  }
-                  event.preventDefault()
-                  setOver(index)
-                }}
-                onDragLeave={() => {
-                  setOver((current) => (current === index ? null : current))
-                }}
-                onDrop={(event) => {
-                  event.preventDefault()
-                  const from = Number(event.dataTransfer.getData('text/plain'))
-                  moveTo(from, index)
-                }}
-                onDragEnd={() => {
-                  setDragging(null)
-                  setOver(null)
-                }}
                 className={cn(
                   'flex items-center gap-3 border-t border-border py-2.5 first:border-t-0',
+                  dragging === index && 'opacity-60',
                   over === index && dragging !== index && 'bg-accent',
                 )}
               >
@@ -111,6 +116,14 @@ export function FileList({
                     aria-label={t('move-file', { name: fileName(file.path) })}
                     aria-describedby={moveHintId}
                     aria-keyshortcuts="ArrowUp ArrowDown"
+                    onPointerDown={(event) => {
+                      if (event.button !== 0) {
+                        return
+                      }
+                      event.preventDefault()
+                      setDragging(index)
+                      setOver(index)
+                    }}
                     onKeyDown={(event) => {
                       if (event.key === 'ArrowUp' && index > 0) {
                         event.preventDefault()
@@ -121,7 +134,7 @@ export function FileList({
                         moveWithKeyboard(index, index + 1)
                       }
                     }}
-                    className="cursor-grab rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="cursor-grab touch-none rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
                   >
                     <GripVertical className="size-4" aria-hidden />
                   </button>
@@ -170,4 +183,19 @@ export function FileList({
       </div>
     </div>
   )
+}
+
+/** The row under the pointer; above the first row or below the last, the nearest end. */
+function rowAt(rows: ReadonlyArray<HTMLElement | null>, y: number, fallback: number): number {
+  let index = fallback
+  rows.forEach((row, rowIndex) => {
+    if (!row) {
+      return
+    }
+    const box = row.getBoundingClientRect()
+    if (y >= box.top) {
+      index = rowIndex
+    }
+  })
+  return index
 }

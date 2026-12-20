@@ -74,7 +74,7 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
         <span
           aria-hidden
           className={cn(
-            'absolute top-0 left-0 -z-10 rounded-[calc(var(--radius-lg)-4px)] bg-primary-soft',
+            'absolute top-0 left-0 -z-10 rounded-md bg-primary-soft',
             sliding &&
               'transition-[transform,width,height] duration-(--duration-slide) ease-out motion-reduce:transition-none',
           )}

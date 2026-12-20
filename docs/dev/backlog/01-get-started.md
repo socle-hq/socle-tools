@@ -71,7 +71,7 @@ As a user, I drop files anywhere in the window and see the tools that fit them, 
 - Given I drop three PDFs on Home, when they are classified, then PDF tools are suggested and choosing one opens it with the three files.
 - Given I drop a mix of images and videos, when they are classified, then tools for each kind are suggested with the number of files concerned.
 - Given I drop a file no tool supports, when it is classified, then a message says which kinds of files are supported.
-- Given a tool screen is open, when I drop files on it, then compatible files are added and incompatible ones are listed as skipped.
+- Given a tool screen is open, when I drop files on it, then compatible files are added and incompatible ones are listed as skipped in a notice; when every file was added, no notice appears, the list shows them.
 
 Refs: PLAN §5 · ARCHITECTURE §7.2
 

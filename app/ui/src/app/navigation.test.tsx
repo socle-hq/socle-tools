@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mockApi } from '@/lib/api/mock'
 import { renderApp, resetStores } from '@/test/render-app'
@@ -91,8 +91,9 @@ describe('START-13 criterion 3: a tool keeps the same Back as its state changes'
     await openMergePdfFrom('/tools/pdf')
 
     dropFiles('scan.pdf', 'report.pdf')
-    await screen.findByRole('status')
-    expect(fileNames()).toEqual(['scan.pdf', 'report.pdf'])
+    await waitFor(() => {
+      expect(fileNames()).toEqual(['scan.pdf', 'report.pdf'])
+    })
 
     expect(screen.getByRole('button', { name: 'Back to PDF' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Back to PDF' }))
