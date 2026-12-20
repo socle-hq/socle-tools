@@ -134,13 +134,19 @@ export function SelectMenu<T extends string>({
       >
         {TriggerIcon ? <TriggerIcon className="size-4" aria-hidden /> : null}
         {iconOnly ? null : <span>{options[selectedIndex].label}</span>}
-        <ChevronDown className="size-4 text-muted-foreground" aria-hidden />
+        <ChevronDown
+          className={cn(
+            'size-4 text-muted-foreground transition-transform duration-(--duration-pop-in) ease-out motion-reduce:transition-none',
+            open && 'rotate-180',
+          )}
+          aria-hidden
+        />
       </button>
 
       {open ? (
         <div
           className={cn(
-            'absolute top-[calc(100%+6px)] z-30 min-w-[180px] rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg',
+            'menu-drop-in absolute top-[calc(100%+6px)] z-30 min-w-[180px] rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg',
             align === 'end' ? 'end-0' : 'start-0',
           )}
         >
@@ -171,11 +177,14 @@ export function SelectMenu<T extends string>({
                     setActive(index)
                   }}
                   className={cn(
-                    'flex cursor-default items-center gap-2.5 rounded-sm px-2.5 py-[7px]',
-                    index === active && 'bg-accent',
+                    'flex cursor-default items-center gap-2.5 rounded-sm px-2.5 py-[9px]',
+                    selected && 'bg-primary-soft text-primary-soft-foreground',
+                    index === active && !selected && 'bg-accent',
                   )}
                 >
-                  {OptionIcon ? <OptionIcon className="size-4 text-muted-foreground" aria-hidden /> : null}
+                  {OptionIcon ? (
+                    <OptionIcon className={cn('size-4', !selected && 'text-muted-foreground')} aria-hidden />
+                  ) : null}
                   <span className="font-medium whitespace-nowrap">{option.label}</span>
                   <Check
                     className={cn('ms-auto size-4 text-primary', !selected && 'opacity-0')}

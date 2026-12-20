@@ -23,6 +23,18 @@ body {
   grid-template-columns: 64px minmax(0, 1fr);
 }
 
+/* A menu drops in from its trigger, as on the website. */
+.menu-drop-in {
+  animation: menu-drop-in var(--duration-pop-in) var(--ease-out);
+}
+
+@keyframes menu-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
 /* The queue shows a moving bar when a tool cannot say how far it is (ARCHITECTURE §5.3). */
 .queue-progress-indeterminate {
   animation: queue-progress-indeterminate 1.4s var(--ease-in-out) infinite;
