@@ -333,6 +333,7 @@ The runner reports a percentage that only grows, 100 once the tool has finished,
 | Behaviour | **Radix** primitives (under shadcn/ui): keyboard, focus, positioning, screen readers, `DirectionProvider` for right to left |
 | Styling | **Tailwind CSS v4**, with the Socle design tokens as CSS variables (`--primary`, `--accent`, `--radius`…), light and dark |
 | Motion | **Motion** (formerly Framer Motion) for short transitions: panels, queue items, results |
+| Motion values | The website's: tokens in `socle.css` (`--ease-out` for arrivals, `--ease-in` for departures, `--duration-press`, `-slide`, `-pop-in`, `-pop-out`, `-swap-in`); shared classes in `styles.css` (`.link`, `.menu-drop-in`, `.swap-in`); nothing moves with reduced motion |
 | Notifications | **Sonner** (in shadcn/ui) |
 | Command palette | **cmdk** (in shadcn/ui): Ctrl/Cmd+K to find a tool by typing |
 | Icons | **Lucide** (ISC licence), imported one by one |

@@ -94,7 +94,7 @@ export function HomeScreen() {
         {t('home-looking-for')}{' '}
         <Link
           to="/tools"
-          className="rounded-sm font-semibold text-foreground underline decoration-muted-foreground underline-offset-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+          className="link rounded-sm font-semibold text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           {t('home-browse-all')}
         </Link>

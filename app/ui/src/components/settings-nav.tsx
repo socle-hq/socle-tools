@@ -4,8 +4,11 @@ import { useFluent } from '@/lib/i18n/context'
 
 function navClass(active: boolean): string {
   return cn(
-    'rounded-sm px-2.5 py-2 text-start font-medium text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-    active && 'bg-surface text-foreground shadow-[0_0_0_1px_var(--border)]',
+    'rounded-sm px-2.5 py-2 text-start font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+    // The current section in soft Pine, like the picked tab and the checked menu option.
+    active
+      ? 'bg-primary-soft font-semibold text-primary-soft-foreground'
+      : 'text-muted-foreground hover:bg-accent hover:text-foreground',
   )
 }
 

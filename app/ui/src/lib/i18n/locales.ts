@@ -18,7 +18,7 @@ export const LOCALES: Record<LocaleCode, LocaleDefinition> = {
   es: { name: 'Español', direction: 'ltr', source: esSource },
   fr: { name: 'Français', direction: 'ltr', source: frSource },
   id: { name: 'Bahasa Indonesia', direction: 'ltr', source: idSource },
-  'pt-BR': { name: 'Português (Brasil)', direction: 'ltr', source: ptBrSource },
+  'pt-BR': { name: 'Português', direction: 'ltr', source: ptBrSource },
 }
 
 export const DEFAULT_LOCALE: LocaleCode = 'en'

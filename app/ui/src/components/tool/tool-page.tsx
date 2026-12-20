@@ -23,7 +23,7 @@ export function Panel({ title, badge, className, children }: PanelProps) {
   return (
     <section
       className={cn(
-        'flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-surface p-5 shadow-sm',
+        'flex min-w-0 flex-col gap-4 rounded-2xl bg-surface p-5 shadow-[0_0_0_1px_var(--border)]',
         className,
       )}
     >

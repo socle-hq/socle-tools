@@ -10,7 +10,7 @@ export function EmailReportLink({ error, className }: { error?: string; classNam
       {t('report-email-prompt')}{' '}
       <button
         type="button"
-        className="rounded-sm underline underline-offset-3 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="link rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         onClick={() => {
           void openEmailReport(t, error)
         }}

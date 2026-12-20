@@ -35,7 +35,7 @@ describe('PDF-05 turn images into a PDF', () => {
     ])
   })
 
-  it('PDF-05 criterion 2: the photos reorder with Move up and Move down', async () => {
+  it('PDF-05 criterion 2: the photos reorder by dragging with the mouse and with Move up and Move down', async () => {
     openTool('pdf', 'images-pdf')
     await addImages()
     expect(fileNames().slice(0, 3)).toEqual(['IMG_4012.HEIC', 'IMG_4013.HEIC', 'IMG_4015.HEIC'])

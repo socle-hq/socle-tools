@@ -205,7 +205,7 @@ English is the source language. French, Spanish, Portuguese (Brazil) and Indones
 | --- | --- | --- |
 | en | English | Source, always complete |
 | fr | French | Reviewed by the team, from 0.1 |
-| es, pt-BR, id | Spanish, Portuguese (Brazil), Indonesian | From 0.1; drafted by AI, to be read by a native speaker. `pt-BR` also serves other Portuguese systems; neutral Spanish for every region |
+| es, pt-BR, id | Spanish, Portuguese (Brazil), Indonesian | From 0.1; drafted by AI, to be read by a native speaker. `pt-BR` also serves other Portuguese systems and is listed as "Português", as on the website; neutral Spanish for every region |
 | de, it, nl, pl, ru, uk, tr, vi | German, Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Vietnamese | German: longer texts, layout tested. Polish, Russian: complex plurals. |
 | ar | Arabic | Right to left |
 | hi | Hindi | Noto Devanagari font |

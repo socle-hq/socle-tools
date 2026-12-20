@@ -222,14 +222,14 @@ export function Sidebar({ inert = false }: { inert?: boolean }) {
               type="button"
               onClick={openUpdateDialog}
               className={cn(
-                'mb-1.5 flex h-9 w-full items-center gap-2 rounded-md text-start text-sm font-bold whitespace-nowrap text-sidebar-foreground transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar',
+                'mb-1.5 flex h-9 w-full items-center gap-2.5 rounded-md text-start text-sm font-bold whitespace-nowrap text-sidebar-foreground transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar',
                 collapsed
                   ? 'justify-center hover:bg-sidebar-active'
-                  : 'bg-sidebar-border ps-1.5 pe-2 ring-1 ring-sidebar-border ring-inset hover:bg-sidebar-active',
+                  : 'bg-sidebar-border ps-2 pe-2 ring-1 ring-sidebar-border ring-inset hover:bg-sidebar-active',
               )}
             >
-              <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-sidebar-foreground text-sidebar">
-                <ArrowDown className="size-3.5" strokeWidth={2.6} aria-hidden />
+              <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-sidebar-foreground text-sidebar">
+                <ArrowDown className="size-3" strokeWidth={2.6} aria-hidden />
               </span>
               <span className={cn('truncate', collapsed && 'sr-only')}>{t('update-action')}</span>
               <span
