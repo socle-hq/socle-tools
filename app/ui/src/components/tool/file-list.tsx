@@ -108,9 +108,20 @@ export function FileList({
                   rows.current[index] = element
                 }}
                 data-testid="file-row"
+                onPointerDown={(event) => {
+                  // The whole row can be picked up; its Remove button keeps its click.
+                  if (!onMove || event.button !== 0 || (event.target as Element).closest('[data-remove]')) {
+                    return
+                  }
+                  event.preventDefault()
+                  const height = rows.current[index]?.offsetHeight ?? 0
+                  setDrag({ from: index, startY: event.clientY, height, offset: 0, target: index })
+                }}
                 style={drag ? { transform: `translateY(${rowShift(drag, index)}px)` } : undefined}
                 className={cn(
                   'flex items-center gap-3 border-t border-border bg-surface py-2.5 first:border-t-0',
+                  onMove && 'cursor-grab touch-none select-none',
+                  drag?.from === index && 'cursor-grabbing',
                   drag?.from === index && 'relative z-10 rounded-md shadow-lg',
                   drag &&
                     drag.from !== index &&
@@ -123,14 +134,6 @@ export function FileList({
                     aria-label={t('move-file', { name: fileName(file.path) })}
                     aria-describedby={moveHintId}
                     aria-keyshortcuts="ArrowUp ArrowDown"
-                    onPointerDown={(event) => {
-                      if (event.button !== 0) {
-                        return
-                      }
-                      event.preventDefault()
-                      const height = rows.current[index]?.offsetHeight ?? 0
-                      setDrag({ from: index, startY: event.clientY, height, offset: 0, target: index })
-                    }}
                     onKeyDown={(event) => {
                       if (event.key === 'ArrowUp' && index > 0) {
                         event.preventDefault()
@@ -159,11 +162,12 @@ export function FileList({
                 </div>
                 <button
                   type="button"
+                  data-remove
                   aria-label={t('remove-file', { name: fileName(file.path) })}
                   onClick={() => {
                     onRemove(file.path)
                   }}
-                  className="rounded-sm p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="cursor-pointer rounded-sm p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <X className="size-4" aria-hidden />
                 </button>
