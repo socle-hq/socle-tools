@@ -20,6 +20,7 @@ const SCRIPT_TEST_FILES = [
   'scripts/update-sidecar-manifest.test.js',
   'scripts/component-manifest.test.js',
   'scripts/updater-manifest.test.js',
+  'scripts/release-notes.test.js',
 ]
 
 const GROUPS = [
