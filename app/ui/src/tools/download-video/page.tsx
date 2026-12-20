@@ -370,7 +370,7 @@ export function DownloadVideoPage() {
                     key={quality.id}
                     className={cn(
                       'flex items-center gap-3 border-t border-border px-3.5 py-[11px] transition-colors first:border-t-0 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring',
-                      checked ? 'bg-primary/6' : 'hover:bg-accent',
+                      checked ? 'bg-primary-soft' : 'hover:bg-accent',
                     )}
                   >
                     <input

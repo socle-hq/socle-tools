@@ -256,7 +256,7 @@ function FailureAlert({
 }) {
   const { t } = useFluent()
   return (
-    <div className="col-span-3 col-start-3 flex flex-col gap-3 rounded-md bg-destructive/6 px-4 py-3.5 ring-1 ring-destructive/25 ring-inset">
+    <div className="col-span-3 col-start-3 flex flex-col gap-3 rounded-md bg-destructive/10 px-4 py-3.5 ring-1 ring-destructive/25 ring-inset">
       <p className="text-base leading-normal text-foreground">{describeError(error, t, name)}</p>
       <div className="flex flex-wrap items-center gap-3">
         {canRetry ? (

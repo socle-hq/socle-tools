@@ -223,7 +223,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .radio-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .radio-card{padding:14px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--surface);transition:border-color var(--duration-fast),box-shadow var(--duration-fast)}
 .radio-card b{display:block;font-weight:600} .radio-card span{font-size:var(--text-sm);color:var(--muted-foreground)}
-.radio-card.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.radio-card.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary);background:var(--primary-soft)}
 
 /* Slider */
 .slider{position:relative;height:20px;display:flex;align-items:center}
@@ -397,8 +397,8 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 
 /* Tool screen */
 .tool-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--space-5);align-items:start}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:20px;display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
-.settings .panel{border:0;border-radius:var(--radius-2xl);box-shadow:0 0 0 1px var(--border)}
+.panel{background:var(--surface);border:0;border-radius:var(--radius-2xl);box-shadow:0 0 0 1px var(--border);padding:20px;display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+
 .panel h2{margin:0;font-size:var(--text-base);font-weight:600;display:flex;align-items:center;gap:var(--space-2)}
 .panel h2 .badge{margin-left:auto}
 .files{display:flex;flex-direction:column}
@@ -444,7 +444,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .qopt.on .dot-r{border-color:var(--primary)}
 .qopt.on .dot-r::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--primary)}
 .qopt:has(input:focus-visible){outline:2px solid var(--ring);outline-offset:-2px}
-.qopt.on{background:color-mix(in srgb,var(--primary) 6%,transparent)}
+.qopt.on{background:var(--primary-soft)}
 .qname{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}
 .qname b{font-weight:600}.qname span{font-size:var(--text-sm);color:var(--muted-foreground)}
 .qtag{font-size:var(--text-sm);color:var(--muted-foreground)}
@@ -537,7 +537,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mode{border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;background:var(--surface);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:var(--space-1)}
 .mode b{font-weight:600}.mode span{font-size:var(--text-sm);color:var(--muted-foreground)}
-.mode.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.mode.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary);background:var(--primary-soft)}
 .plist{display:flex;flex-direction:column;border-top:1px solid var(--border)}
 .prow{display:flex;align-items:center;gap:var(--space-3);padding:12px 0;border-bottom:1px solid var(--border)}
 .prow .icon{color:var(--muted-foreground)}
@@ -757,7 +757,7 @@ button.qtitle:focus-visible{outline:2px solid var(--ring);outline-offset:2px;bor
 .qins>.qin{display:flex;align-items:center;gap:12px}
 .qins .qsrc{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qins .qsz{margin-left:auto}
-.qalert{border-radius:var(--radius-md);background:color-mix(in srgb,var(--destructive) 6%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--destructive) 24%,transparent);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.qalert{border-radius:var(--radius-md);background:color-mix(in srgb,var(--destructive) 10%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--destructive) 24%,transparent);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .qalert p{margin:0;line-height:1.5;color:var(--foreground)}
 .qalert .qarow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .qlink{font:500 var(--text-sm) var(--font-sans);color:var(--muted-foreground);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
