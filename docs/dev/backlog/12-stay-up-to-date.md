@@ -13,7 +13,7 @@ Goal: updates are small, never forced, resumable and verified, even on slow or e
 | UPD-06 | Import an update from a USB key | 0.2 |
 | UPD-07 | Install only signed updates | 0.1 |
 | UPD-08 | Download from a mirror when the main server fails | 0.2 |
-| UPD-09 | See what is new in a version | 0.2 |
+| UPD-09 | See what is new in a version | 0.1 |
 
 ---
 
@@ -98,13 +98,13 @@ _Acceptance criteria are written when this version starts._
 Refs: ARCHITECTURE §10.2
 
 ### UPD-09 See what is new in a version
-Release: 0.2 · Persona: everyone · Status: todo · Depends on: UPD-01
+Release: 0.1 · Persona: everyone · Status: done · Depends on: UPD-01
 
 As a user, I open what is new in a version from the app, in plain words and in my language where it is translated, so that I know what the update brings before and after installing it.
 
-- Given an update is announced, when I open its dialog, then a "See what's new" link opens the version's section of the What's new page on the Socle website in my browser; the app itself downloads nothing for it.
-- Given Settings → About, when I look at the version, then the same link opens the section of the installed version.
-- Given the website has no What's new page yet, when I follow the link, then it opens the version's release page on GitHub instead (one address in the app to change).
+- Given an update is announced, when I open its dialog, then a "See what's new" link opens what is new in that version in my browser; the app itself downloads nothing for it.
+- Given Settings → About, when I look at the version, then the same link opens what is new in the installed version.
+- Given the website has no What's new page yet, when I follow the link, then it opens the version's release page on GitHub, which starts with that version's notes; when the website has the page, only `whatsNewUrl` in `app/ui/src/lib/report.ts` changes.
 
 The text is written once, in `CHANGELOG.md` (New, Improved, Fixed, for users); the release page and the website show it. The website page is built from that file by the website repository.
 

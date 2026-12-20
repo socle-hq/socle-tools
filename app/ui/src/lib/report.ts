@@ -7,6 +7,11 @@ export const REPOSITORY_URL = 'https://github.com/socle-hq/socle-tools'
 /** The download page a Linux install that cannot update itself opens (UPD-07). */
 export const RELEASES_URL = `${REPOSITORY_URL}/releases/latest`
 
+/** What is new in a version: its release page, which opens with that version's notes (UPD-09). */
+export function whatsNewUrl(version: string): string {
+  return `${REPOSITORY_URL}/releases/tag/v${version}`
+}
+
 /** The URL of a new issue from the bug report template, prefilled with the version, the system
  * and, from an error, its code. It never carries a file name, a path or any file content. */
 export function reportUrl(options: { version: string; system: string; error?: string }): string {

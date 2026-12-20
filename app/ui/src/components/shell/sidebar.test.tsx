@@ -75,3 +75,18 @@ describe('UPD-01: an update found before the window listened is not lost', () =>
     spy.mockRestore()
   })
 })
+
+describe('UPD-09: see what is new in a version', () => {
+  it('UPD-09 criterion 1: the update dialog links to what is new in the announced version', async () => {
+    const open = vi.spyOn(api, 'open_external').mockResolvedValue(undefined)
+    resetStores()
+    await announceUpdate()
+    renderApp('/')
+
+    fireEvent.click(await screen.findByRole('button', { name: UPDATE_ROW }))
+    fireEvent.click(await screen.findByRole('button', { name: 'See what’s new' }))
+
+    expect(open).toHaveBeenCalledWith('https://github.com/socle-hq/socle-tools/releases/tag/v0.2.0')
+    open.mockRestore()
+  })
+})

@@ -659,6 +659,8 @@ update-ready = La mise à jour est prête.
 update-restart = Redémarrer pour mettre à jour
 update-retry = Réessayer
 update-manual = Ouvrir la page de téléchargement
+# Opens the release page of a version, with what is new in it (UPD-09).
+whats-new = Voir les nouveautés
 update-check = Vérifier les mises à jour
 update-checking = Vérification…
 update-see = Voir

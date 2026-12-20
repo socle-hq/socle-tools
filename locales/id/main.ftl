@@ -656,6 +656,8 @@ update-ready = Pembaruan sudah siap.
 update-restart = Mulai ulang untuk memperbarui
 update-retry = Coba lagi
 update-manual = Buka halaman unduhan
+# Opens the release page of a version, with what is new in it (UPD-09).
+whats-new = Lihat yang baru
 update-check = Periksa pembaruan
 update-checking = Memeriksa…
 update-see = Lihat
