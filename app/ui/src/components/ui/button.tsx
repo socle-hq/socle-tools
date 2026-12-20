@@ -9,8 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-foreground shadow-sm hover:bg-primary-hover',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary-hover',
+        primary: 'bg-primary text-primary-foreground shadow-(--shadow-primary) hover:bg-primary-hover',
         outline: 'border border-border bg-surface text-foreground shadow-sm hover:bg-muted',
         ghost: 'text-foreground hover:bg-accent',
         // Outlined with red text: a dialog keeps one filled button, its safe default.

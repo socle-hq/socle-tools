@@ -185,6 +185,8 @@
   --sidebar-border: rgba(255, 255, 255, 0.08);
   --logo-block: var(--pine-700);
   --shadow-sm: 0 1px 2px rgba(13, 17, 16, 0.06);
+  /* The primary button: the small shadow and a thin light edge on top, as on the website. */
+  --shadow-primary: var(--shadow-sm), inset 0 1px 0 rgb(255 255 255 / 0.12);
   --shadow-md: 0 1px 2px rgba(13, 17, 16, 0.05), 0 4px 12px rgba(13, 17, 16, 0.06);
   --shadow-lg: 0 2px 4px rgba(13, 17, 16, 0.04), 0 12px 32px rgba(13, 17, 16, 0.1);
   --shadow-xl: 0 4px 8px rgba(13, 17, 16, 0.05), 0 24px 64px rgba(13, 17, 16, 0.16);
