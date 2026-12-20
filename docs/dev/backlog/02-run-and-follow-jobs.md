@@ -208,7 +208,7 @@ Release: 0.1 · Persona: everyone · Status: done · Depends on: JOB-01, JOB-02
 
 As a user, I am asked before Socle Tools quits while jobs are running or waiting, so that I never stop work by closing the window without thinking.
 
-- Given jobs running or waiting, when I close the window or quit (the window's close button, the app menu, Cmd+Q on a Mac, Alt+F4 elsewhere), then a dialog says how many jobs are still running or waiting and that quitting stops them, with two buttons: Keep working, the default, and Quit anyway, a destructive (red) button because it stops the jobs. Keep working, Esc and the dialog's close button close the dialog and change nothing.
+- Given jobs running or waiting, when I close the window or quit (the window's close button, the app menu, Cmd+Q on a Mac, Alt+F4 elsewhere), then a dialog says how many jobs are still running or waiting and that quitting stops them, with two buttons: Keep working, the default and the only filled button, and Quit anyway, an outlined button with red text because it stops the jobs. Keep working, Esc and the dialog's close button close the dialog and change nothing.
 - Given the dialog, when I press Quit anyway, then every running and waiting job is cancelled the way Cancel does (JOB-02) and the app quits: files already finished are kept, no partial file remains and originals are never touched.
 - Given no job running or waiting, when I close the window or quit, then the app quits at once, with no dialog.
 - Given any language in `locales/`, when the dialog shows, then its texts are in that language, in plain words.

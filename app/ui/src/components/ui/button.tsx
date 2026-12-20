@@ -13,7 +13,9 @@ const buttonVariants = cva(
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary-hover',
         outline: 'border border-border bg-surface text-foreground shadow-sm hover:bg-muted',
         ghost: 'text-foreground hover:bg-accent',
-        destructive: 'bg-destructive text-destructive-foreground',
+        // Outlined with red text: a dialog keeps one filled button, its safe default.
+        destructive:
+          'border border-border bg-surface text-destructive-text shadow-sm hover:bg-destructive/10',
       },
       size: {
         sm: 'h-8 rounded-sm px-3 text-sm',
