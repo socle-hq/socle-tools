@@ -28,7 +28,7 @@ describe('About', () => {
     await screen.findByText('Version 0.1.0')
     fireEvent.click(screen.getByRole('button', { name: 'See what’s new' }))
 
-    expect(open).toHaveBeenCalledWith('https://github.com/socle-hq/socle-tools/releases/tag/v0.1.0')
+    expect(open).toHaveBeenCalledWith('https://socle.heyramzy.com/whats-new/#0.1.0')
     open.mockRestore()
   })
 

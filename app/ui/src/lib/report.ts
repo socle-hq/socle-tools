@@ -1,3 +1,4 @@
+import type { LocaleCode } from './i18n/locales'
 import { api } from './api/api'
 import type { Translator } from './i18n/messages'
 
@@ -7,9 +8,20 @@ export const REPOSITORY_URL = 'https://github.com/socle-hq/socle-tools'
 /** The download page a Linux install that cannot update itself opens (UPD-07). */
 export const RELEASES_URL = `${REPOSITORY_URL}/releases/latest`
 
-/** What is new in a version: its release page, which opens with that version's notes (UPD-09). */
-export function whatsNewUrl(version: string): string {
-  return `${REPOSITORY_URL}/releases/tag/v${version}`
+const WEBSITE_URL = 'https://socle.heyramzy.com'
+
+// The website's folder for each app language (the site writes Brazilian Portuguese as pt-br).
+const WEBSITE_LANGUAGE_PATHS: Record<LocaleCode, string> = {
+  en: '/',
+  es: '/es/',
+  fr: '/fr/',
+  id: '/id/',
+  'pt-BR': '/pt-br/',
+}
+
+/** What is new in a version, on the website's What's new page in the app's language (UPD-09). */
+export function whatsNewUrl(version: string, locale: LocaleCode): string {
+  return `${WEBSITE_URL}${WEBSITE_LANGUAGE_PATHS[locale]}whats-new/#${version}`
 }
 
 /** The URL of a new issue from the bug report template, prefilled with the version, the system

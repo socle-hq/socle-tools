@@ -27,7 +27,7 @@ const LINK =
   'link inline-flex items-center gap-1 rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
 export function AboutScreen() {
-  const { t } = useFluent()
+  const { t, locale } = useFluent()
   const lockup = useResolvedTheme() === 'dark' ? lockupReversed : lockupColour
   const [licenceError, setLicenceError] = useState<string | null>(null)
   const [version, setVersion] = useState<string | null>(null)
@@ -119,7 +119,7 @@ export function AboutScreen() {
                 <button
                   type="button"
                   className={cn(LINK, 'text-sm text-muted-foreground')}
-                  onClick={() => void api.open_external(whatsNewUrl(version))}
+                  onClick={() => void api.open_external(whatsNewUrl(version, locale))}
                 >
                   {t('whats-new')}
                   <ArrowUpRight className="link-out size-3.5" aria-hidden />

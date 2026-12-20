@@ -104,7 +104,7 @@ As a user, I open what is new in a version from the app, in plain words and in m
 
 - Given an update is announced, when I open its dialog, then a "See what's new" link opens what is new in that version in my browser; the app itself downloads nothing for it.
 - Given Settings → About, when I look at the version, then the same link opens what is new in the installed version.
-- Given the website has no What's new page yet, when I follow the link, then it opens the version's release page on GitHub, which starts with that version's notes; when the website has the page, only `whatsNewUrl` in `app/ui/src/lib/report.ts` changes.
+- Given the app in French (or any of its languages), when I follow the link, then the website page opens in that language at that version (`/fr/whats-new/#0.2.0`); a version not yet translated shows in English there.
 
 The text is written once, in `CHANGELOG.md` (New, Improved, Fixed, for users); the release page and the website show it. The website page is built from that file by the website repository.
 

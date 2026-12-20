@@ -86,7 +86,7 @@ describe('UPD-09: see what is new in a version', () => {
     fireEvent.click(await screen.findByRole('button', { name: UPDATE_ROW }))
     fireEvent.click(await screen.findByRole('button', { name: 'See what’s new' }))
 
-    expect(open).toHaveBeenCalledWith('https://github.com/socle-hq/socle-tools/releases/tag/v0.2.0')
+    expect(open).toHaveBeenCalledWith('https://socle.heyramzy.com/whats-new/#0.2.0')
     open.mockRestore()
   })
 })
