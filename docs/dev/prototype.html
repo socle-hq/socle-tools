@@ -602,7 +602,7 @@ details.panel>.inner{padding:4px 20px 20px;display:flex;flex-direction:column;ga
 .settings{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px}
 .snav{display:flex;flex-direction:column;gap:2px}
 .snav button{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:var(--radius-sm);color:var(--muted-foreground);font-weight:500}
-.snav button.on{background:var(--surface);color:var(--foreground);box-shadow:0 0 0 1px var(--border)}
+.snav button:hover:not(.on){background:var(--accent);color:var(--foreground)}.snav button.on{background:var(--primary-soft);color:var(--primary-soft-foreground);font-weight:600}
 .srow{display:flex;align-items:center;gap:var(--space-4);padding:16px 0;border-top:1px solid var(--border)}
 .srow:first-of-type{border-top:0}
 .srow .t{flex:1;min-width:0}.srow .t b{display:block;font-weight:600}.srow .t span{font-size:var(--text-sm);color:var(--muted-foreground)}
