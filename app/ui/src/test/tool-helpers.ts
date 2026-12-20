@@ -61,8 +61,8 @@ export function fileNames(): string[] {
 // Drags a row by its handle with the mouse, as on Windows: pointer events, rows 40 px tall.
 export function dragRow(from: number, to: number): void {
   const rows = screen.getAllByTestId('file-row')
-  rows.forEach((row, index) => {
-    row.getBoundingClientRect = () => new DOMRect(0, index * 40, 300, 40)
+  rows.forEach((row) => {
+    Object.defineProperty(row, 'offsetHeight', { configurable: true, value: 40 })
   })
   const handle = rows[from].querySelector('button')
   if (!handle) {

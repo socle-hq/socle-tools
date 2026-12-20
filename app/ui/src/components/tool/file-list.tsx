@@ -32,34 +32,38 @@ export function FileList({
 }: FileListProps) {
   const translator = useFluent()
   const { t } = translator
-  const [dragging, setDragging] = useState<number | null>(null)
-  const [over, setOver] = useState<number | null>(null)
+  const [drag, setDrag] = useState<Drag | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const moveHintId = useId()
   const rows = useRef<Array<HTMLDivElement | null>>([])
+  const dragFrom = drag?.from ?? null
+  const startY = drag?.startY ?? 0
+  const rowHeight = drag?.height ?? 0
+  const count = files.length
 
   // Reordering follows the pointer, not HTML5 drag and drop: Tauri's file drop turns the
-  // webview's HTML5 drag events off on Windows (PDF-01, ARCHITECTURE §7.2).
+  // webview's HTML5 drag events off on Windows (PDF-01, ARCHITECTURE §7.2). The held row follows
+  // the pointer and the rows it passes slide aside; the order changes when it is let go.
   useEffect(() => {
-    if (dragging === null || !onMove) {
+    if (dragFrom === null || !onMove) {
       return
     }
-    const from = dragging
+    const from = dragFrom
     let target = from
     const follow = (event: PointerEvent) => {
-      target = rowAt(rows.current, event.clientY, target)
-      setOver(target)
+      const offset = event.clientY - startY
+      const steps = rowHeight > 0 ? Math.round(offset / rowHeight) : 0
+      target = Math.min(count - 1, Math.max(0, from + steps))
+      setDrag({ from, startY, height: rowHeight, offset, target })
     }
     const drop = () => {
       if (target !== from) {
         onMove(from, target)
       }
-      setDragging(null)
-      setOver(null)
+      setDrag(null)
     }
     const cancel = () => {
-      setDragging(null)
-      setOver(null)
+      setDrag(null)
     }
     window.addEventListener('pointermove', follow)
     window.addEventListener('pointerup', drop)
@@ -69,7 +73,7 @@ export function FileList({
       window.removeEventListener('pointerup', drop)
       window.removeEventListener('pointercancel', cancel)
     }
-  }, [dragging, onMove])
+  }, [dragFrom, startY, rowHeight, count, onMove])
 
   function moveWithKeyboard(from: number, to: number): void {
     const moved = files[from]
@@ -104,10 +108,13 @@ export function FileList({
                   rows.current[index] = element
                 }}
                 data-testid="file-row"
+                style={drag ? { transform: `translateY(${rowShift(drag, index)}px)` } : undefined}
                 className={cn(
-                  'flex items-center gap-3 border-t border-border py-2.5 first:border-t-0',
-                  dragging === index && 'opacity-60',
-                  over === index && dragging !== index && 'bg-accent',
+                  'flex items-center gap-3 border-t border-border bg-surface py-2.5 first:border-t-0',
+                  drag?.from === index && 'relative z-10 rounded-md shadow-lg',
+                  drag &&
+                    drag.from !== index &&
+                    'transition-transform duration-(--duration-slide) ease-out motion-reduce:transition-none',
                 )}
               >
                 {onMove ? (
@@ -121,8 +128,8 @@ export function FileList({
                         return
                       }
                       event.preventDefault()
-                      setDragging(index)
-                      setOver(index)
+                      const height = rows.current[index]?.offsetHeight ?? 0
+                      setDrag({ from: index, startY: event.clientY, height, offset: 0, target: index })
                     }}
                     onKeyDown={(event) => {
                       if (event.key === 'ArrowUp' && index > 0) {
@@ -185,17 +192,24 @@ export function FileList({
   )
 }
 
-/** The row under the pointer; above the first row or below the last, the nearest end. */
-function rowAt(rows: ReadonlyArray<HTMLElement | null>, y: number, fallback: number): number {
-  let index = fallback
-  rows.forEach((row, rowIndex) => {
-    if (!row) {
-      return
-    }
-    const box = row.getBoundingClientRect()
-    if (y >= box.top) {
-      index = rowIndex
-    }
-  })
-  return index
+interface Drag {
+  from: number
+  startY: number
+  height: number
+  offset: number
+  target: number
+}
+
+/** How far a row is drawn from its place while another one is held. */
+function rowShift(drag: Drag, index: number): number {
+  if (index === drag.from) {
+    return drag.offset
+  }
+  if (drag.from < drag.target && index > drag.from && index <= drag.target) {
+    return -drag.height
+  }
+  if (drag.target < drag.from && index >= drag.target && index < drag.from) {
+    return drag.height
+  }
+  return 0
 }
