@@ -1,11 +1,11 @@
-import { CircleAlert } from 'lucide-react'
+import { ArrowUpRight, CircleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { api } from '@/lib/api/api'
 import { errorMessageKey } from '@/lib/errors'
 import { formatBytes } from '@/lib/format-bytes'
 import { useFluent } from '@/lib/i18n/context'
-import { RELEASES_URL } from '@/lib/report'
+import { RELEASES_URL, whatsNewUrl } from '@/lib/report'
 import { useAppUpdateStore } from '@/lib/stores/app-update'
 
 export function UpdateDialog() {
@@ -47,11 +47,14 @@ export function UpdateDialog() {
               {size !== null ? (
                 <DialogDescription className="mt-1.5 text-sm">{t('update-size', { size })}</DialogDescription>
               ) : null}
-              {update.notes ? (
-                <p className="mt-3 max-h-40 overflow-auto text-sm whitespace-pre-wrap text-muted-foreground">
-                  {update.notes}
-                </p>
-              ) : null}
+              <button
+                type="button"
+                className="link mt-3 inline-flex items-center gap-1 rounded-sm text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                onClick={() => void api.open_external(whatsNewUrl(update.version, translator.locale))}
+              >
+                {t('whats-new')}
+                <ArrowUpRight className="link-out size-3.5" aria-hidden />
+              </button>
             </>
           ) : null}
           {phase === 'downloading' ? (

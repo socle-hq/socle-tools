@@ -55,6 +55,8 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match version $version in package.json" >&2
             exit 1
           fi
+          # Stops before building when CHANGELOG.md has nothing for this version.
+          node scripts/release-notes.js --check "$version"
       - uses: ./.github/actions/setup
         with:
           rust-cache-key: release
@@ -136,7 +138,11 @@ jobs:
         run: |
           (cd release && sha256sum -- * > SHA256SUMS)
           sources="$(node -p "require('./deps/sidecars.json').sourceRelease")"
-          sed -e "s|{{SOURCES}}|$sources|" -e "s|{{VERSION}}|${GITHUB_REF_NAME#v}|g" .github/release-notes.md > notes.md
+          # The version tag just before this one, for the link to every change since it.
+          previous="$(git ls-remote --tags --refs origin 'v*' | sed 's|.*refs/tags/||' | sort -V \
+            | grep -B1 -x "$GITHUB_REF_NAME" | head -n1)"
+          [ "$previous" = "$GITHUB_REF_NAME" ] && previous=""
+          node scripts/release-notes.js "${GITHUB_REF_NAME#v}" "$sources" "$GITHUB_REPOSITORY" "$previous" > notes.md
           gh release create "$GITHUB_REF_NAME" release/* --verify-tag \
             --title "Socle Tools ${GITHUB_REF_NAME#v}" --notes-file notes.md
       # The app checks a fixed address (plugins.updater.endpoints in tauri.conf.json): the `updates`

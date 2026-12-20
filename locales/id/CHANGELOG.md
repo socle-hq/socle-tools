@@ -1,0 +1,9 @@
+# Yang baru di Socle Tools
+
+Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian yang sama.
+
+## 0.0.5
+
+### Ditingkatkan
+
+- Di Gabungkan PDF dan Gambar ke PDF, file mengikuti mouse saat Anda menyeretnya.
