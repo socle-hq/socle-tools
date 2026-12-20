@@ -200,7 +200,7 @@ Release: 0.1 · Persona: everyone · Status: done · Depends on: START-06
 As a user, I choose options with the keyboard and read figures and selections easily, so that every screen is comfortable to use.
 
 - Given a selector or the Compress PDF level cards, when I use the arrow keys, then the option changes; Home and End go to the first and last; only the chosen option is in the tab order.
-- Given dark mode, when a selector shows its chosen option, then it is lighter than the background with a white, bolder label; light mode is unchanged.
+- Given a selector, when it shows its chosen option, then a soft Pine highlight sits behind it and its label is Pine and bolder, in light and dark mode; when the choice changes, the highlight slides to the new option (no slide on first render, none with reduced motion).
 - Given "Save a video from a link" on Home or "Download video" in a tool list, when I click it, then the Download video screen opens.
 - Given tool options, when they are laid out, then selectors fill the panel width and every group title sits 16 px above its control.
 - Given sizes and times, when they show, then they use the same aligned figures as file rows; monospace is kept for colours, paths and error codes.
