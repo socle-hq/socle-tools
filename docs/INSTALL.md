@@ -4,7 +4,25 @@ Version 0.1 is not signed yet. That is why Windows and macOS ask you to confirm 
 
 Until then, you can check what you install: the code is public, and every file of a release has its checksum in `SHA256SUMS` (see [Check your download](#check-your-download)).
 
-Download the file for your computer from the [latest release](https://github.com/socle-hq/socle-tools/releases/latest), then follow the steps for your system.
+Updates installed from inside the app do not need these steps again: they are only for the first install.
+
+Go to your system: [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
+
+## Which file to download
+
+Download one file from the [latest release](https://github.com/socle-hq/socle-tools/releases/latest), where `<version>` is the version number:
+
+| Your computer | File |
+| --- | --- |
+| Windows 10 or 11 | `Socle-Tools_<version>_x64-setup.exe` |
+| Mac with Apple Silicon (M1 and later) | `Socle-Tools_<version>_aarch64.dmg` |
+| Mac with Intel | `Socle-Tools_<version>_x64.dmg` |
+| Linux (any distribution) | `Socle-Tools_<version>_amd64.AppImage` |
+| Ubuntu or Debian | `Socle-Tools_<version>_amd64.deb` (instead of the AppImage) |
+
+**Which Mac do I have?** Open the Apple menu, choose **About This Mac**. "Chip Apple M1" (or M2, M3…) is Apple Silicon; "Processor Intel" is Intel.
+
+The other files of a release are not for installing: the `.msi` is for companies that deploy Windows apps, the `.sig` and `.app.tar.gz` files are for the app's automatic updates.
 
 ## Windows
 
@@ -14,27 +32,26 @@ Download the file for your computer from the [latest release](https://github.com
 
 ## macOS
 
-### The usual way
-
 1. Open the `.dmg` and drag **Socle Tools** to **Applications**.
-2. Open Socle Tools from Applications. macOS says it cannot check the app: close the message.
-3. Open **System Settings > Privacy & Security**, scroll down to the message about Socle Tools, and choose **Open Anyway**. Confirm with your password.
-4. Open Socle Tools again. From now on it opens normally.
-
-### If macOS says the app "is damaged"
-
-Sometimes macOS refuses the app, saying it "is damaged and can't be opened", even after **Open Anyway**. The app is not damaged: macOS is refusing an unsigned app it downloaded from the internet.
-
-1. Open **Terminal** (in **Applications > Utilities**).
-2. Copy this line, paste it in Terminal and press Return:
+2. Open **Terminal** (in **Applications > Utilities**).
+3. Copy this line, paste it in Terminal and press Return:
 
    ```
    xattr -dr com.apple.quarantine "/Applications/Socle Tools.app"
    ```
 
-3. Open Socle Tools again.
+   Nothing is shown when it works.
+4. Open Socle Tools from Applications. From now on it opens normally.
 
-This command removes the "downloaded from the internet" mark that macOS puts on the app. It changes nothing else.
+This line removes the "downloaded from the internet" mark that macOS puts on the app. It changes nothing else.
+
+### If macOS says the app "is damaged"
+
+If you opened the app before step 3, macOS says it "is damaged and can't be opened" and offers **Move to Trash**. Choose **Cancel**: the app is not damaged, macOS is refusing an unsigned app downloaded from the internet. Do steps 2 to 4, then it opens.
+
+### If macOS says it cannot check the app
+
+On some Macs the message is instead that macOS "cannot verify" the app. Close it, open **System Settings > Privacy & Security**, scroll down to the message about Socle Tools and choose **Open Anyway**, then confirm with your password. The Terminal line in step 3 also works.
 
 ## Linux
 
