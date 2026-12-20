@@ -123,8 +123,7 @@ export function Sidebar({ inert = false }: { inert?: boolean }) {
       >
         <img
           src={collapsed ? symbol : lockup}
-          alt=""
-          aria-hidden
+          alt={t('app-name')}
           draggable={false}
           className={cn(
             'shrink-0',
