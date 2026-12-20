@@ -34,4 +34,4 @@ export function renderApp(initialEntry = '/') {
 }
 
 /** The language menu, in the order it lists the shipped languages, each in its own name. */
-export const LANGUAGE_NAMES = ['English', 'Español', 'Français', 'Bahasa Indonesia', 'Português (Brasil)']
+export const LANGUAGE_NAMES = ['English', 'Español', 'Français', 'Bahasa Indonesia', 'Português']
