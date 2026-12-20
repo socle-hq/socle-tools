@@ -1,4 +1,13 @@
-import { CircleAlert, CircleArrowDown, CircleCheck, FolderOpen, LoaderCircle, RefreshCw } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CircleAlert,
+  CircleArrowDown,
+  CircleCheck,
+  FolderOpen,
+  LoaderCircle,
+  RefreshCw,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import lockupColour from '@/assets/brand/socle-tools-colour.svg'
 import lockupReversed from '@/assets/brand/socle-tools-reversed.svg'
@@ -15,7 +24,7 @@ import { useResolvedTheme } from '@/lib/theme'
 type UpdateResult = { kind: 'latest' } | { kind: 'found'; version: string } | { kind: 'error'; code: string }
 
 const LINK =
-  'rounded-sm underline underline-offset-3 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+  'link inline-flex items-center gap-1 rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
 export function AboutScreen() {
   const { t } = useFluent()
@@ -131,6 +140,7 @@ export function AboutScreen() {
         <div className="flex flex-wrap items-center gap-2.5 text-sm text-muted-foreground">
           <button type="button" className={LINK} onClick={() => void openLicences()}>
             {t('about-third-party-licences')}
+            <ArrowUpRight className="link-out size-3.5" aria-hidden />
           </button>
           <span aria-hidden>·</span>
           <button
@@ -141,6 +151,7 @@ export function AboutScreen() {
             }}
           >
             {t('about-source-code')}
+            <ArrowUpRight className="link-out size-3.5" aria-hidden />
           </button>
         </div>
         {licenceError ? (
@@ -220,6 +231,7 @@ function UpdateStatus({ result, onSee }: { result: UpdateResult | null; onSee():
         {t('update-found', { version: result.version })}
         <button type="button" className={cn(LINK, 'font-normal text-muted-foreground')} onClick={onSee}>
           {t('update-see')}
+          <ArrowRight className="link-forward size-3.5" aria-hidden />
         </button>
       </p>
     )

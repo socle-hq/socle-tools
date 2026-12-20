@@ -1,5 +1,6 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import {
+  ArrowUpRight,
   AudioWaveform,
   Ban,
   ChevronDown,
@@ -274,6 +275,7 @@ function FailureAlert({
             }}
           >
             {t('queue-report')}
+            <ArrowUpRight className="link-out size-3.5" aria-hidden />
           </button>
         ) : null}
         <details className="text-sm open:basis-full">
@@ -291,7 +293,7 @@ function FailureAlert({
 }
 
 const LINK =
-  'rounded-sm text-sm font-medium text-muted-foreground underline underline-offset-3 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+  'link inline-flex items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
 function RevealAction({
   job,
