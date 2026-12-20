@@ -279,6 +279,8 @@ export interface AppApi {
   cancel_js_runtime_install(): Promise<void>
   /** Checks the update server; null means the installed version is the latest. */
   check_app_update(): Promise<AppUpdate | null>
+  /** The update the start-up check already found, unless dismissed; null when there is none. */
+  found_app_update(): Promise<AppUpdate | null>
   /** Downloads the update kept by the last check, sending `app-update-progress`. */
   download_app_update(): Promise<void>
   /** Installs the downloaded, verified update and restarts the app. */

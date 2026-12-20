@@ -250,6 +250,11 @@ export function createTauriApi(fallback: AppApi): AppApi {
       return update === null ? null : toAppUpdate(update)
     },
 
+    async found_app_update(): Promise<AppUpdate | null> {
+      const update = await commands.found_app_update()
+      return update === null ? null : toAppUpdate(update)
+    },
+
     async download_app_update(): Promise<void> {
       await commands.download_app_update()
     },

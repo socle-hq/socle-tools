@@ -1,5 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { api } from '@/lib/api/api'
 import { mockApi } from '@/lib/api/mock'
 import { useAppUpdateStore } from '@/lib/stores/app-update'
@@ -60,5 +60,18 @@ describe('UPD-07: the update downloads then offers to restart', () => {
 
     expect(await screen.findByRole('progressbar', { name: 'Downloading the update' })).toBeTruthy()
     expect(await screen.findByRole('button', { name: 'Restart to update' })).toBeTruthy()
+  })
+})
+
+describe('UPD-01: an update found before the window listened is not lost', () => {
+  it('shows the update row from the update the start-up check already found', async () => {
+    resetStores()
+    mockApi.simulateAppUpdate()
+    const found = await api.check_app_update()
+    const spy = vi.spyOn(api, 'found_app_update').mockResolvedValue(found)
+    renderApp('/')
+
+    expect(await screen.findByRole('button', { name: UPDATE_ROW })).toBeTruthy()
+    spy.mockRestore()
   })
 })

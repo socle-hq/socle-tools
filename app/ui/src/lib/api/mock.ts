@@ -606,6 +606,11 @@ export function createMockApi(options: MockOptions = {}): MockApi {
       return Promise.resolve(appUpdate ? { ...appUpdate } : null)
     },
 
+    // No scheduled check runs in the mock: updates arrive through `simulateAppUpdate`.
+    found_app_update(): Promise<AppUpdate | null> {
+      return Promise.resolve(null)
+    },
+
     async download_app_update(): Promise<void> {
       if (appUpdateFailure) {
         throw appUpdateFailure
