@@ -1,5 +1,13 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ArrowDown, House, List, PanelLeftClose, PanelLeftOpen, Settings, type LucideIcon } from 'lucide-react'
+import {
+  ArrowDown,
+  House,
+  List,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+  type LucideIcon,
+} from 'lucide-react'
 import type { ReactElement } from 'react'
 import lockup from '@/assets/brand/socle-tools-reversed.svg'
 import symbol from '@/assets/brand/socle-symbol-reversed.svg'
