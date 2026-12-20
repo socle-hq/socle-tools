@@ -169,6 +169,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .btn:active{transform:scale(.97)}
 .btn-primary{background:var(--primary);color:var(--primary-foreground);box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn-primary:hover{background:var(--primary-hover)}
+.btn-destructive{background:var(--destructive);color:var(--destructive-foreground);box-shadow:var(--shadow-sm)}.btn-destructive:hover{filter:brightness(.92)}
 .btn-secondary{background:var(--secondary);color:var(--secondary-foreground)} .btn-secondary:hover{background:var(--secondary-hover)}
 .btn-outline{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)} .btn-outline:hover{background:var(--muted)}
 .btn-ghost{background:transparent} .btn-ghost:hover{background:var(--accent)}
@@ -1181,6 +1182,7 @@ S.queue={nav:'queue',label:'Queue',note:'<b>Queue.</b> Every job from every tool
  </div></section>
  </div></div>`};
 S['queue-empty']={nav:'queue',label:'Queue · empty',note:'<b>Empty queue.</b> What the queue says when nothing is running.',html:()=>`<div class="page"><div class="ph"><h1>Queue</h1></div><div class="qlist"><div class="empty"><div class="d-ico">${ic('list','lg')}</div><b>Nothing running</b><span>Jobs you start, and jobs your AI assistant starts, appear here.</span><button class="btn btn-outline" data-go="browse">Browse all tools</button></div></div></div>`};
+S['quit-jobs']={nav:'queue',label:'Quit while jobs run',note:'<b>Quit while jobs run.</b> Closing the window or quitting (menu, Cmd+Q, Alt+F4) while jobs run or wait asks first. Keep working is the default and changes nothing, like Esc and the close button. Quit anyway is red because it stops work, and cancels the jobs the way Cancel does: finished files are kept, no partial file remains. With no job running or waiting, the app quits at once (JOB-16).',base:'queue',layer:()=>`<div class="overlay open"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="qj-t">${dclose('queue')}<div class="d-body"><h3 id="qj-t">Quit Socle Tools?</h3><p>3 jobs are still running or waiting. Quitting stops them; files already finished are kept.</p></div><div class="d-foot"><button class="btn btn-destructive">Quit anyway</button><button class="btn btn-primary" data-go="queue" autofocus>Keep working</button></div></div></div>`};
 const settingsPage=(oneFolder=false)=>`<div class="page"><div class="ph"><h1>Settings</h1></div><div class="settings">
  <div class="snav"><button class="on" data-go="settings">General</button><button data-go="assistants">AI assistants</button><button data-go="storage">Storage</button><button data-go="about">About</button></div>
  <div class="panel">
