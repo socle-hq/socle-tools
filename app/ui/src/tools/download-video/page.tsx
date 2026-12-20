@@ -11,6 +11,7 @@ import { api, type DownloadQuality, type EngineError, type LinkAnalysis } from '
 import { errorArgs, errorMessageKey } from '@/lib/errors'
 import { formatBytes } from '@/lib/format-bytes'
 import { useFluent } from '@/lib/i18n/context'
+import { leaveThen } from '@/lib/motion'
 import type { Translator } from '@/lib/i18n/messages'
 import { useSettingsStore } from '@/lib/stores/settings'
 import { cn } from '@/lib/cn'
@@ -77,6 +78,7 @@ export function DownloadVideoPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [outputFolder, setOutputFolder] = useState<string | null>(null)
   const linkInput = useRef<HTMLInputElement>(null)
+  const qualityList = useRef<HTMLDivElement>(null)
   const [checking, setChecking] = useState(false)
   // Only the latest link read may change the screen: an earlier, slower answer is dropped.
   const latestAnalysis = useRef(0)
@@ -110,7 +112,9 @@ export function DownloadVideoPage() {
   const showQuicktimeNote = isMac() && selected !== null && selected.height !== null && selected.height > 1080
 
   function chooseKind(next: 'video' | 'audio'): void {
-    setSelectedId(next === 'audio' ? audioId : recommendedId)
+    leaveThen(qualityList.current, 'swap', () => {
+      setSelectedId(next === 'audio' ? audioId : recommendedId)
+    })
   }
 
   async function analyse(value: string): Promise<void> {
@@ -363,6 +367,7 @@ export function DownloadVideoPage() {
               </div>
             ) : null}
             <div
+              ref={qualityList}
               key={kind}
               className="swap-in flex flex-col overflow-hidden rounded-2xl border border-border"
             >

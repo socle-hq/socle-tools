@@ -1,6 +1,7 @@
 import { Check, ChevronDown, type LucideIcon } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { cn } from '@/lib/cn'
+import { leaveThen } from '@/lib/motion'
 
 export interface SelectMenuOption<T extends string> {
   value: T
@@ -42,10 +43,13 @@ export function SelectMenu<T extends string>({
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const list = useRef<HTMLDivElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
   const listId = useId()
 
   function close(focusTrigger: boolean): void {
-    setOpen(false)
+    leaveThen(menu.current, 'menu', () => {
+      setOpen(false)
+    })
     if (focusTrigger) {
       trigger.current?.focus()
     }
@@ -69,7 +73,9 @@ export function SelectMenu<T extends string>({
 
     const onPointerDown = (event: PointerEvent) => {
       if (root.current && !root.current.contains(event.target as Node)) {
-        setOpen(false)
+        leaveThen(menu.current, 'menu', () => {
+          setOpen(false)
+        })
       }
     }
     document.addEventListener('pointerdown', onPointerDown)
@@ -119,7 +125,7 @@ export function SelectMenu<T extends string>({
         title={iconOnly ? triggerLabel : undefined}
         onClick={() => {
           if (open) {
-            setOpen(false)
+            close(false)
           } else {
             openMenu()
           }
@@ -145,6 +151,7 @@ export function SelectMenu<T extends string>({
 
       {open ? (
         <div
+          ref={menu}
           className={cn(
             'menu-drop-in absolute top-[calc(100%+6px)] z-30 min-w-[180px] rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg',
             align === 'end' ? 'end-0' : 'start-0',

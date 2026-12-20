@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Page } from '@/components/page'
 import { Button } from '@/components/ui/button'
 import { FileList } from '@/components/tool/file-list'
@@ -10,6 +10,7 @@ import { useToolJob } from '@/components/tool/use-tool-job'
 import { api } from '@/lib/api/api'
 import type { SplitOptions } from '@/lib/bindings'
 import { useFluent } from '@/lib/i18n/context'
+import { leaveThen } from '@/lib/motion'
 import { parsePageRange } from './page-range'
 
 type Mode = 'every' | 'pages'
@@ -20,6 +21,7 @@ export function SplitPdfPage() {
   const { t } = useFluent()
   const tool = useToolJob('split-pdf', ['pdf'])
   const [mode, setMode] = useState<Mode>('every')
+  const pagesField = useRef<HTMLDivElement>(null)
   const [range, setRange] = useState('')
   const [counted, setCounted] = useState<{ path: string; pages: number } | null>(null)
 
@@ -79,10 +81,14 @@ export function SplitPdfPage() {
             label={t('split-mode')}
             value={mode}
             options={MODES.map((option) => ({ value: option, label: t(`split-${option}`) }))}
-            onChange={setMode}
+            onChange={(next) => {
+              leaveThen(pagesField.current, 'swap', () => {
+                setMode(next)
+              })
+            }}
           />
           {mode === 'pages' ? (
-            <div className="swap-in">
+            <div ref={pagesField} className="swap-in">
               <TextField
                 id="split-pages"
                 label={t('pages-to-extract')}
