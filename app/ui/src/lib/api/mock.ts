@@ -139,6 +139,8 @@ export interface MockApi extends AppApi {
   simulateJsRuntime(options?: MockJsRuntimeOptions): void
   /** Makes the app update behave as a test or the browser demo asks. */
   simulateAppUpdate(options?: MockAppUpdateOptions): void
+  /** Emits a `quit-warning` event, as the backend does when a close or quit is held. */
+  simulateQuitWarning(count: number): void
   reset(): void
 }
 
@@ -212,6 +214,7 @@ export function createMockApi(options: MockOptions = {}): MockApi {
     'js-runtime-progress': new Set(),
     'app-update-progress': new Set(),
     'app-update-available': new Set(),
+    'quit-warning': new Set(),
   }
 
   function emit<K extends keyof AppEvents>(event: K, payload: AppEvents[K]): void {
@@ -676,6 +679,10 @@ export function createMockApi(options: MockOptions = {}): MockApi {
       return Promise.resolve()
     },
 
+    quit_anyway(): Promise<void> {
+      return Promise.resolve()
+    },
+
     list_jobs(): Promise<Job[]> {
       return Promise.resolve([...jobs.values()].map(clone))
     },
@@ -764,6 +771,10 @@ export function createMockApi(options: MockOptions = {}): MockApi {
       if (options.stepMs !== undefined) {
         appUpdateStepMs = options.stepMs
       }
+    },
+
+    simulateQuitWarning(count: number): void {
+      emit('quit-warning', { count })
     },
 
     reset(): void {

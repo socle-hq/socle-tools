@@ -139,6 +139,8 @@ The same executable starts in one of three modes:
 
 Only one app instance runs per user (`tauri-plugin-single-instance`). Opening the app again focuses the existing window and passes it any files that were opened with it.
 
+Closing the only window quits the app on every system, macOS included. The app intercepts the window close (`WindowEvent::CloseRequested`) and the app exit (`RunEvent::ExitRequested`) so that a close or quit while jobs run or wait is held and the interface is asked first (JOB-16): with no such job the app quits at once; otherwise the `quit-warning` event shows a dialog, and `quit_anyway` cancels every job the way Cancel does, waits for their partial files to be cleaned, then exits.
+
 ---
 
 ## 5. The engine
@@ -363,8 +365,8 @@ The runner reports a percentage that only grows, 100 once the tool has finished,
 | Commands (interface → Rust) | Events (Rust → interface) |
 | --- | --- |
 | `list_tools`, `classify_files` | `job-progress`, `job-item-state`, `job-done`, `job-failed` |
-| `start_job`, `cancel_job`, `list_jobs`, `clear_finished` | `files-opened` (files opened with the app) |
-| `get_settings`, `set_settings` | `update-available`, `download-progress` |
+| `start_job`, `cancel_job`, `list_jobs`, `clear_finished`, `quit_anyway` | `files-opened` (files opened with the app) |
+| `get_settings`, `set_settings` | `update-available`, `download-progress`, `quit-warning` |
 | `pick_files`, `pick_folder`, `reveal_in_folder` | `mcp-request-confirmation` |
 | `install_module`, `remove_module`, `check_updates`, `apply_update` | `module-ready` |
 | `mcp_connect_client`, `mcp_log` | |

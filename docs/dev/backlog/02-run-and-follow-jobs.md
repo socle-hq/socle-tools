@@ -204,7 +204,7 @@ As a user, I start another job in the same tool while the first one runs, and ev
 Refs: PLAN §5 · prototype: tool screens, Download media
 
 ### JOB-16 Quit without losing running work
-Release: 0.1 · Persona: everyone · Status: todo · Depends on: JOB-01, JOB-02
+Release: 0.1 · Persona: everyone · Status: done · Depends on: JOB-01, JOB-02
 
 As a user, I am asked before Socle Tools quits while jobs are running or waiting, so that I never stop work by closing the window without thinking.
 

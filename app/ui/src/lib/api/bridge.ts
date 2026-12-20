@@ -1,5 +1,6 @@
 import { useJobsStore } from '../stores/jobs'
 import { useAppUpdateStore } from '../stores/app-update'
+import { useQuitStore } from '../stores/quit'
 import { api, type AppApi } from './api'
 
 // Wires the engine's typed events into the stores. Sizes, outputs and the job's own
@@ -38,5 +39,12 @@ export async function loadJobs(client: AppApi = api): Promise<void> {
 export function connectAppUpdateEvents(client: AppApi = api): () => void {
   return client.subscribe('app-update-available', (update) => {
     useAppUpdateStore.getState().announce(update)
+  })
+}
+
+// Turns the held-close event into the "Quit Socle Tools?" dialog (JOB-16).
+export function connectQuitWarningEvents(client: AppApi = api): () => void {
+  return client.subscribe('quit-warning', (event) => {
+    useQuitStore.getState().warn(event.count)
   })
 }

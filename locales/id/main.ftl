@@ -664,3 +664,13 @@ update-found = Versi { $version } tersedia.
 error-update-check-failed = Pembaruan tidak dapat diperiksa. Periksa koneksi Anda, lalu coba lagi.
 error-update-download-failed = Pembaruan tidak dapat diunduh. Periksa koneksi Anda, lalu coba lagi.
 error-update-signature-invalid = Pembaruan ini tidak lolos pemeriksaan keamanannya dan ditolak. Tidak ada yang dipasang.
+
+## JOB-16
+
+quit-title = Keluar dari Socle Tools?
+quit-body = { $count ->
+    [one] { $count } tugas masih berjalan atau menunggu. Keluar akan menghentikannya; file yang sudah selesai tetap disimpan.
+   *[other] { $count } tugas masih berjalan atau menunggu. Keluar akan menghentikannya; file yang sudah selesai tetap disimpan.
+  }
+quit-keep-working = Tetap bekerja
+quit-anyway = Tetap keluar
