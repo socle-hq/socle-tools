@@ -2,6 +2,12 @@
 
 Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e mesmas partes.
 
+## 0.0.8
+
+### Novo
+
+- O aplicativo agora está disponível em alemão.
+
 ## 0.0.7
 
 ### Novo

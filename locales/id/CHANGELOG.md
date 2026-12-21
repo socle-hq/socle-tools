@@ -2,6 +2,12 @@
 
 Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian yang sama.
 
+## 0.0.8
+
+### Baru
+
+- Aplikasi kini tersedia dalam bahasa Jerman.
+
 ## 0.0.7
 
 ### Baru

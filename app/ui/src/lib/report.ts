@@ -10,8 +10,10 @@ export const RELEASES_URL = `${REPOSITORY_URL}/releases/latest`
 
 const WEBSITE_URL = 'https://socle.heyramzy.com'
 
-// The website's folder for each app language (the site writes Brazilian Portuguese as pt-br).
+// The website's folder for each app language (the site writes Brazilian Portuguese as pt-br). The
+// website has no German yet: German opens the English page until it does.
 const WEBSITE_LANGUAGE_PATHS: Record<LocaleCode, string> = {
+  de: '/',
   en: '/',
   es: '/es/',
   fr: '/fr/',

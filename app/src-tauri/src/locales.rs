@@ -99,6 +99,7 @@ mod tests {
         assert_eq!(language_for(Some("pt")), "pt-BR");
         assert_eq!(language_for(Some("es-MX")), "es");
         assert_eq!(language_for(Some("id-ID")), "id");
+        assert_eq!(language_for(Some("de-AT")), "de");
     }
 
     #[test]
