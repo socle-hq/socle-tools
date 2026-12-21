@@ -28,10 +28,10 @@ The first version, 0.1, is about to be released. Take the file for your computer
 
 | Your computer | File to take | |
 | --- | --- | --- |
-| Windows 10 or 11 | `Socle-Tools_<version>_x64-setup.exe` | [Download](https://github.com/socle-hq/socle-tools/releases/latest) |
-| Mac with Apple Silicon (M1 and later) | `Socle-Tools_<version>_aarch64.dmg` | [Download](https://github.com/socle-hq/socle-tools/releases/latest) |
-| Mac with Intel | `Socle-Tools_<version>_x64.dmg` | [Download](https://github.com/socle-hq/socle-tools/releases/latest) |
-| Linux | `Socle-Tools_<version>_amd64.AppImage` (or the `.deb` for Ubuntu and Debian) | [Download](https://github.com/socle-hq/socle-tools/releases/latest) |
+| Windows 10 or 11 | `Socle-Tools-windows-x64-setup.exe` | [Download](https://github.com/socle-hq/socle-tools/releases/latest/download/Socle-Tools-windows-x64-setup.exe) |
+| Mac with Apple Silicon (M1 and later) | `Socle-Tools-mac-apple-silicon.dmg` | [Download](https://github.com/socle-hq/socle-tools/releases/latest/download/Socle-Tools-mac-apple-silicon.dmg) |
+| Mac with Intel | `Socle-Tools-mac-intel.dmg` | [Download](https://github.com/socle-hq/socle-tools/releases/latest/download/Socle-Tools-mac-intel.dmg) |
+| Linux | `Socle-Tools-linux-x86_64.AppImage` (or `Socle-Tools-linux-x86_64.deb` for Ubuntu and Debian) | [Download](https://github.com/socle-hq/socle-tools/releases/latest/download/Socle-Tools-linux-x86_64.AppImage) |
 
 **Which Mac do I have?** Open the Apple menu, then **About This Mac**. If the line **Chip** says Apple M1, M2, M3 or later, take the Apple Silicon file. If the line **Processor** says Intel, take the Intel file.
 

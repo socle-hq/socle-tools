@@ -6,11 +6,11 @@ Pick the one file for your computer:
 
 | Your computer | File |
 | --- | --- |
-| Windows 10 or 11 | `Socle-Tools_{{VERSION}}_x64-setup.exe` |
-| Mac with Apple Silicon (M1 and later) | `Socle-Tools_{{VERSION}}_aarch64.dmg` |
-| Mac with Intel | `Socle-Tools_{{VERSION}}_x64.dmg` |
-| Linux (any distribution) | `Socle-Tools_{{VERSION}}_amd64.AppImage` |
-| Ubuntu or Debian | `Socle-Tools_{{VERSION}}_amd64.deb` (instead of the AppImage) |
+| Windows 10 or 11 | `Socle-Tools-windows-x64-setup.exe` |
+| Mac with Apple Silicon (M1 and later) | `Socle-Tools-mac-apple-silicon.dmg` |
+| Mac with Intel | `Socle-Tools-mac-intel.dmg` |
+| Linux (any distribution) | `Socle-Tools-linux-x86_64.AppImage` |
+| Ubuntu or Debian | `Socle-Tools-linux-x86_64.deb` (instead of the AppImage) |
 
 Which Mac? Apple menu > **About This Mac**: "Chip Apple M…" is Apple Silicon, "Processor Intel" is Intel.
 
@@ -41,7 +41,7 @@ If macOS says the app "is damaged" and offers **Move to Trash**, choose **Cancel
 **Linux**
 
 1. Make the AppImage executable: right-click it, **Properties > Permissions**, tick **Allow executing file as program** (or run `chmod +x` on it).
-2. Open it.
+2. Open it. If it says "No suitable fusermount binary found", run `sudo apt install fuse3` (Ubuntu, Debian), then open it again.
 
 Each step in detail, and how to check a file against `SHA256SUMS`: [Open Socle Tools the first time](https://github.com/socle-hq/socle-tools/blob/main/docs/INSTALL.md).
 

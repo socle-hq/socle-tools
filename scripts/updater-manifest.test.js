@@ -8,10 +8,10 @@ const path = require('node:path')
 const { buildManifest } = require('./updater-manifest.js')
 
 const PACKAGES = [
-  'Socle-Tools_0.1.1_x64-setup.exe',
-  'Socle-Tools_0.1.1_aarch64.app.tar.gz',
-  'Socle-Tools_0.1.1_x86_64.app.tar.gz',
-  'Socle-Tools_0.1.1_amd64.AppImage',
+  'Socle-Tools-windows-x64-setup.exe',
+  'Socle-Tools-mac-apple-silicon.app.tar.gz',
+  'Socle-Tools-mac-intel.app.tar.gz',
+  'Socle-Tools-linux-x86_64.AppImage',
 ]
 
 function releaseFolder(files) {
@@ -25,7 +25,8 @@ test('every target gets its package address, signature and size', () => {
   const folder = releaseFolder([
     ...PACKAGES,
     ...PACKAGES.map((file) => `${file}.sig`),
-    'Socle-Tools_0.1.1_x64_en-US.msi',
+    'Socle-Tools-windows-x64.msi',
+    'Socle-Tools-mac-apple-silicon.dmg',
   ])
   const manifest = buildManifest('0.1.1', folder, 'owner/repo', new Date('2026-12-18T00:00:00Z'))
 
@@ -38,8 +39,8 @@ test('every target gets its package address, signature and size', () => {
     'linux-x86_64',
   ])
   assert.deepEqual(manifest.platforms['darwin-aarch64'], {
-    signature: 'sig of Socle-Tools_0.1.1_aarch64.app.tar.gz.sig',
-    url: 'https://github.com/owner/repo/releases/download/v0.1.1/Socle-Tools_0.1.1_aarch64.app.tar.gz',
+    signature: 'sig of Socle-Tools-mac-apple-silicon.app.tar.gz.sig',
+    url: 'https://github.com/owner/repo/releases/download/v0.1.1/Socle-Tools-mac-apple-silicon.app.tar.gz',
     size: 3,
   })
 })
