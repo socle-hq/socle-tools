@@ -13,6 +13,10 @@ Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian 
 - Tombol unduh di situs langsung memberi Anda filenya.
 - Versi uji: tidak ada yang berubah di aplikasi.
 
+### Diperbaiki
+
+- “Lihat yang baru” membuka halamannya di browser Anda.
+
 ## 0.0.6
 
 ### Baru

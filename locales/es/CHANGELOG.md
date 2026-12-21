@@ -13,6 +13,10 @@ Traducción de `CHANGELOG.md` en la raíz, que es la referencia: mismas versione
 - Los botones de descarga del sitio te dan el archivo directamente.
 - Versión de prueba: nada cambia en la aplicación.
 
+### Corregido
+
+- «Ver las novedades» abre la página en tu navegador.
+
 ## 0.0.6
 
 ### Nuevo

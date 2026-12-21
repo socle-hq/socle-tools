@@ -13,6 +13,10 @@ Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mê
 - Les boutons de téléchargement du site donnent directement le fichier.
 - Version de test : rien ne change dans l’application.
 
+### Corrigé
+
+- « Voir les nouveautés » ouvre bien la page dans votre navigateur.
+
 ## 0.0.6
 
 ### Nouveau
