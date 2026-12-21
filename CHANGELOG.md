@@ -15,6 +15,10 @@ plain lines each. This file is the reference; each language has its translation 
 - The download buttons on the website give you the file directly.
 - Test version: nothing changes in the app.
 
+### Fixed
+
+- “See what’s new” opens the page in your browser.
+
 ## 0.0.6
 
 ### New

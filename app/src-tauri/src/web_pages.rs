@@ -1,9 +1,11 @@
 use tauri::AppHandle;
 use tauri_plugin_opener::OpenerExt;
 
-/// The project's own pages are the only addresses the app opens in the browser: the source code,
-/// the download page (UPD-07) and a new problem report (FEED-04).
+/// The project's own pages are the only addresses the app opens in the browser: on GitHub the source
+/// code, the download page (UPD-07) and a new problem report (FEED-04); on the website, what is new
+/// in a version (UPD-09).
 const PROJECT_PAGES: &str = "https://github.com/socle-hq/socle-tools";
+const WEBSITE_PAGES: &str = "https://socle.heyramzy.com";
 pub const PAGE_NOT_OPENED: &str = "page-not-opened";
 
 /// Where a report goes for someone without a GitHub account (FEED-05). Installed versions keep it,
@@ -57,12 +59,13 @@ fn percent_encoded(text: &str) -> String {
         .collect()
 }
 
-/// The project address itself, or a path or query under it, with no space or control character.
+/// One of the project's addresses itself, or a path or query under it, with no space or control
+/// character.
 fn is_project_page(url: &str) -> bool {
-    let Some(rest) = url.strip_prefix(PROJECT_PAGES) else {
-        return false;
-    };
-    let under = rest.is_empty() || rest.starts_with('/') || rest.starts_with('?');
+    let under = [PROJECT_PAGES, WEBSITE_PAGES].iter().any(|base| {
+        url.strip_prefix(base)
+            .is_some_and(|rest| rest.is_empty() || rest.starts_with('/') || rest.starts_with('?'))
+    });
     under && !url.chars().any(|c| c.is_whitespace() || c.is_control())
 }
 
@@ -93,12 +96,18 @@ mod tests {
         assert!(is_project_page(
             "https://github.com/socle-hq/socle-tools/issues/new?template=bug_report.yml"
         ));
+        assert!(is_project_page(
+            "https://socle.heyramzy.com/fr/whats-new/#0.2.0"
+        ));
         for refused in [
             "https://github.com/socle-hq/socle-tools-fake",
             "https://github.com/socle-hq/socle-tools.evil.example",
             "https://example.org/socle-hq/socle-tools",
             "file:///C:/Windows/System32/calc.exe",
             "https://github.com/socle-hq/socle-tools/ x",
+            "https://socle.heyramzy.com.evil.example/whats-new/",
+            "https://socle.heyramzy.comx/whats-new/",
+            "http://socle.heyramzy.com/whats-new/",
         ] {
             assert!(!is_project_page(refused), "{refused}");
         }
