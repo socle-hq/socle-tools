@@ -2,6 +2,12 @@
 
 Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
 
+## 0.0.6
+
+### Nouveau
+
+- « Voir les nouveautés », dans Paramètres > À propos et dans la fenêtre de mise à jour, ouvre ce qui change dans chaque version.
+
 ## 0.0.5
 
 ### Amélioré

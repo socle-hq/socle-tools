@@ -4,6 +4,12 @@ For people who use the app: up to three parts per version, **New**, **Improved**
 plain lines each. This file is the reference; each language has its translation in
 `locales/<language>/CHANGELOG.md`. Steps: `docs/dev/DEVELOPMENT.md` (Releasing a version).
 
+## 0.0.6
+
+### New
+
+- “See what’s new” in Settings > About and in the update window opens what is new in each version.
+
 ## 0.0.5
 
 ### Improved

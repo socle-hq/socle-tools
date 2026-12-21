@@ -2,6 +2,12 @@
 
 Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e mesmas partes.
 
+## 0.0.6
+
+### Novo
+
+- “Ver as novidades”, em Configurações > Sobre e na janela de atualização, abre o que muda em cada versão.
+
 ## 0.0.5
 
 ### Melhorado
