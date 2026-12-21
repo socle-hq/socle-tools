@@ -15,7 +15,7 @@ describe('criterion 1: a French system opens in French, an unsupported language 
     ).toBeTruthy()
     french.unmount()
 
-    resetStores({ welcomeSeen: false, systemLanguage: 'de' })
+    resetStores({ welcomeSeen: false, systemLanguage: 'ja' })
     renderApp('/')
     expect(
       await screen.findByRole('heading', { name: 'Everyday files, done on your computer.' }),

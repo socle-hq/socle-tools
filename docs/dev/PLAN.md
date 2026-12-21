@@ -199,14 +199,15 @@ A module may only contain a model file or a tool published by the project, and t
 
 ## 8. Languages
 
-English is the source language. French, Spanish, Portuguese (Brazil) and Indonesian ship with 0.1; 18 languages by 0.6. A language is added with a folder of translations, without touching the code.
+English is the source language. French, Spanish, Portuguese (Brazil), Indonesian and German ship with 0.1; 18 languages by 0.6. A language is added with a folder of translations, without touching the code.
 
 | Code | Language | Note |
 | --- | --- | --- |
 | en | English | Source, always complete |
 | fr | French | Reviewed by the team, from 0.1 |
 | es, pt-BR, id | Spanish, Portuguese (Brazil), Indonesian | From 0.1; drafted by AI, to be read by a native speaker. `pt-BR` also serves other Portuguese systems and is listed as "Português", as on the website; neutral Spanish for every region |
-| de, it, nl, pl, ru, uk, tr, vi | German, Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Vietnamese | German: longer texts, layout tested. Polish, Russian: complex plurals. |
+| de | German | From 0.1; drafted by AI, to be read by a native speaker. Longer texts: layout to check on every screen |
+| it, nl, pl, ru, uk, tr, vi | Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Vietnamese | Polish, Russian: complex plurals. |
 | ar | Arabic | Right to left |
 | hi | Hindi | Noto Devanagari font |
 | zh-Hans, ja, ko | Chinese (simplified), Japanese, Korean | Noto CJK fonts |

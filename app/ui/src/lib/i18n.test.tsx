@@ -6,7 +6,7 @@ import { createTranslator, negotiateLocale } from './i18n/messages'
 describe('criterion 4: French is French, other languages fall back to English', () => {
   it('picks French for a French system and English for an unsupported language', () => {
     expect(negotiateLocale(['fr-FR', 'fr'])).toBe('fr')
-    expect(negotiateLocale(['de-DE', 'de'])).toBe('en')
+    expect(negotiateLocale(['ja-JP', 'ja'])).toBe('en')
     expect(negotiateLocale([])).toBe('en')
   })
 

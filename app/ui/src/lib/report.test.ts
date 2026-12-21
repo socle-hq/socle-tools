@@ -42,5 +42,6 @@ describe('UPD-09: what is new opens in the language of the app', () => {
     expect(whatsNewUrl('0.2.0', 'en')).toBe('https://socle.heyramzy.com/whats-new/#0.2.0')
     expect(whatsNewUrl('0.2.0', 'fr')).toBe('https://socle.heyramzy.com/fr/whats-new/#0.2.0')
     expect(whatsNewUrl('0.2.0', 'pt-BR')).toBe('https://socle.heyramzy.com/pt-br/whats-new/#0.2.0')
+    expect(whatsNewUrl('0.2.0', 'de')).toBe('https://socle.heyramzy.com/whats-new/#0.2.0')
   })
 })

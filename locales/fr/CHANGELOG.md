@@ -2,6 +2,12 @@
 
 Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
 
+## 0.0.8
+
+### Nouveau
+
+- L’application est maintenant disponible en allemand.
+
 ## 0.0.7
 
 ### Nouveau

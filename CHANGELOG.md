@@ -4,6 +4,12 @@ For people who use the app: up to three parts per version, **New**, **Improved**
 plain lines each. This file is the reference; each language has its translation in
 `locales/<language>/CHANGELOG.md`. Steps: `docs/dev/DEVELOPMENT.md` (Releasing a version).
 
+## 0.0.8
+
+### New
+
+- The app is now available in German.
+
 ## 0.0.7
 
 ### New
