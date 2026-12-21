@@ -86,21 +86,33 @@ jobs:
           MATRIX_TARGET: ${{ matrix.target }}
         run: |
           mkdir installers
-          version="$(node -p "require('./package.json').version")"
-          arch="${MATRIX_TARGET%%-*}"
+          # Every file gets a name without the version, the same on every release, so the website
+          # can link to releases/latest/download/<name>. The version is in the address already
+          # (releases/download/v<version>/<name>), which latest.json uses. Names have no spaces:
+          # GitHub would turn them into dots.
+          case "$MATRIX_TARGET" in
+            x86_64-pc-windows-msvc) system=windows-x64; main=-setup.exe ;;
+            aarch64-apple-darwin) system=mac-apple-silicon; main=.dmg ;;
+            x86_64-apple-darwin) system=mac-intel; main=.dmg ;;
+            x86_64-unknown-linux-gnu) system=linux-x86_64; main=.AppImage ;;
+            *) echo "No file name for $MATRIX_TARGET" >&2; exit 1 ;;
+          esac
           bundle=target/release/bundle
-          # The update packages are the NSIS installer, the AppImage and, on macOS, the app as a
-          # tar.gz, each with its .sig. Names lose their spaces (GitHub would turn them into dots and
-          # break the addresses in latest.json); the macOS package, the same name on both Macs, gets
-          # the version and the processor.
           for file in $bundle/{nsis/*.exe,nsis/*.exe.sig,msi/*.msi,dmg/*.dmg,appimage/*.AppImage,appimage/*.AppImage.sig,deb/*.deb,macos/*.app.tar.gz,macos/*.app.tar.gz.sig}; do
             [ -f "$file" ] || continue
-            name="$(basename "$file")"
-            name="${name// /-}"
-            case "$name" in
-              *.app.tar.gz) name="${name%.app.tar.gz}_${version}_${arch}.app.tar.gz" ;;
-              *.app.tar.gz.sig) name="${name%.app.tar.gz.sig}_${version}_${arch}.app.tar.gz.sig" ;;
+            case "$file" in
+              *.exe) ending=-setup.exe ;;
+              *.exe.sig) ending=-setup.exe.sig ;;
+              *.app.tar.gz) ending=.app.tar.gz ;;
+              *.app.tar.gz.sig) ending=.app.tar.gz.sig ;;
+              *.AppImage.sig) ending=.AppImage.sig ;;
+              *) ending=".${file##*.}" ;;
             esac
+            name="Socle-Tools-$system$ending"
+            if [ -e "installers/$name" ]; then
+              echo "Two files would be named $name" >&2
+              exit 1
+            fi
             size_mb=$(( $(wc -c < "$file") / 1024 / 1024 ))
             echo "$name: $size_mb MB"
             if [ "$size_mb" -gt "$MAX_INSTALLER_MB" ]; then
@@ -108,6 +120,8 @@ jobs:
             fi
             cp "$file" "installers/$name"
           done
+          # The website's download button for this system links to this file: never publish without it.
+          [ -f "installers/Socle-Tools-$system$main" ] || { echo "Socle-Tools-$system$main was not built" >&2; exit 1; }
           ls installers | grep -q '\.sig$' || { echo "No signed update package was built" >&2; exit 1; }
           if [ "$RUNNER_OS" = Linux ]; then
             cp target/notices/THIRD_PARTY_LICENSES.txt installers/

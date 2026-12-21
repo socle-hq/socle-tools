@@ -21,7 +21,7 @@ const CHANGELOG = `# What's new
 - First public version.
 `
 
-const TEMPLATE = '{{CHANGES}}\n\nGet `Socle-Tools_{{VERSION}}_x64-setup.exe`. Sources: {{SOURCES}}\n'
+const TEMPLATE = '{{CHANGES}}\n\nGet `Socle-Tools-windows-x64-setup.exe`. Sources: {{SOURCES}}\n'
 
 test('takes only the section of the version, without the next one', () => {
   assert.equal(changelogSection(CHANGELOG, '0.2.0'), '### New\n\n- Turn a PDF into images.')
@@ -36,7 +36,7 @@ test('an empty section stops the release', () => {
   assert.throws(() => changelogSection('## 0.3.0\n\n## 0.2.0\n- x\n', '0.3.0'), /is empty/)
 })
 
-test('the notes put what is new first, the version in file names and the sources link', () => {
+test('the notes put what is new first and the sources link', () => {
   const notes = releaseNotes({
     template: TEMPLATE,
     changelog: CHANGELOG,
@@ -50,7 +50,6 @@ test('the notes put what is new first, the version in file names and the sources
     notes,
     /\[Every change since v0\.1\.0\]\(https:\/\/github\.com\/owner\/repo\/compare\/v0\.1\.0\.\.\.v0\.2\.0\)/,
   )
-  assert.match(notes, /Socle-Tools_0\.2\.0_x64-setup\.exe/)
   assert.match(notes, /Sources: https:\/\/example\.org\/deps/)
   assert.doesNotMatch(notes, /\{\{/)
 })

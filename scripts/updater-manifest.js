@@ -10,12 +10,13 @@
 const fs = require('node:fs')
 const path = require('node:path')
 
-// The update package of each target the app ships, by the name the release workflow gives it.
+// The update package of each target the app ships, by the name the release workflow gives it
+// (the same on every release; the version is in the address).
 const PACKAGES = {
-  'windows-x86_64': /-setup\.exe$/,
-  'darwin-aarch64': /_aarch64\.app\.tar\.gz$/,
-  'darwin-x86_64': /_x86_64\.app\.tar\.gz$/,
-  'linux-x86_64': /\.AppImage$/,
+  'windows-x86_64': /^Socle-Tools-windows-x64-setup\.exe$/,
+  'darwin-aarch64': /^Socle-Tools-mac-apple-silicon\.app\.tar\.gz$/,
+  'darwin-x86_64': /^Socle-Tools-mac-intel\.app\.tar\.gz$/,
+  'linux-x86_64': /^Socle-Tools-linux-x86_64\.AppImage$/,
 }
 
 function platformEntry(target, files, folder, baseUrl) {

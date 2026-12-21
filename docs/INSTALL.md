@@ -10,23 +10,23 @@ Go to your system: [Windows](#windows) · [macOS](#macos) · [Linux](#linux)
 
 ## Which file to download
 
-Download one file from the [latest release](https://github.com/socle-hq/socle-tools/releases/latest), where `<version>` is the version number:
+Download one file from the [latest release](https://github.com/socle-hq/socle-tools/releases/latest):
 
 | Your computer | File |
 | --- | --- |
-| Windows 10 or 11 | `Socle-Tools_<version>_x64-setup.exe` |
-| Mac with Apple Silicon (M1 and later) | `Socle-Tools_<version>_aarch64.dmg` |
-| Mac with Intel | `Socle-Tools_<version>_x64.dmg` |
-| Linux (any distribution) | `Socle-Tools_<version>_amd64.AppImage` |
-| Ubuntu or Debian | `Socle-Tools_<version>_amd64.deb` (instead of the AppImage) |
+| Windows 10 or 11 | `Socle-Tools-windows-x64-setup.exe` |
+| Mac with Apple Silicon (M1 and later) | `Socle-Tools-mac-apple-silicon.dmg` |
+| Mac with Intel | `Socle-Tools-mac-intel.dmg` |
+| Linux (any distribution) | `Socle-Tools-linux-x86_64.AppImage` |
+| Ubuntu or Debian | `Socle-Tools-linux-x86_64.deb` (instead of the AppImage) |
 
 **Which Mac do I have?** Open the Apple menu, choose **About This Mac**. "Chip Apple M1" (or M2, M3…) is Apple Silicon; "Processor Intel" is Intel.
 
-The other files of a release are not for installing: the `.msi` is for companies that deploy Windows apps, the `.sig` and `.app.tar.gz` files are for the app's automatic updates.
+File names are the same in every version; the release page says which version it is. The other files of a release are not for installing: the `.msi` is for companies that deploy Windows apps, the `.sig` and `.app.tar.gz` files are for the app's automatic updates.
 
 ## Windows
 
-1. Open `Socle-Tools_<version>_x64-setup.exe`.
+1. Open `Socle-Tools-windows-x64-setup.exe`.
 2. If a blue window says **Windows protected your PC**, choose **More info**, then **Run anyway**.
 3. Follow the installer. Socle Tools is then in the Start menu.
 
@@ -60,10 +60,10 @@ On some Macs the message is instead that macOS "cannot verify" the app. Close it
 1. Make the file executable: right-click it, **Properties > Permissions**, tick **Allow executing file as program**. Or in a terminal:
 
    ```
-   chmod +x Socle-Tools_*.AppImage
+   chmod +x Socle-Tools-linux-x86_64.AppImage
    ```
 
-2. Open it.
+2. Open it. It needs no extra library. If it says "No suitable fusermount binary found", install FUSE once (`sudo apt install fuse3` on Ubuntu and Debian), then open it again.
 
 **Ubuntu and Debian**: you can instead open the `.deb` file to install Socle Tools with your other apps.
 

@@ -33,10 +33,7 @@ function releaseNotes({ template, changelog, version, sources, repo, previousTag
   if (previousTag) {
     changes += `\n\n[Every change since ${previousTag}](https://github.com/${repo}/compare/${previousTag}...v${version})`
   }
-  return template
-    .replaceAll('{{CHANGES}}', changes)
-    .replaceAll('{{VERSION}}', version)
-    .replaceAll('{{SOURCES}}', sources)
+  return template.replaceAll('{{CHANGES}}', changes).replaceAll('{{SOURCES}}', sources)
 }
 
 function read(file) {
