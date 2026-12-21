@@ -2,6 +2,12 @@
 
 Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian yang sama.
 
+## 0.0.7
+
+### Ditingkatkan
+
+- Versi uji: tidak ada yang berubah di aplikasi.
+
 ## 0.0.6
 
 ### Baru
