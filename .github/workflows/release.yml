@@ -170,9 +170,15 @@ jobs:
           gh release view updates > /dev/null 2>&1 || gh release create updates --latest=false \
             --title "App updates" --notes "The update file installed apps check. Not an installer."
           gh release upload updates latest.json --clobber
-      # The website reads the version and CHANGELOG.md when it is built: rebuild it now that the
-      # release is out. It runs last, so if it fails the release and the update file are already
-      # published. WEBSITE_DEPLOY_TOKEN: fine-grained token, socle-website only, Actions read and write.
+
+  # The website reads the version and CHANGELOG.md when it is built: rebuild it once the release
+  # is out. A job of its own, so a failure here leaves the release published and "Re-run failed
+  # jobs" retries only this. WEBSITE_DEPLOY_TOKEN: fine-grained token, socle-website only,
+  # Actions read and write.
+  website:
+    needs: publish
+    runs-on: ubuntu-24.04
+    steps:
       - name: Rebuild the website
         env:
           GH_TOKEN: ${{ secrets.WEBSITE_DEPLOY_TOKEN }}
