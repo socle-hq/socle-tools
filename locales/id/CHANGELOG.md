@@ -2,6 +2,12 @@
 
 Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian yang sama.
 
+## 0.0.6
+
+### Baru
+
+- “Lihat yang baru”, di Pengaturan > Tentang dan di jendela pembaruan, membuka apa yang berubah di setiap versi.
+
 ## 0.0.5
 
 ### Ditingkatkan
