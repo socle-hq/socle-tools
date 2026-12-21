@@ -2,6 +2,12 @@
 
 Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
 
+## 0.0.7
+
+### Amélioré
+
+- Version de test : rien ne change dans l’application.
+
 ## 0.0.6
 
 ### Nouveau

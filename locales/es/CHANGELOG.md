@@ -2,6 +2,12 @@
 
 Traducción de `CHANGELOG.md` en la raíz, que es la referencia: mismas versiones y mismas partes.
 
+## 0.0.7
+
+### Mejorado
+
+- Versión de prueba: nada cambia en la aplicación.
+
 ## 0.0.6
 
 ### Nuevo
