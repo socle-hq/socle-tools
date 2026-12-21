@@ -4,8 +4,13 @@ Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian 
 
 ## 0.0.7
 
+### Baru
+
+- Situs Socle menampilkan yang baru di setiap versi, dalam bahasa Anda.
+
 ### Ditingkatkan
 
+- Tombol unduh di situs langsung memberi Anda filenya.
 - Versi uji: tidak ada yang berubah di aplikasi.
 
 ## 0.0.6

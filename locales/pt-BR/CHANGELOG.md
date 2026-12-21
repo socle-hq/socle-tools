@@ -4,8 +4,13 @@ Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e me
 
 ## 0.0.7
 
+### Novo
+
+- O site do Socle mostra as novidades de cada versão, no seu idioma.
+
 ### Melhorado
 
+- Os botões de download do site entregam o arquivo diretamente.
 - Versão de teste: nada muda no aplicativo.
 
 ## 0.0.6

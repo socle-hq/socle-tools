@@ -6,8 +6,13 @@ plain lines each. This file is the reference; each language has its translation 
 
 ## 0.0.7
 
+### New
+
+- The Socle website shows what is new in each version, in your language.
+
 ### Improved
 
+- The download buttons on the website give you the file directly.
 - Test version: nothing changes in the app.
 
 ## 0.0.6
