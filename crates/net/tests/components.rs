@@ -6,7 +6,7 @@ use std::fs;
 use std::net::TcpListener;
 use std::path::{Path, PathBuf};
 
-use minisign::KeyPair;
+use minisign::{KeyAlgorithm, KeyPair};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use socle_net::{Components, NetError, Version};
@@ -24,8 +24,9 @@ const YT_DLP: &str = "yt-dlp";
 struct TestKey(KeyPair);
 
 impl TestKey {
+    /// Ed25519, the algorithm of the real key and the only one minisign-verify reads.
     fn new() -> Self {
-        Self(KeyPair::generate_unencrypted_keypair().unwrap())
+        Self(KeyPair::generate_unencrypted_keypair(KeyAlgorithm::Ed25519).unwrap())
     }
 
     fn public(&self) -> String {

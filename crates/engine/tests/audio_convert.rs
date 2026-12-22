@@ -69,6 +69,30 @@ fn probe(path: &Path) -> Probe {
     }
 }
 
+/// The length of the sound once decoded. A raw AAC (ADTS) file states no length, so the one
+/// FFmpeg reports when it opens it is estimated from the bitrate ("this may be inaccurate") and
+/// moves with the encoder's rate control; decoding to WAV measures the samples themselves.
+fn decoded_seconds(path: &Path) -> f64 {
+    let decoded = path.with_file_name(".decoded.wav");
+    let stderr = ffmpeg(&[
+        "-i",
+        path.to_str().unwrap(),
+        "-c:a",
+        "pcm_s16le",
+        "-f",
+        "wav",
+        decoded.to_str().unwrap(),
+    ]);
+    assert!(
+        decoded.exists(),
+        "{} was not decoded: {stderr}",
+        path.display()
+    );
+    let seconds = probe(&decoded).seconds;
+    fs::remove_file(decoded).unwrap();
+    seconds
+}
+
 /// The `, 128 kb/s` FFmpeg appends to a stream's description, when it reports one.
 fn bitrate_kbps(rest: &str) -> Option<u64> {
     rest.split(" kb/s")
@@ -141,10 +165,10 @@ async fn a_wav_becomes_each_of_the_other_five_targets_with_its_codec_and_length(
         let converted = probe(output);
         assert_eq!(converted.audio.len(), 1, "{format}");
         assert_eq!(converted.audio[0].codec, codec, "{format}");
+        let length = decoded_seconds(output);
         assert!(
-            (converted.seconds - source.seconds).abs() <= 0.1,
-            "{format}: {} s for a {} s source",
-            converted.seconds,
+            (length - source.seconds).abs() <= 0.1,
+            "{format}: {length} s for a {} s source",
             source.seconds
         );
     }
