@@ -162,10 +162,10 @@ async fn a_wav_becomes_each_of_the_other_five_targets_with_its_codec_and_length(
             output,
             folder.path().join(format!("song-converted.{format}"))
         );
-        let converted = probe(&output);
+        let converted = probe(output);
         assert_eq!(converted.audio.len(), 1, "{format}");
         assert_eq!(converted.audio[0].codec, codec, "{format}");
-        let length = decoded_seconds(&output);
+        let length = decoded_seconds(output);
         assert!(
             (length - source.seconds).abs() <= 0.1,
             "{format}: {length} s for a {} s source",
