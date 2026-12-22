@@ -53,10 +53,6 @@ body {
   transition: translate var(--duration-press) var(--ease-out);
 }
 
-.link:hover > .link-forward {
-  translate: 3px 0;
-}
-
 .link:hover > .link-out {
   translate: 2px -2px;
 }

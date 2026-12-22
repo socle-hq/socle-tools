@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   ArrowUpRight,
   CircleAlert,
   CircleArrowDown,
@@ -243,7 +242,6 @@ function UpdateStatus({ result, onSee }: { result: UpdateResult | null; onSee():
         {t('update-found', { version: result.version })}
         <button type="button" className={cn(LINK, 'font-normal text-muted-foreground')} onClick={onSee}>
           {t('update-see')}
-          <ArrowRight className="link-forward size-3.5" aria-hidden />
         </button>
       </p>
     )

@@ -2,6 +2,12 @@
 
 Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian yang sama.
 
+## 0.0.9
+
+### Diperbaiki
+
+- Di Linux, AppImage kembali dapat mengompres PDF, begitu juga alat lain yang sebelumnya ditolak.
+
 ## 0.0.8
 
 ### Baru

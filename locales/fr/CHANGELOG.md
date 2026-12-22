@@ -2,6 +2,12 @@
 
 Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
 
+## 0.0.9
+
+### Corrigé
+
+- Sous Linux, l’AppImage compresse de nouveau les PDF, comme les autres outils qui étaient refusés.
+
 ## 0.0.8
 
 ### Nouveau
