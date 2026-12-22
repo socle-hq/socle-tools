@@ -67,6 +67,38 @@ jobs:
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      # linuxdeploy, which Tauri runs to make the AppImage, rewrites the library path of every
+      # program and library it bundles: the sidecars and PDFium no longer match their pins and the
+      # app refuses them. Put the pinned files back, rebuild the AppImage around its own runtime with
+      # the same compression, and sign the update package again.
+      - name: Put the pinned files back in the AppImage
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          MATRIX_TARGET: ${{ matrix.target }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          sudo apt-get install -y --no-install-recommends squashfs-tools > /dev/null
+          appimage="$(ls target/release/bundle/appimage/*.AppImage)"
+          offset="$("$appimage" --appimage-offset)"
+          compression="$(unsquashfs -s -o "$offset" "$appimage" | awk '/^Compression/ { print $2 }')"
+          root="$RUNNER_TEMP/appdir"
+          unsquashfs -q -no-progress -o "$offset" -d "$root" "$appimage"
+          for binary in $(node -p "require('./deps/sidecars.json').sidecars.map((s) => s.binary).join(' ')"); do
+            cp "app/src-tauri/binaries/$binary-$MATRIX_TARGET" "$root/usr/bin/$binary"
+          done
+          for library in app/src-tauri/libraries/*; do
+            find "$root" -type f -name "$(basename "$library")" -exec cp "$library" {} \;
+          done
+          head -c "$offset" "$appimage" > "$RUNNER_TEMP/runtime"
+          mksquashfs "$root" "$RUNNER_TEMP/image.squashfs" -root-owned -noappend -no-xattrs \
+            -comp "$compression" -quiet
+          cat "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/image.squashfs" > "$appimage"
+          chmod +x "$appimage"
+          rm -f "$appimage.sig"
+          pnpm tauri signer sign "$appimage"
+          test -f "$appimage.sig"
       - name: Check the sidecars and PDFium in the build
         shell: bash
         run: |
@@ -127,6 +159,40 @@ jobs:
             cp target/notices/THIRD_PARTY_LICENSES.txt installers/
           fi
           ls installers | grep -q . || { echo "No installer was built" >&2; exit 1; }
+      # Every package is opened and each sidecar and PDFium inside compared with its pin: a packaging
+      # tool that changes one stops the release here, not a feature on the user's computer.
+      - name: Check the pinned files in every package
+        shell: bash
+        env:
+          MATRIX_TARGET: ${{ matrix.target }}
+        run: |
+          unpacked="$RUNNER_TEMP/unpacked"
+          check() { node scripts/check-bundled-files.js "$MATRIX_TARGET" "$1" "$2"; }
+          case "$RUNNER_OS" in
+            Linux)
+              appimage="$(ls installers/*.AppImage)"
+              unsquashfs -q -no-progress -o "$("$appimage" --appimage-offset)" -d "$unpacked/appimage" "$appimage"
+              check AppImage "$unpacked/appimage"
+              dpkg-deb -x installers/*.deb "$unpacked/deb"
+              check .deb "$unpacked/deb"
+              ;;
+            macOS)
+              mkdir -p "$unpacked/update"
+              tar -xzf installers/*.app.tar.gz -C "$unpacked/update"
+              check .app.tar.gz "$unpacked/update"
+              mkdir -p "$unpacked/dmg"
+              hdiutil attach -nobrowse -readonly -mountpoint "$unpacked/dmg" installers/*.dmg > /dev/null
+              check .dmg "$unpacked/dmg"
+              hdiutil detach "$unpacked/dmg" > /dev/null
+              ;;
+            Windows)
+              7z x -y -o"$unpacked/setup" installers/*-setup.exe > /dev/null
+              check -setup.exe "$unpacked/setup"
+              MSYS_NO_PATHCONV=1 msiexec /a "$(cygpath -w installers/*.msi)" /qn \
+                TARGETDIR="$(cygpath -w "$unpacked/msi")"
+              check .msi "$unpacked/msi"
+              ;;
+          esac
       - uses: actions/upload-artifact@v7
         with:
           name: installers-${{ matrix.target }}

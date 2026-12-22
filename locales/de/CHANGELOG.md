@@ -2,6 +2,12 @@
 
 Übersetzung von `CHANGELOG.md` im Stammverzeichnis, das maßgeblich ist: gleiche Versionen und gleiche Abschnitte.
 
+## 0.0.9
+
+### Behoben
+
+- Unter Linux komprimiert das AppImage wieder PDFs, ebenso die anderen Werkzeuge, die abgelehnt wurden.
+
 ## 0.0.8
 
 ### Neu
