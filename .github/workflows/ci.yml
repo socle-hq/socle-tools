@@ -1,7 +1,7 @@
 # Checks pull requests on Windows, macOS and Linux (docs/dev/ARCHITECTURE.md §14). A quick job on
 # Linux runs the fast checks on every push. The full `pnpm check` on the three systems starts only
 # when it passes and the pull request is ready for review (not a draft), and is skipped when a pull
-# request changes only Markdown. Installers are built on dev, or by hand for any branch (Run workflow).
+# request changes only Markdown. Installers are built on main, or by hand for any branch (Run workflow).
 # The `ci` job sums them up: it is the one check branch protection requires.
 
 name: ci
@@ -10,9 +10,10 @@ on:
   pull_request:
     # ready_for_review: a draft turned ready runs the full check.
     types: [opened, synchronize, reopened, ready_for_review]
-  # Runs on dev too, so that pull requests start from its caches, and builds the installers there.
+  # Runs on main and the release branches too, so that pull requests start from their caches, and
+  # builds the installers there.
   push:
-    branches: [dev]
+    branches: [main, 'release/**']
   # Builds the installers of any branch, to try it by hand before it merges.
   workflow_dispatch:
 
@@ -33,7 +34,7 @@ jobs:
     outputs:
       docs-only: ${{ steps.changes.outputs.docs-only }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Find whether only Markdown changed
@@ -73,12 +74,12 @@ jobs:
         runner: [windows-latest, macos-latest, ubuntu-24.04]
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
         with:
           rust-cache-key: build
       # fetch-deps keeps a file already there only if its SHA-256 matches deps/.
-      - uses: actions/cache@v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             app/src-tauri/binaries
@@ -93,7 +94,7 @@ jobs:
       # AppImage or .deb in WSLg or on a Linux computer, the disk image on a Mac, the installers on Windows.
       - name: Keep the installers
         if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: socle-tools-${{ runner.os }}
           path: |

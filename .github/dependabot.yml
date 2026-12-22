@@ -1,0 +1,11 @@
+# The actions are pinned to a commit (a tag can be moved to other code); Dependabot proposes the
+# new commits once a week, in one pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ['/', '/.github/actions/*']
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
