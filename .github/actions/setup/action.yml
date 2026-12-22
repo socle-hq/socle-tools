@@ -59,8 +59,10 @@ runs:
 
     # The same build of libheif as on a development computer (DEVELOPMENT §2): static, the
     # libde265 (HEIC) and dav1d (AVIF) decoders, no x265 encoder, from the vcpkg commit pinned in
-    # deps/sources.sh. Built packages are kept in a cache keyed on that commit, so only a change of
-    # it rebuilds them.
+    # deps/sources.sh. Built packages are kept in a cache. vcpkg names each package by a hash of
+    # its inputs, the compiler included, so a runner image update can make every cached package
+    # unusable while the cache key still matches; a cache is therefore saved under a new key
+    # whenever the build produced packages the restored one did not have.
     - name: Choose the vcpkg triplet
       shell: bash
       run: |
@@ -87,10 +89,14 @@ runs:
           echo "SYSTEM_DEPS_LIBHEIF_LINK=static" >> "$GITHUB_ENV"
         fi
         mkdir -p "${{ runner.temp }}/vcpkg-archives"
-    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/vcpkg-archives
-        key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ env.VCPKG_TRIPLET }}-libheif
+        key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ env.VCPKG_TRIPLET }}-libheif-${{ github.run_id }}
+        restore-keys: vcpkg-${{ env.VCPKG_COMMIT }}-${{ env.VCPKG_TRIPLET }}-libheif-
+    - name: List the cached vcpkg packages
+      shell: bash
+      run: find "${{ runner.temp }}/vcpkg-archives" -type f | sort > "${{ runner.temp }}/vcpkg-before.txt"
     - name: Get vcpkg
       shell: bash
       run: |
@@ -109,3 +115,18 @@ runs:
     - name: Build libheif
       shell: bash
       run: '"$VCPKG_ROOT/vcpkg" install "libheif[core,libde265,dav1d]:$VCPKG_TRIPLET"'
+    - name: Check for new vcpkg packages
+      id: vcpkg-new
+      shell: bash
+      run: |
+        find "${{ runner.temp }}/vcpkg-archives" -type f | sort > "${{ runner.temp }}/vcpkg-after.txt"
+        if cmp --silent "${{ runner.temp }}/vcpkg-before.txt" "${{ runner.temp }}/vcpkg-after.txt"; then
+          echo "save=false" >> "$GITHUB_OUTPUT"
+        else
+          echo "save=true" >> "$GITHUB_OUTPUT"
+        fi
+    - if: steps.vcpkg-new.outputs.save == 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.temp }}/vcpkg-archives
+        key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ env.VCPKG_TRIPLET }}-libheif-${{ github.run_id }}
