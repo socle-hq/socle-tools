@@ -27,7 +27,7 @@ img-parts = "0.4.2"
 kamadak-exif = "0.6.2"
 libheif-rs = "3.0.0"
 lopdf = { version = "0.48.0", default-features = false, features = ["rayon"] }
-minisign = "0.10.0"
+minisign = "0.11.0"
 minisign-verify = "0.3.0"
 mozjpeg = "0.10.13"
 oxipng = { version = "10.2.1", default-features = false, features = ["parallel"] }
