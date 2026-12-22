@@ -1,11 +1,35 @@
-# The actions are pinned to a commit (a tag can be moved to other code); Dependabot proposes the
-# new commits once a week, in one pull request.
+# Version updates, grouped so that a month of minor and patch releases is one pull request per
+# ecosystem; a major version gets its own, since it may need code changes. Security updates are
+# separate and immediate (Settings, Advanced Security, Dependabot security updates). A release must
+# be a week old before it is proposed (cooldown), like pnpm's minimum release age. Policy:
+# docs/dev/BRANCHES-AND-RELEASES.md, Dependencies.
 version: 2
 updates:
+  # The actions are pinned to a commit (a tag can be moved to other code).
   - package-ecosystem: github-actions
     directories: ['/', '/.github/actions/*']
     schedule:
-      interval: weekly
+      interval: monthly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ['*']
+  - package-ecosystem: cargo
+    directory: '/'
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      rust:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: '/'
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        update-types: [minor, patch]

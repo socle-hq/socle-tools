@@ -22,6 +22,7 @@ const SCRIPT_TEST_FILES = [
   'scripts/updater-manifest.test.js',
   'scripts/release-notes.test.js',
   'scripts/check-bundled-files.test.js',
+  'scripts/deps-watch.test.js',
 ]
 
 const GROUPS = [
