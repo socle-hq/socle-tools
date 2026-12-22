@@ -116,7 +116,7 @@ x264 (a commit, no releases) and LAME (no release since 3.100) are not watched.
 
 | Dependency | Steps |
 | --- | --- |
-| FFmpeg, qpdf, a library in `deps/sources.sh` | Pull request that changes its version, address and SHA-256 in `deps/sources.sh` (and the FFmpeg configuration if needed). Once merged, run `deps` (Actions, Run workflow): it builds the three systems, publishes `deps-<date>` and opens the pull request that pins it in `deps/sidecars.json`. Merge it; the next version ships the new builds. |
+| FFmpeg, qpdf, a library in `deps/sources.sh` | On a branch from `main`, change its version, address and SHA-256 in `deps/sources.sh` (and the FFmpeg configuration if needed) and push it. Run `deps` on that branch (Actions, `deps`, Run workflow, choose the branch): it builds the three systems, publishes `deps-<date>` and opens a pull request from that branch that also pins the new builds in `deps/sidecars.json` (a test requires both to agree, so the change cannot be merged alone). Close and reopen that pull request to start its CI, then merge it. |
 | libheif, libde265 | The same, with `VCPKG_COMMIT` moved to a vcpkg commit whose ports carry the new version. |
 | PDFium | Only to a branch that `pdfium-render` supports (its `pdfium_<branch>` feature): update the crate and `deps/libraries.json` (release, addresses, SHA-256 of each archive and library) together. |
 | Deno | `node scripts/pin-deno.js <version>` rewrites `deps/deno.json`; the app downloads it on first need. |
