@@ -12,7 +12,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use minisign::KeyPair;
+use minisign::{KeyAlgorithm, KeyPair};
 
 const PUBLIC_KEY_COMMENT: &str = "Socle Tools component manifest";
 
@@ -38,7 +38,9 @@ fn run() -> Result<(), String> {
         .map_err(|error| format!("cannot find the repository: {error}"))?;
     check_outside(&secret_path, &repository)?;
 
-    let keys = KeyPair::generate_unencrypted_keypair()
+    // Ed25519, not minisign's default SLH-DSA: installed apps check the manifest with
+    // minisign-verify and the workflow signs with the apt minisign, which both know only Ed25519.
+    let keys = KeyPair::generate_unencrypted_keypair(KeyAlgorithm::Ed25519)
         .map_err(|error| format!("cannot make a key pair: {error}"))?;
     let public = keys
         .pk
