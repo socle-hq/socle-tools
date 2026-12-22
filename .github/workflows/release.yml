@@ -167,6 +167,7 @@ jobs:
           MATRIX_TARGET: ${{ matrix.target }}
         run: |
           unpacked="$RUNNER_TEMP/unpacked"
+          mkdir -p "$unpacked"
           check() { node scripts/check-bundled-files.js "$MATRIX_TARGET" "$1" "$2"; }
           case "$RUNNER_OS" in
             Linux)
