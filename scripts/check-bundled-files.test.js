@@ -7,7 +7,7 @@ const os = require('node:os')
 const path = require('node:path')
 const test = require('node:test')
 
-const { pinnedFiles, problems } = require('./check-bundled-files.js')
+const { filesUnder, pinnedFiles, problems } = require('./check-bundled-files.js')
 
 const sha = (text) => crypto.createHash('sha256').update(text).digest('hex')
 
@@ -69,6 +69,22 @@ test('a sidecar rewritten by the packaging fails, naming the package and the fil
 test('a package without a pinned file fails', () => {
   const files = unpackedPackage({ 'usr/bin/qpdf': 'qpdf' })
   assert.deepEqual(problems(pinned, files, '.deb'), ['.deb: libpdfium.so is missing'])
+})
+
+test('a link out of the package, like the Applications link of a .dmg, is not followed', (t) => {
+  const [qpdf, pdfium] = unpackedPackage({
+    'Socle Tools.app/qpdf': 'qpdf',
+    'Socle Tools.app/libpdfium.so': 'pdfium',
+  })
+  const folder = path.dirname(path.dirname(qpdf))
+  const outside = unpackedPackage({ 'Other.app/qpdf': 'another qpdf' })[0]
+  try {
+    fs.symlinkSync(path.dirname(outside), path.join(folder, 'Applications'), 'dir')
+  } catch (error) {
+    t.skip(`links cannot be made here: ${error.code}`)
+    return
+  }
+  assert.deepEqual(filesUnder(folder).sort(), [pdfium, qpdf].sort())
 })
 
 test('a target without a pin is refused', () => {
