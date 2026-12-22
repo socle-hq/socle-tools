@@ -71,7 +71,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [windows-latest, macos-latest, ubuntu-24.04]
+        # The systems release.yml builds on, so CI tests what ships (Intel macOS is left to the
+        # release: its runners are scarce and slow).
+        runner: [windows-2025, macos-15, ubuntu-22.04]
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
