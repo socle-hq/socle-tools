@@ -23,8 +23,8 @@ runs:
           libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev \
           nasm pkg-config
 
-    - uses: pnpm/action-setup@v6
-    - uses: actions/setup-node@v7
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version-file: .nvmrc
         cache: pnpm
@@ -35,7 +35,7 @@ runs:
     - name: Install the Rust toolchain from rust-toolchain.toml
       shell: bash
       run: rustup toolchain install
-    - uses: Swatinem/rust-cache@v2
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
         key: ${{ inputs.rust-cache-key }}
     # cargo-deny and cargo-about, at the versions scripts/licenses.js pins.
@@ -48,7 +48,7 @@ runs:
           const tools = Object.entries(CARGO_TOOLS).map(([tool, { version }]) => tool + '@' + version)
           console.log('tools=' + tools.join(','))
         " >> "$GITHUB_OUTPUT"
-    - uses: taiki-e/install-action@v2
+    - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
       with:
         tool: ${{ steps.licence-tools.outputs.tools }}
     # dav1d's assembly for Intel needs NASM, which the Intel macOS runners do not have.
@@ -87,7 +87,7 @@ runs:
           echo "SYSTEM_DEPS_LIBHEIF_LINK=static" >> "$GITHUB_ENV"
         fi
         mkdir -p "${{ runner.temp }}/vcpkg-archives"
-    - uses: actions/cache@v6
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ runner.temp }}/vcpkg-archives
         key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ env.VCPKG_TRIPLET }}-libheif

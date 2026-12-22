@@ -8,6 +8,7 @@ import { useAppUpdateStore } from '@/lib/stores/app-update'
 import { useDroppedFilesStore } from '@/lib/stores/dropped-files'
 import { useJobsStore } from '@/lib/stores/jobs'
 import { useNavigationStore } from '@/lib/stores/navigation'
+import { useQuitStore } from '@/lib/stores/quit'
 import { useSplashStore } from '@/lib/stores/splash'
 import { DEFAULT_SETTINGS, useSettingsStore } from '@/lib/stores/settings'
 
@@ -21,6 +22,7 @@ export function resetStores(overrides: Partial<typeof DEFAULT_SETTINGS> = {}): v
   useAppUpdateStore.getState().reset()
   useDroppedFilesStore.getState().clear()
   useNavigationStore.getState().reset()
+  useQuitStore.getState().reset()
   useSplashStore.setState({ phase: 'done' })
   void api.set_settings(settings)
 }
@@ -30,3 +32,6 @@ export function renderApp(initialEntry = '/') {
   const router = createAppRouter(history)
   return { router, ...render(<App router={router} />) }
 }
+
+/** The language menu, in the order it lists the shipped languages, each in its own name. */
+export const LANGUAGE_NAMES = ['English', 'Français', 'Deutsch', 'Español', 'Português', 'Bahasa Indonesia']

@@ -11,7 +11,7 @@ export function BackButton() {
     <Button
       variant="ghost"
       size="sm"
-      className="-ms-1.5 self-start px-2 text-muted-foreground hover:text-foreground"
+      className="back-button -ms-1.5 self-start px-2 text-muted-foreground hover:text-foreground"
       aria-label={t('back-to', { destination: t(origin.labelKey) })}
       onClick={goBack}
     >

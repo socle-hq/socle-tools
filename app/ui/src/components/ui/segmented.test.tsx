@@ -48,15 +48,15 @@ describe('Segmented', () => {
     expect(radio('PNG').tabIndex).toBe(-1)
   })
 
-  it('START-15 criterion 2: the chosen option is lighter with a white, bolder label in dark mode', () => {
+  it('START-15 criterion 2: the chosen option sits on a soft Pine highlight with a Pine, bolder label', () => {
     render(<SegmentedHarness />)
 
     const chosen = radio('JPG')
-    expect(chosen.className).toContain('dark:bg-neutral-700')
-    expect(chosen.className).toContain('dark:border-neutral-600')
-    expect(chosen.className).toContain('dark:text-neutral-0')
-    expect(chosen.className).toContain('dark:font-semibold')
-    expect(radio('PNG').className).not.toContain('dark:bg-neutral-700')
+    expect(chosen.className).toContain('text-primary-soft-foreground')
+    expect(chosen.className).toContain('font-semibold')
+    expect(radio('PNG').className).not.toContain('text-primary-soft-foreground')
+    const group = screen.getByRole('radiogroup', { name: 'Format' })
+    expect(group.querySelector('.bg-primary-soft')).not.toBeNull()
   })
 
   it('START-15 criterion 4: the selector fills its panel and its options share the width', () => {

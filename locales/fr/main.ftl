@@ -352,7 +352,7 @@ home-drop-description = PDF, images ou vidéo. Rien ne quitte cet ordinateur.
 home-choose-files = Choisir des fichiers
 home-or = ou
 home-search-label = Que voulez-vous faire ?
-home-search-placeholder = Que voulez-vous faire ? Essayez « compresser », « HEIC », « WhatsApp »…
+home-search-placeholder = Que voulez-vous faire ? Essayez « compresser », « fusionner »…
 home-search-no-results = Aucun outil pour cela pour l'instant. Essayez « compresser », « convertir » ou « fusionner ».
 home-results-label = Outils correspondants
 home-common-tasks = Tâches courantes
@@ -659,6 +659,8 @@ update-ready = La mise à jour est prête.
 update-restart = Redémarrer pour mettre à jour
 update-retry = Réessayer
 update-manual = Ouvrir la page de téléchargement
+# Opens the release page of a version, with what is new in it (UPD-09).
+whats-new = Voir les nouveautés
 update-check = Vérifier les mises à jour
 update-checking = Vérification…
 update-see = Voir
@@ -667,3 +669,13 @@ update-found = La version { $version } est disponible.
 error-update-check-failed = La mise à jour n'a pas pu être vérifiée. Vérifiez votre connexion, puis réessayez.
 error-update-download-failed = La mise à jour n'a pas pu être téléchargée. Vérifiez votre connexion, puis réessayez.
 error-update-signature-invalid = Cette mise à jour n'a pas passé son contrôle de sécurité et a été refusée. Rien n'a été installé.
+
+## JOB-16
+
+quit-title = Quitter Socle Tools ?
+quit-body = { $count ->
+    [one] { $count } tâche est encore en cours ou en attente. Quitter l'arrête ; les fichiers déjà terminés sont conservés.
+   *[other] { $count } tâches sont encore en cours ou en attente. Quitter les arrête ; les fichiers déjà terminés sont conservés.
+  }
+quit-keep-working = Continuer à travailler
+quit-anyway = Quitter quand même

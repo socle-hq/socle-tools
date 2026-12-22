@@ -54,7 +54,8 @@
 
   /* ---------- Motion ---------- */
   --duration-fast:120ms; --duration-base:200ms; --duration-slow:320ms;
-  --ease-out:cubic-bezier(.22,.9,.24,1); --ease-in-out:cubic-bezier(.65,0,.35,1); --ease-spring:cubic-bezier(.34,1.45,.64,1);
+  --duration-press:150ms; --duration-slide:300ms; --duration-pop-in:180ms; --duration-pop-out:140ms; --duration-swap-out:130ms; --duration-swap-in:260ms;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-in:cubic-bezier(.4,0,1,1); --ease-in-out:cubic-bezier(.65,0,.35,1); --ease-spring:cubic-bezier(.34,1.45,.64,1);
 
   /* ---------- Layers ---------- */
   --z-base:0; --z-sticky:100; --z-dropdown:200; --z-overlay:300; --z-modal:400; --z-popover:500; --z-tooltip:600; --z-toast:700;
@@ -165,14 +166,15 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
    4. Components
    ============================================================ */
 /* Button */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:var(--control-md);padding:0 var(--space-4);border-radius:var(--radius-md);border:1px solid transparent;font-weight:600;font-size:var(--text-base);cursor:default;white-space:nowrap;transition:background var(--duration-fast),border-color var(--duration-fast),transform var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:var(--control-md);padding:0 var(--space-4);border-radius:var(--radius-md);border:1px solid transparent;font-weight:600;font-size:var(--text-base);cursor:default;white-space:nowrap;transition:background var(--duration-fast),border-color var(--duration-fast),transform var(--duration-press) var(--ease-out),box-shadow var(--duration-fast)}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:var(--primary);color:var(--primary-foreground);box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn-primary:hover{background:var(--primary-hover)}
-.btn-secondary{background:var(--secondary);color:var(--secondary-foreground)} .btn-secondary:hover{background:var(--secondary-hover)}
-.btn-outline{background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-sm)} .btn-outline:hover{background:var(--muted)}
-.btn-ghost{background:transparent} .btn-ghost:hover{background:var(--accent)}
-.btn-danger{background:var(--destructive);color:var(--destructive-foreground)}
+.btn-destructive{background:var(--surface);border-color:var(--border);color:var(--destructive-text);box-shadow:var(--shadow-sm)}.btn-destructive:hover{background:color-mix(in srgb,var(--destructive) 10%,var(--surface))}
+ 
+.btn-outline{background:var(--surface);border-color:var(--border);color:var(--foreground);box-shadow:var(--shadow-sm)} .btn-outline:hover{background:var(--muted)}
+.btn-ghost{background:transparent;color:var(--foreground)} .btn-ghost:hover{background:var(--accent)}
+
 .btn-sm{height:var(--control-sm);padding:0 var(--space-3);font-size:var(--text-sm);border-radius:var(--radius-sm)} .btn-lg{height:var(--control-lg);padding:0 var(--space-5);font-size:var(--text-md);border-radius:var(--radius-lg)}
 .btn-icon{width:var(--control-md);padding:0} .btn-sm.btn-icon{width:var(--control-sm)}
 .btn[disabled]{opacity:.45;pointer-events:none}
@@ -221,7 +223,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .radio-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .radio-card{padding:14px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--surface);transition:border-color var(--duration-fast),box-shadow var(--duration-fast)}
 .radio-card b{display:block;font-weight:600} .radio-card span{font-size:var(--text-sm);color:var(--muted-foreground)}
-.radio-card.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.radio-card.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary);background:var(--primary-soft)}
 
 /* Slider */
 .slider{position:relative;height:20px;display:flex;align-items:center}
@@ -291,13 +293,15 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 
 
 /* ---------- Review shell (outside the app) ---------- */
-.review{display:flex;align-items:center;gap:var(--space-4);padding:14px max(20px,env(safe-area-inset-left,0px));position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface-sunken) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.review{--review-w:240px;position:fixed;inset:0 auto 0 0;width:var(--review-w);display:flex;flex-direction:column;gap:var(--space-2);padding:16px 12px 24px max(12px,env(safe-area-inset-left,0px));z-index:50;background:var(--surface-sunken);border-right:1px solid var(--border);overflow-y:auto}
+.review-head{position:sticky;top:-16px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin:-16px 0 0;padding:16px 4px 8px 10px;background:var(--surface-sunken)}
 .review b{font-weight:700;white-space:nowrap}
-.states{display:flex;gap:var(--space-1);overflow-x:auto;flex:1;min-width:0;padding:2px}
-.states button{border:0;background:transparent;color:var(--muted-foreground);font-weight:500;font-size:var(--text-sm);padding:6px 10px;border-radius:var(--radius-sm);white-space:nowrap}
+.states{display:flex;flex-direction:column;gap:1px}
+.states h4{margin:14px 10px 4px;font-size:var(--text-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground)}
+.states button{border:0;background:transparent;color:var(--muted-foreground);font-weight:500;font-size:var(--text-sm);padding:6px 10px;border-radius:var(--radius-sm);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .states button:hover{background:var(--accent);color:var(--foreground)}
 .states button.on{background:var(--surface);color:var(--foreground);box-shadow:0 0 0 1px var(--border)}
-.stagewrap{padding:28px max(20px,env(safe-area-inset-right,0px)) 40px max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center;gap:14px}
+.stagewrap{margin-left:240px;padding:28px max(20px,env(safe-area-inset-right,0px)) 40px max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center;gap:14px}
 .note{max-width:1280px;width:100%;color:var(--muted-foreground);font-size:var(--text-sm)}
 .note b{color:var(--foreground)}
 
@@ -320,9 +324,19 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .nav.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:0 var(--radius-xs) var(--radius-xs) 0;background:var(--highlight-brand)}
 .nav .count{margin-left:auto;font-size:var(--text-xs);font-weight:700;background:rgba(255,255,255,.14);color:#fff;border-radius:var(--radius-full);padding:1px 7px}
 .nav-label{margin:16px 10px 6px;font-size:var(--text-xs);color:var(--sidebar-label);letter-spacing:0;font-weight:600}
-.win.collapsed .brand{flex-direction:column;gap:var(--space-2);padding:2px 0 0}.win.collapsed .brand::after{content:"";width:28px;height:1px;background:var(--sidebar-border);margin:10px 0 12px}.win.collapsed .brand .full{display:none}.win.collapsed .brand .mark{display:block}
+.win.collapsed .brand{justify-content:center;padding:2px 0 0;margin-bottom:16px;position:relative}.win.collapsed .brand .full{display:none}.win.collapsed .brand .mark{display:block}
+/* Collapsed, the symbol is the expand button: the panel icon shows on hover or keyboard focus. */
+.win.collapsed .brand .collapse{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;opacity:0}
+.win.collapsed .brand:hover .mark,.win.collapsed .brand:has(.collapse:focus-visible) .mark{visibility:hidden}
+.win.collapsed .brand:hover .collapse,.win.collapsed .brand .collapse:focus-visible{opacity:1;background:var(--sidebar-active);color:#fff}
 .win.collapsed .nav{justify-content:center;padding:0}.win.collapsed .nav .lbl,.win.collapsed .nav .count{display:none}
 .win.collapsed .nav-label{font-size:0;height:1px;background:var(--sidebar-border);margin:12px 6px}
+/* A new version: a compact row above Settings, an arrow in a light circle and the version number. */
+.upd{display:flex;align-items:center;gap:10px;height:36px;margin:0 0 6px;padding:0 8px;border:0;border-radius:var(--radius-md);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--sidebar-border);color:var(--sidebar-foreground);font-size:var(--text-sm);font-weight:700;white-space:nowrap;text-align:left;width:100%}
+.upd:hover{background:var(--sidebar-active)}
+.upd .ci{width:20px;height:20px;border-radius:50%;background:var(--sidebar-foreground);color:var(--sidebar);display:flex;align-items:center;justify-content:center;flex:none}.upd .ci .icon{width:12px;height:12px;stroke-width:2.6}
+.upd .ver{margin-left:auto;font-size:var(--text-xs);font-weight:600;color:var(--sidebar-muted);font-variant-numeric:tabular-nums}
+.win.collapsed .upd{justify-content:center;padding:0;background:transparent;box-shadow:none}.win.collapsed .upd .lbl,.win.collapsed .upd .ver{display:none}
 .main{min-width:0;overflow:auto;position:relative}
 .page{padding:28px 36px 40px;display:flex;flex-direction:column;gap:22px;max-width:980px}
 .ph{display:flex;align-items:center;gap:14px}
@@ -383,8 +397,8 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 
 /* Tool screen */
 .tool-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--space-5);align-items:start}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:20px;display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
-.settings .panel{border:0;border-radius:var(--radius-2xl);box-shadow:0 0 0 1px var(--border)}
+.panel{background:var(--surface);border:0;border-radius:var(--radius-2xl);box-shadow:0 0 0 1px var(--border);padding:20px;display:flex;flex-direction:column;gap:var(--space-4);min-width:0}
+
 .panel h2{margin:0;font-size:var(--text-base);font-weight:600;display:flex;align-items:center;gap:var(--space-2)}
 .panel h2 .badge{margin-left:auto}
 .files{display:flex;flex-direction:column}
@@ -430,7 +444,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .qopt.on .dot-r{border-color:var(--primary)}
 .qopt.on .dot-r::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--primary)}
 .qopt:has(input:focus-visible){outline:2px solid var(--ring);outline-offset:-2px}
-.qopt.on{background:color-mix(in srgb,var(--primary) 6%,transparent)}
+.qopt.on{background:var(--primary-soft)}
 .qname{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}
 .qname b{font-weight:600}.qname span{font-size:var(--text-sm);color:var(--muted-foreground)}
 .qtag{font-size:var(--text-sm);color:var(--muted-foreground)}
@@ -523,7 +537,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mode{border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;background:var(--surface);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:var(--space-1)}
 .mode b{font-weight:600}.mode span{font-size:var(--text-sm);color:var(--muted-foreground)}
-.mode.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.mode.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary);background:var(--primary-soft)}
 .plist{display:flex;flex-direction:column;border-top:1px solid var(--border)}
 .prow{display:flex;align-items:center;gap:var(--space-3);padding:12px 0;border-bottom:1px solid var(--border)}
 .prow .icon{color:var(--muted-foreground)}
@@ -588,7 +602,7 @@ details.panel>.inner{padding:4px 20px 20px;display:flex;flex-direction:column;ga
 .settings{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px}
 .snav{display:flex;flex-direction:column;gap:2px}
 .snav button{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:var(--radius-sm);color:var(--muted-foreground);font-weight:500}
-.snav button.on{background:var(--surface);color:var(--foreground);box-shadow:0 0 0 1px var(--border)}
+.snav button:hover:not(.on){background:var(--accent);color:var(--foreground)}.snav button.on{background:var(--primary-soft);color:var(--primary-soft-foreground);font-weight:600}
 .srow{display:flex;align-items:center;gap:var(--space-4);padding:16px 0;border-top:1px solid var(--border)}
 .srow:first-of-type{border-top:0}
 .srow .t{flex:1;min-width:0}.srow .t b{display:block;font-weight:600}.srow .t span{font-size:var(--text-sm);color:var(--muted-foreground)}
@@ -743,7 +757,7 @@ button.qtitle:focus-visible{outline:2px solid var(--ring);outline-offset:2px;bor
 .qins>.qin{display:flex;align-items:center;gap:12px}
 .qins .qsrc{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qins .qsz{margin-left:auto}
-.qalert{border-radius:var(--radius-md);background:color-mix(in srgb,var(--destructive) 6%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--destructive) 24%,transparent);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.qalert{border-radius:var(--radius-md);background:color-mix(in srgb,var(--destructive) 10%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--destructive) 24%,transparent);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
 .qalert p{margin:0;line-height:1.5;color:var(--foreground)}
 .qalert .qarow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .qlink{font:500 var(--text-sm) var(--font-sans);color:var(--muted-foreground);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -773,7 +787,42 @@ button.qtitle:focus-visible{outline:2px solid var(--ring);outline-offset:2px;bor
 .win .toast-host{position:absolute;right:20px;bottom:20px}
 
 @media (max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-layout,.settings{grid-template-columns:1fr}.body{--side:64px}.side .lbl,.side .count,.brand .full{display:none}.brand .mark{display:block}.nav{justify-content:center;padding:0}.nav-label{font-size:0;height:1px;background:var(--sidebar-border);margin:12px 6px}.page{padding:20px}.video{grid-template-columns:1fr}.promises{grid-template-columns:1fr}.win{height:860px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+
+/* ---------- Motion (same as the website) ----------
+   Only where it answers an action or explains something; nothing loops. Arrivals use --ease-out,
+   departures are shorter and use --ease-in. Under reduced motion nothing moves (rule below). */
+html{-webkit-tap-highlight-color:transparent}
+/* Text links: a light line at rest, full colour on hover; pressed, they dim */
+.link,.browse button,.qlink{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);transition:text-decoration-color var(--duration-base)}
+.link:hover,.browse button:hover,.qlink:hover{text-decoration-color:currentColor}
+.link:active,.browse button:active,.qlink:active{opacity:.6}
+.link,.qlink.ext{display:inline-flex;align-items:center;gap:6px}
+.link .icon,.qlink.ext .icon{width:15px;height:15px;flex:none;transition:transform var(--duration-base) var(--ease-out)}
+.link:hover .icon{transform:translateX(3px)}
+.qlink.ext:hover .icon{transform:translate(2px,-2px)}
+.back .icon{transition:translate var(--duration-base) var(--ease-out)}
+.back:hover .icon{translate:-3px 0}
+/* Two or three choices side by side: one highlight slides to the one picked (script sets --x --y --w --h) */
+.segmented.seg::before{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--w);height:var(--h);transform:translate(var(--x),var(--y));box-sizing:border-box;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-raised);box-shadow:var(--shadow-sm)}
+[data-theme="dark"] .segmented.seg::before{background:var(--neutral-700);border-color:var(--neutral-600)}
+.segmented.seg-on::before{transition:transform var(--duration-slide) var(--ease-out),width var(--duration-slide) var(--ease-out),height var(--duration-slide) var(--ease-out)}
+.segmented.seg button{transition:color var(--duration-base)}
+.segmented.seg button.on,[data-theme="dark"] .segmented.seg button.on{background:transparent;border-color:transparent;box-shadow:none}
+/* Choices side by side, as on the website: a clear track with a thin line, the picked one in soft Pine */
+.segmented{background:transparent;border-color:var(--border);border-radius:var(--radius-lg)}
+.segmented.seg::before,[data-theme="dark"] .segmented.seg::before{background:var(--primary-soft);border:0;box-shadow:none;border-radius:var(--radius-md)}
+.segmented.seg button.on,[data-theme="dark"] .segmented.seg button.on{color:var(--primary-soft-foreground);font-weight:600}
+/* Lists that open from a trigger, as on the website: the current choice in soft Pine with its check */
+.select .menu,.lang-select .menu,.opt-select .menu{padding:4px}
+.select .menu .item,.lang-select .menu .item,.opt-select .menu .item{padding:9px 10px;border-radius:var(--radius-sm);font-weight:500}
+.select .menu .item.selected,.lang-select .menu .item.selected,.opt-select .menu .item.selected{background:var(--primary-soft);color:var(--primary-soft-foreground)}
+.select .menu .item.selected .icon,.lang-select .menu .item.selected .icon,.opt-select .menu .item.selected .icon{color:var(--primary-soft-foreground)}
+/* Menus drop in and leave a little faster; the chevron that opens one turns over */
+.menu{transform:translateY(-4px) scale(.97);transition:opacity var(--duration-pop-out) var(--ease-in),transform var(--duration-pop-out) var(--ease-in)}
+.select.open .menu,.lang-select.open .menu,.opt-select.open .menu{transition-duration:var(--duration-pop-in);transition-timing-function:var(--ease-out)}
+.select-trigger>.icon:last-child{transition:transform var(--duration-base) var(--ease-out)}
+.open>.select-trigger>.icon:last-child{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.btn:active{transform:none}.link:hover .icon,.qlink.ext:hover .icon{transform:none}.back:hover .icon{translate:none}
   .spin,.progress.indeterminate>i{animation:rm-pulse 1.6s ease-in-out infinite!important}.progress.indeterminate>i{width:100%;transform:none}}
 @keyframes rm-pulse{50%{opacity:.35}}
 </style>
@@ -784,7 +833,7 @@ button.qtitle:focus-visible{outline:2px solid var(--ring);outline-offset:2px;bor
   <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
@@ -833,11 +882,11 @@ button.qtitle:focus-visible{outline:2px solid var(--ring);outline-offset:2px;bor
 </svg>
 
 <div class="review" role="navigation" aria-label="Screens">
-  <b>Socle Tools 0.1</b>
-  <div class="states" id="states"></div>
+  <div class="review-head"><b>Socle Tools 0.1</b>
   <div class="segmented" id="theme" role="radiogroup" aria-label="Theme">
     <button data-v="light" role="radio" aria-label="Light"><svg class="icon"><use href="#i-sun"/></svg></button>
-    <button data-v="dark" role="radio" aria-label="Dark"><svg class="icon"><use href="#i-moon"/></svg></button></div>
+    <button data-v="dark" role="radio" aria-label="Dark"><svg class="icon"><use href="#i-moon"/></svg></button></div></div>
+  <div class="states" id="states"></div>
 </div>
 
 <div class="stagewrap">
@@ -863,7 +912,7 @@ button.qtitle:focus-visible{outline:2px solid var(--ring);outline-offset:2px;bor
         <button class="nav" data-go="cat-video"><svg class="icon"><use href="#i-film"/></svg><span class="lbl">Video and audio</span></button>
         <span class="spacer"></span>
         <button class="nav" data-go="assistants"><svg class="icon"><use href="#i-bot"/></svg><span class="lbl">AI assistants</span></button>
-        <button class="nav" data-go="update"><svg class="icon"><use href="#i-download"/></svg><span class="lbl">Update available</span><span class="dot" style="margin-left:auto"></span></button>
+        <button class="upd" data-go="update"><span class="ci"><svg class="icon"><use href="#i-arrow-down"/></svg></span><span class="lbl">Update</span><span class="ver">0.2.0</span></button>
         <button class="nav" data-go="settings"><svg class="icon"><use href="#i-settings"/></svg><span class="lbl">Settings</span></button>
       </aside>
       <main class="main" id="main"></main>
@@ -977,7 +1026,7 @@ function wireAssist(root){const k=$('#ac-kebab',root);if(!k)return;const btn=$('
 function wireQuality(root){const g=$('.qgrid',root);if(!g)return;const opts=$$('.qopt',g);const btn=$('[data-dl]',root);
  const upd=()=>{opts.forEach(o=>o.classList.toggle('on',$('input',o).checked));const c=opts.find(o=>$('input',o).checked);if(btn&&c){const n=$('b',c).textContent,sz=$('.qsize',c).textContent;btn.lastChild.textContent=(n==='MP3 audio'?'Download audio':'Download '+n)+' · '+sz}};
  $$('input',g).forEach(i=>i.addEventListener('change',upd));
- const kind=$('[data-kind]',root);if(kind){$$('button',kind).forEach(b=>b.addEventListener('click',()=>{const audio=b.dataset.k==='audio';$$('button',kind).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',String(x===b))});opts.forEach(o=>{o.hidden=o.hasAttribute('data-audio')!==audio});const pick=audio?opts.find(o=>o.hasAttribute('data-audio')):opts.find(o=>$('input',o).value==='1080');if(pick)$('input',pick).checked=true;upd()}))}
+ const kind=$('[data-kind]',root);if(kind){$$('button',kind).forEach(b=>b.addEventListener('click',()=>{const audio=b.dataset.k==='audio';$$('button',kind).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',String(x===b))});swap(g,()=>{opts.forEach(o=>{o.hidden=o.hasAttribute('data-audio')!==audio});const pick=audio?opts.find(o=>o.hasAttribute('data-audio')):opts.find(o=>$('input',o).value==='1080');if(pick)$('input',pick).checked=true;upd()})}))}
  upd()}
 
 
@@ -1000,7 +1049,7 @@ S.home={nav:'home',label:'Home',note:'<b>Home.</b> One place to start: drop file
   <div class="flexcol"><h2>Drop your files here</h2><p>PDF, images or video. Nothing leaves this computer.</p></div>
   <button class="btn btn-outline btn-sm" data-go="dropped">${ic('folder')}Choose files</button>
   <div class="or">or</div>
-  <div class="ask" id="ask"><div class="input">${ic('search','lg')}<input id="ask-in" role="combobox" aria-expanded="false" aria-controls="ask-list" aria-label="What do you want to do?" placeholder="What do you want to do? Try “compress”, “HEIC”, “WhatsApp”…" autocomplete="off"><span class="keys"><kbd>⌘</kbd><kbd>K</kbd></span></div>
+  <div class="ask" id="ask"><div class="input">${ic('search','lg')}<input id="ask-in" role="combobox" aria-expanded="false" aria-controls="ask-list" aria-label="What do you want to do?" placeholder="What do you want to do? Try “compress”, “merge”…" autocomplete="off"><span class="keys"><kbd>⌘</kbd><kbd>K</kbd></span></div>
    <div class="results" id="ask-list" role="listbox" aria-label="Matching tools"></div></div>
  </div>
  <div class="quick" aria-label="Common tasks">
@@ -1066,7 +1115,7 @@ S['compress-video']={nav:'cat-video',label:'Compress video',note:'<b>Compress vi
 S['compress-video-error']={nav:'cat-video',label:'Compress video · error',note:'<b>Too long for an email.</b> The engine refuses before encoding when the 18 MB target would spoil the video (MEDIA-02).',html:()=>compressVideoPage(`<div class="alert err">${ic('alert')}<div><b>This job stopped</b><span>holiday-video.mov is too long to reach this size at watchable quality. Trim it first, or choose Lighter, same resolution.</span></div></div>`)};
 S.metadata={nav:'cat-privacy',label:'Personal details · 0.3',note:'<b>Remove personal details (0.3).</b> One line per file says what it reveals; open it to see the details. Two choices.',html:()=>`<div class="page">
  ${crumb()}<div class="ph"><h1>Remove personal details</h1><span class="sub">See what your photos and videos reveal, and remove it before sharing.</span></div>
- <div class="tool-layout"><div class="panel"><h2>Files <span class="badge">4</span></h2><div class="mfiles"><div class="mfile open"><div class="mline"><button class="mhead" aria-expanded="true" aria-controls="md1"><span class="st">${ic('image')}</span><span class="f"><b>IMG_4012.HEIC</b><span><span class="pin">${ic('map-pin')}</span>Location, name, hidden preview</span></span><span class="mchev">${ic('chev')}</span></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Remove IMG_4012.HEIC from the list">${ic('x')}</button></div><div class="mbody" id="md1"><div class="mrow" data-g="p">${ic('map-pin')}<span>Location</span><span class="v">Lisbon</span><span class="mtag"></span></div><div class="mrow" data-g="p">${ic('user')}<span>Who</span><span class="v">Marie Dupont</span><span class="mtag"></span></div><div class="mrow" data-g="p">${ic('eye-off')}<span>Hidden content</span><span class="v">Preview before cropping</span><span class="mtag"></span></div><div class="mrow" data-g="d">${ic('camera')}<span>Device</span><span class="v">iPhone 15 Pro</span><span class="mtag"></span></div><div class="mrow" data-g="k">${ic('calendar')}<span>Date taken</span><span class="v">12 Mar 2026</span><span class="mtag"></span></div><button class="link" data-go="metadata-all">Show all details</button></div></div><div class="mfile"><div class="mline"><button class="mhead" aria-expanded="false" aria-controls="md2"><span class="st">${ic('film')}</span><span class="f"><b>VID_0231.MP4</b><span><span class="pin">${ic('map-pin')}</span>Location</span></span><span class="mchev">${ic('chev')}</span></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Remove VID_0231.MP4 from the list">${ic('x')}</button></div><div class="mbody" id="md2"><div class="mrow" data-g="p">${ic('map-pin')}<span>Location</span><span class="v">Paris</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('user')}<span>Who</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('eye-off')}<span>Hidden content</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow" data-g="d">${ic('camera')}<span>Device</span><span class="v">Pixel 8</span><span class="mtag"></span></div><div class="mrow" data-g="k">${ic('calendar')}<span>Date taken</span><span class="v">2 Apr 2026</span><span class="mtag"></span></div><button class="link" data-go="metadata-all">Show all details</button></div></div><div class="mfile"><div class="mline"><button class="mhead" aria-expanded="false" aria-controls="md3"><span class="st">${ic('image')}</span><span class="f"><b>portrait-edited.jpg</b><span>Edit history</span></span><span class="mchev">${ic('chev')}</span></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Remove portrait-edited.jpg from the list">${ic('x')}</button></div><div class="mbody" id="md3"><div class="mrow none" data-g="none">${ic('map-pin')}<span>Location</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('user')}<span>Who</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow" data-g="p">${ic('eye-off')}<span>Hidden content</span><span class="v">Edit history</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('camera')}<span>Device</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow" data-g="k">${ic('calendar')}<span>Date taken</span><span class="v">28 Feb 2026</span><span class="mtag"></span></div><button class="link" data-go="metadata-all">Show all details</button></div></div><div class="mfile"><div class="mline"><button class="mhead" aria-expanded="false" aria-controls="md4"><span class="st">${ic('image')}</span><span class="f"><b>screenshot.png</b><span>Nothing personal</span></span><span class="mchev">${ic('chev')}</span></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Remove screenshot.png from the list">${ic('x')}</button></div><div class="mbody" id="md4"><div class="mrow none" data-g="none">${ic('map-pin')}<span>Location</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('user')}<span>Who</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('eye-off')}<span>Hidden content</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('camera')}<span>Device</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow" data-g="k">${ic('calendar')}<span>Date taken</span><span class="v">1 Mar 2026</span><span class="mtag"></span></div><button class="link" data-go="metadata-all">Show all details</button></div></div></div><button class="add">${ic('plus')}Add photos or videos</button></div>
+ <div class="tool-layout"><div class="panel"><h2>Files <span class="badge">4</span></h2><div class="mfiles"><div class="mfile open"><div class="mline"><button class="mhead" aria-expanded="true" aria-controls="md1"><span class="st">${ic('image')}</span><span class="f"><b>IMG_4012.HEIC</b><span><span class="pin">${ic('map-pin')}</span>Location, name, hidden preview</span></span><span class="mchev">${ic('chev')}</span></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Remove IMG_4012.HEIC from the list">${ic('x')}</button></div><div class="mbody" id="md1"><div class="mrow" data-g="p">${ic('map-pin')}<span>Location</span><span class="v">Lisbon</span><span class="mtag"></span></div><div class="mrow" data-g="p">${ic('user')}<span>Who</span><span class="v">Marie Dupont</span><span class="mtag"></span></div><div class="mrow" data-g="p">${ic('eye-off')}<span>Hidden content</span><span class="v">Preview before cropping</span><span class="mtag"></span></div><div class="mrow" data-g="d">${ic('camera')}<span>Device</span><span class="v">iPhone 15 Pro</span><span class="mtag"></span></div><div class="mrow" data-g="k">${ic('calendar')}<span>Date taken</span><span class="v">12 Mar 2026</span><span class="mtag"></span></div><button class="link" data-go="metadata-all">Show all details<svg class="icon"><use href="#i-arrow-right"/></svg></button></div></div><div class="mfile"><div class="mline"><button class="mhead" aria-expanded="false" aria-controls="md2"><span class="st">${ic('film')}</span><span class="f"><b>VID_0231.MP4</b><span><span class="pin">${ic('map-pin')}</span>Location</span></span><span class="mchev">${ic('chev')}</span></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Remove VID_0231.MP4 from the list">${ic('x')}</button></div><div class="mbody" id="md2"><div class="mrow" data-g="p">${ic('map-pin')}<span>Location</span><span class="v">Paris</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('user')}<span>Who</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('eye-off')}<span>Hidden content</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow" data-g="d">${ic('camera')}<span>Device</span><span class="v">Pixel 8</span><span class="mtag"></span></div><div class="mrow" data-g="k">${ic('calendar')}<span>Date taken</span><span class="v">2 Apr 2026</span><span class="mtag"></span></div><button class="link" data-go="metadata-all">Show all details<svg class="icon"><use href="#i-arrow-right"/></svg></button></div></div><div class="mfile"><div class="mline"><button class="mhead" aria-expanded="false" aria-controls="md3"><span class="st">${ic('image')}</span><span class="f"><b>portrait-edited.jpg</b><span>Edit history</span></span><span class="mchev">${ic('chev')}</span></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Remove portrait-edited.jpg from the list">${ic('x')}</button></div><div class="mbody" id="md3"><div class="mrow none" data-g="none">${ic('map-pin')}<span>Location</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('user')}<span>Who</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow" data-g="p">${ic('eye-off')}<span>Hidden content</span><span class="v">Edit history</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('camera')}<span>Device</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow" data-g="k">${ic('calendar')}<span>Date taken</span><span class="v">28 Feb 2026</span><span class="mtag"></span></div><button class="link" data-go="metadata-all">Show all details<svg class="icon"><use href="#i-arrow-right"/></svg></button></div></div><div class="mfile"><div class="mline"><button class="mhead" aria-expanded="false" aria-controls="md4"><span class="st">${ic('image')}</span><span class="f"><b>screenshot.png</b><span>Nothing personal</span></span><span class="mchev">${ic('chev')}</span></button><button class="btn btn-ghost btn-sm btn-icon" aria-label="Remove screenshot.png from the list">${ic('x')}</button></div><div class="mbody" id="md4"><div class="mrow none" data-g="none">${ic('map-pin')}<span>Location</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('user')}<span>Who</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('eye-off')}<span>Hidden content</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow none" data-g="none">${ic('camera')}<span>Device</span><span class="v">—</span><span class="mtag"></span></div><div class="mrow" data-g="k">${ic('calendar')}<span>Date taken</span><span class="v">1 Mar 2026</span><span class="mtag"></span></div><button class="link" data-go="metadata-all">Show all details<svg class="icon"><use href="#i-arrow-right"/></svg></button></div></div></div><button class="add">${ic('plus')}Add photos or videos</button></div>
   <div class="panel"><fieldset class="quality"><legend>What to remove</legend><div class="qgrid" role="radiogroup">
    <label class="qopt on"><input type="radio" name="clean" value="personal" checked><span class="dot-r"></span><span class="qname qstack"><b>Personal details</b><span>Location, name, hidden previews</span></span><span class="badge primary">Recommended</span></label>
    <label class="qopt"><input type="radio" name="clean" value="everything"><span class="dot-r"></span><span class="qname qstack"><b>Everything</b><span>Also the device. The date is kept.</span></span></label></div></fieldset>
@@ -1152,7 +1201,7 @@ S.queue={nav:'queue',label:'Queue',note:'<b>Queue.</b> Every job from every tool
   ${job({icon:'film',title:'Compress video',src:['Coding is Hard Until You Learn This.mp4'],state:qfail,fin:true,
     body:qalert('This video is too long to reach this size at watchable quality. Trim it first, or choose Smaller.',`${retry}<button class="qlink">Details</button>`)})}
   ${job({icon:'convert',title:'Convert video to MP4',src:['interview-raw-camera-2.mkv'],state:qfail,fin:true,
-    body:qalert('Something went wrong while converting this video. Try again; if it fails again, tell us.',`${retry}<button class="qlink">Report this problem</button><button class="qlink">Details</button><span class="qmail">No GitHub account? <button class="qlink">Send by email</button></span>`)})}
+    body:qalert('Something went wrong while converting this video. Try again; if it fails again, tell us.',`${retry}<button class="qlink ext">Report this problem<svg class="icon"><use href="#i-arrow-up-right"/></svg></button><button class="qlink">Details</button><span class="qmail">No GitHub account? <button class="qlink">Send by email</button></span>`)})}
   ${job({icon:'eye-off',title:'Remove personal details',src:['IMG_5101.jpg',2418],state:`${qdone}<span class="qskip">1 of 2,418 skipped</span>`,
     act:show('Pictures › Family › 2026 › Summer holidays in Portugal'),fin:true,
     body:`<div class="qouts">${qout('image','IMG_5101-cleaned.jpg','1.8 MB')}${qout('film','VID_0232-cleaned.MOV','184 MB')}${qout('image','IMG_5102-cleaned.HEIC','2.1 MB')}${qmoreOut('file','and 2,414 more')}</div><div class="qskiprow">${ic('alert')}<span>VID_0231.MP4 skipped — it opens in another app.</span></div><div class="qfoot"><button class="btn btn-outline btn-sm">${ic('retry')}Retry 1 skipped file</button></div>`})}
@@ -1171,6 +1220,7 @@ S.queue={nav:'queue',label:'Queue',note:'<b>Queue.</b> Every job from every tool
  </div></section>
  </div></div>`};
 S['queue-empty']={nav:'queue',label:'Queue · empty',note:'<b>Empty queue.</b> What the queue says when nothing is running.',html:()=>`<div class="page"><div class="ph"><h1>Queue</h1></div><div class="qlist"><div class="empty"><div class="d-ico">${ic('list','lg')}</div><b>Nothing running</b><span>Jobs you start, and jobs your AI assistant starts, appear here.</span><button class="btn btn-outline" data-go="browse">Browse all tools</button></div></div></div>`};
+S['quit-jobs']={nav:'queue',label:'Quit while jobs run',note:'<b>Quit while jobs run.</b> Closing the window or quitting (menu, Cmd+Q, Alt+F4) while jobs run or wait asks first. Keep working is the default and changes nothing, like Esc and the close button. Quit anyway has red text on an outlined button because it stops work, so Keep working stays the only filled button; it cancels the jobs the way Cancel does: finished files are kept, no partial file remains. With no job running or waiting, the app quits at once (JOB-16).',base:'queue',layer:()=>`<div class="overlay open"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="qj-t">${dclose('queue')}<div class="d-body"><h3 id="qj-t">Quit Socle Tools?</h3><p>3 jobs are still running or waiting. Quitting stops them; files already finished are kept.</p></div><div class="d-foot"><button class="btn btn-destructive">Quit anyway</button><button class="btn btn-primary" data-go="queue" autofocus>Keep working</button></div></div></div>`};
 const settingsPage=(oneFolder=false)=>`<div class="page"><div class="ph"><h1>Settings</h1></div><div class="settings">
  <div class="snav"><button class="on" data-go="settings">General</button><button data-go="assistants">AI assistants</button><button data-go="storage">Storage</button><button data-go="about">About</button></div>
  <div class="panel">
@@ -1247,7 +1297,7 @@ S.about={nav:'settings',label:'About',note:'<b>About.</b> The version line carri
    <div class="about-sep"></div>
    <p style="margin:0;color:var(--muted-foreground);font-size:var(--text-sm)">Download support: version 2026.12.01</p>
    <p style="margin:0;color:var(--muted-foreground)">Free and open source software under the GPL-3.0. Made by Socle.</p>
-   <div class="about-links"><button class="qlink">Third-party licences</button><span aria-hidden="true">·</span><button class="qlink">Source code</button></div></div>
+   <div class="about-links"><button class="qlink ext">Third-party licences<svg class="icon"><use href="#i-arrow-up-right"/></svg></button><span aria-hidden="true">·</span><button class="qlink ext">Source code<svg class="icon"><use href="#i-arrow-up-right"/></svg></button></div></div>
   <div class="panel"><h2>Something not working?</h2><p style="margin:0;color:var(--muted-foreground)">Your report becomes a ticket on GitHub, so it can be fixed in a next version. It opens in your browser with the app version and your system already filled in. File names and contents are never included, and nothing is sent until you submit it.</p>
    <div class="row"><button class="btn btn-primary">${ic('alert')}Report a problem</button></div>
    <p class="about-mail">No GitHub account? <button class="qlink">Send by email</button></p></div>
@@ -1255,7 +1305,7 @@ S.about={nav:'settings',label:'About',note:'<b>About.</b> The version line carri
    <div class="row"><button class="btn btn-outline btn-sm">${ic('folder')}Open logs folder</button></div></div>
  </div></div></div>`};
 
-S.update={nav:'home',label:'Update available',note:'<b>Update available.</b> A quiet line at the bottom of the sidebar announces a new version with its size; clicking it opens this dialog. Update downloads and checks the signature, Later hides the line until a newer version (UPD-01, UPD-07).',base:'home',layer:()=>`<div class="overlay open"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="up-t">${dclose('home')}<div class="d-body"><h3 id="up-t">Socle Tools 0.2.0 is available</h3><p>24 MB</p><p>Faster PDF compression and a clearer queue.</p></div><div class="d-foot"><button class="btn btn-outline" data-go="home">Later</button><button class="btn btn-primary">Update</button></div></div></div>`};
+S.update={nav:'home',label:'Update available',note:'<b>Update available.</b> A compact row above Settings announces a new version (a down arrow in a light circle, Update and the version number; only the arrow when the sidebar is collapsed); clicking it opens this dialog. Update downloads and checks the signature, Later hides the row until a newer version (UPD-01, UPD-07).',base:'home',layer:()=>`<div class="overlay open"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="up-t">${dclose('home')}<div class="d-body"><h3 id="up-t">Socle Tools 0.2.0 is available</h3><p>24 MB</p><p>Faster PDF compression and a clearer queue.</p></div><div class="d-foot"><button class="btn btn-outline" data-go="home">Later</button><button class="btn btn-primary">Update</button></div></div></div>`};
 S['update-ready']={nav:'home',label:'Update ready',note:'<b>Update ready.</b> Once the download is checked, the dialog offers Restart to update; nothing restarts without the click (UPD-07).',base:'home',layer:()=>`<div class="overlay open"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="up-r">${dclose('home')}<div class="d-body"><h3 id="up-r">Socle Tools 0.2.0 is available</h3><p>The update is ready.</p></div><div class="d-foot"><button class="btn btn-outline" data-go="home">Later</button><button class="btn btn-primary">Restart to update</button></div></div></div>`};
 S.request={nav:'queue',label:'Assistant request',note:'<b>Assistant asks to download.</b> Nothing comes from the internet without your agreement; the assistant waits. Tick the box to always allow downloads from this assistant (MCP-06, MCP-09).',base:'queue',layer:()=>`<div class="overlay open"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="rq">${dclose('queue')}<div class="d-body"><h3 id="rq" class="d-title"><span class="ai">${ic('bot','lg')}</span>Claude wants to download a video</h3><p>It will be saved in <b>Downloads</b>. Claude is waiting for your answer; it gives up after 2 minutes.</p><div class="d-url">https://www.youtube.com/watch?v=8hP9D6kZseM</div><label class="opt" style="margin-top:16px"><input type="checkbox" id="always" style="width:16px;height:16px;accent-color:var(--primary)"><span id="always-lbl">Always allow this from Claude</span></label><span class="hint" style="display:block;margin:6px 0 0 30px">You can change this in Settings — AI assistants.</span></div><div class="d-foot"><button class="btn btn-outline" data-go="queue">Not now</button><button class="btn btn-primary" data-go="queue">Allow</button></div></div></div>`};
 S.palette={nav:'home',label:'Command palette',note:'<b>Command palette.</b> Ctrl/Cmd+K anywhere: type to find a tool or an action (START-03).',base:'home',layer:()=>`<div class="overlay open"><div class="palette" role="dialog" aria-modal="true" aria-label="Command palette"><div class="p-search">${ic('search','lg')}<input aria-label="Search" value="comp"><kbd>Esc</kbd></div><div class="p-list" role="listbox">
@@ -1291,7 +1341,16 @@ S['convert-audio']={nav:'cat-video',label:'Convert audio',note:'<b>Convert audio
  <div class="tool-layout"><div class="panel"><h2>Files <span class="badge">2</span></h2><div class="files">${fileRow('song.mp3','5.0 MB','music')}${fileRow('track.flac','24 MB','music','<span class="hint">Already in this format</span>')}</div><button class="add">${ic('plus')}Add audio files</button></div>
   <div class="panel">${seg('Format',['MP3','WAV','FLAC','AAC','OGG','M4A'],0)}<span class="hint">A lossless format keeps the sound as it is and cannot restore what was lost.</span>${outRow()}<button class="btn btn-primary wfull" data-go="queue">${ic('music')}Convert audio</button></div></div></div>`};
 
-const ORDER=['welcome','splash','home','dropped','dropped-empty','browse','cat-pdf','cat-images','cat-video','compress-pdf','compress-pdf-empty','compress-pdf-running','compress-pdf-done','compress-pdf-notice','split-pdf','merge-pdf','pdf-images','images-pdf','convert-images','compress-images','resize-images','convert-video','compress-video','compress-video-error','extract-audio','convert-audio','download-empty','download','download-running','download-finishing','download-checking','download-error','download-runtime','download-runtime-failed','queue','queue-empty','request','palette','settings','settings-folder','storage','storage-confirm','assistants','assistants-off','assistants-connect','about','update','update-ready','cat-privacy','metadata','metadata-all'];
+const GROUPS=[
+ ['Start',['welcome','splash','home','dropped','dropped-empty','browse','palette']],
+ ['PDF',['cat-pdf','compress-pdf','compress-pdf-empty','compress-pdf-running','compress-pdf-done','compress-pdf-notice','split-pdf','merge-pdf','pdf-images','images-pdf']],
+ ['Images',['cat-images','convert-images','compress-images','resize-images']],
+ ['Video and audio',['cat-video','convert-video','compress-video','compress-video-error','extract-audio','convert-audio']],
+ ['Download',['download-empty','download','download-running','download-finishing','download-checking','download-error','download-runtime','download-runtime-failed']],
+ ['Privacy',['cat-privacy','metadata','metadata-all']],
+ ['Queue',['queue','queue-empty','quit-jobs']],
+ ['Settings',['settings','settings-folder','storage','storage-confirm','about','update','update-ready']],
+ ['Assistants',['assistants','assistants-off','assistants-connect','request']]];
 
 /* ---------- Router ---------- */
 let current='home';const trail=[];let opener='home';
@@ -1304,7 +1363,23 @@ function roving(items){if(!items.length)return;const sel=items.find(x=>x.classLi
  items.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
   const n=d?(i+d+items.length)%items.length:e.key==='Home'?0:e.key==='End'?items.length-1:(e.key===' '||e.key==='Enter')&&b.tagName!=='BUTTON'?i:-1;
   if(n<0)return;e.preventDefault();items[n].click();items[n].focus()})})}
-function segmented(el){roving($$('button',el))}
+function segmented(el){roving($$('button',el));place(el);el.addEventListener('click',()=>place(el))}
+/* The highlight is placed before it may slide, so it never slides on first render */
+function place(el){const on=$('button.on',el);if(!on||!on.offsetWidth)return;const fresh=!el.classList.contains('seg');el.classList.add('seg');
+ el.style.setProperty('--x',on.offsetLeft+'px');el.style.setProperty('--y',on.offsetTop+'px');el.style.setProperty('--w',on.offsetWidth+'px');el.style.setProperty('--h',on.offsetHeight+'px');
+ if(fresh)requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('seg-on')))}
+addEventListener('resize',()=>$$('.segmented.seg').forEach(place));
+document.fonts&&document.fonts.ready.then(()=>$$('.segmented.seg').forEach(place));
+/* Content that swaps in place: the old fades out, the new fades in while the height follows.
+   A new click cancels the running swap, so quick clicks end on the last choice. */
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const token=n=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));
+function swap(box,change){box.getAnimations().forEach(a=>a.cancel());if(still()){change();return}
+ const from=box.offsetHeight,ease=getComputedStyle(document.documentElement).getPropertyValue('--ease-out');
+ const out=box.animate([{opacity:1},{opacity:0}],{duration:token('--duration-swap-out'),easing:'ease-in',fill:'forwards'});
+ out.onfinish=()=>{change();const to=box.offsetHeight;out.cancel();const d=token('--duration-swap-in');
+  box.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:d,easing:ease});
+  if(to!==from){box.style.overflow='hidden';box.animate([{height:from+'px'},{height:to+'px'}],{duration:d,easing:ease}).onfinish=()=>{box.style.overflow=''}}}}
 function wire(root){
  $$('.segmented',root).forEach(segmented);wireLang(root);wireOpt(root);wireAsk(root);wireAssist(root);wireQuality(root);wireMeta(root);
  $$('.switch',root).forEach(s=>s.addEventListener('click',()=>{s.classList.toggle('on');s.setAttribute('aria-checked',String(s.classList.contains('on')))}));
@@ -1322,13 +1397,13 @@ function wire(root){
 function go(id,fromBack){if(!S[id])return;if(isTool(id)&&!isTool(current)&&!fromBack)opener=openerOf(current);if(!fromBack&&id!==current&&!S[current].base&&!S[id].base){trail.push(current);if(trail.length>20)trail.shift()}current=id;const s=S[id];const base=s.base?S[s.base]:s;
  $('#main').innerHTML=base.html();$('#layer').innerHTML=s.layer?s.layer():'';$('#main').scrollTop=0;
  $$('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===s.nav));$$('.nav').forEach(n=>n.dataset.go===s.nav?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
- $('#note').innerHTML=s.note;$$('#states button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+ $('#note').innerHTML=s.note;$$('#states button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));$('#states button.on')?.scrollIntoView({block:'nearest'});
  wire($('#main'));wire($('#layer'));metaTags();
  
  const ov=$('#layer .overlay');if(ov){ov.addEventListener('click',e=>{if(e.target===ov)go(s.base)});setTimeout(()=>{const f=$('.p-search input',ov)||$('.d-foot .btn-primary',ov)||$('input,button',ov);f&&f.focus()},30)}
  clearTimeout(window.spT);if(id==='splash'){window.spT=setTimeout(()=>{const sp=$('#splash');if(!sp||current!=='splash')return;sp.classList.add('leaving');setTimeout(()=>{if(current==='splash')go('home',true)},300)},2800)}
  try{history.replaceState(null,'','#'+id)}catch(e){}}
-$('#states').innerHTML=ORDER.map(id=>`<button data-s="${id}">${S[id].label}</button>`).join('');
+$('#states').innerHTML=GROUPS.map(([title,ids])=>`<h4>${title}</h4>`+ids.map(id=>`<button data-s="${id}">${S[id].label}</button>`).join('')).join('');
 $$('#states button').forEach(b=>b.addEventListener('click',()=>{const t=S[b.dataset.s];if(isTool(b.dataset.s))opener=t.nav;go(b.dataset.s,true)}));
 $$('.side [data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 $('#collapse').addEventListener('click',()=>{const b=$('#collapse'),c=$('#win').classList.toggle('collapsed'),t=c?'Expand sidebar':'Collapse sidebar';b.setAttribute('aria-expanded',String(!c));b.setAttribute('aria-label',t);b.title=t+' (Ctrl/Cmd+B)';$('use',b).setAttribute('href',c?'#i-panel-open':'#i-panel-close')});

@@ -1,7 +1,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use socle_engine::job::{EventSink, Job, JobEvent, JobOrigin};
+use socle_engine::job::{EventSink, Job, JobEvent, JobOrigin, JobState};
 use socle_engine::output::FOLDER_UNAVAILABLE;
 use socle_engine::queue::Queue;
 use socle_engine::registry::Registry;
@@ -135,6 +135,21 @@ pub fn cancel_job(queue: State<'_, Queue>, job_id: String) -> Result<(), String>
 
 fn cancel(queue: &Queue, job_id: &str) -> Result<(), String> {
     queue.cancel(job_id).map_err(|error| error.code.to_owned())
+}
+
+/// Cancels every running or waiting job the way Cancel does, so `quit_anyway` stops the work
+/// without duplicating the logic (JOB-16).
+pub fn cancel_all_running(queue: &Queue) -> Result<(), String> {
+    let ids: Vec<String> = queue
+        .list()
+        .into_iter()
+        .filter(|job| matches!(job.state, JobState::Queued | JobState::Running))
+        .map(|job| job.id)
+        .collect();
+    for id in ids {
+        cancel(queue, &id)?;
+    }
+    Ok(())
 }
 
 #[tauri::command]

@@ -1,5 +1,6 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import {
+  ArrowUpRight,
   AudioWaveform,
   Ban,
   ChevronDown,
@@ -256,7 +257,7 @@ function FailureAlert({
 }) {
   const { t } = useFluent()
   return (
-    <div className="col-span-3 col-start-3 flex flex-col gap-3 rounded-md bg-destructive/6 px-4 py-3.5 ring-1 ring-destructive/25 ring-inset">
+    <div className="col-span-3 col-start-3 flex flex-col gap-3 rounded-md bg-destructive/10 px-4 py-3.5 ring-1 ring-destructive/25 ring-inset">
       <p className="text-base leading-normal text-foreground">{describeError(error, t, name)}</p>
       <div className="flex flex-wrap items-center gap-3">
         {canRetry ? (
@@ -274,6 +275,7 @@ function FailureAlert({
             }}
           >
             {t('queue-report')}
+            <ArrowUpRight className="link-out size-3.5" aria-hidden />
           </button>
         ) : null}
         <details className="text-sm open:basis-full">
@@ -291,7 +293,7 @@ function FailureAlert({
 }
 
 const LINK =
-  'rounded-sm text-sm font-medium text-muted-foreground underline underline-offset-3 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+  'link inline-flex items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
 function RevealAction({
   job,

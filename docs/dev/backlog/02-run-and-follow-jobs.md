@@ -20,6 +20,7 @@ Goal: every task runs in a visible queue, can be cancelled, never touches origin
 | JOB-13 | Open results saved in several folders | 0.1 |
 | JOB-14 | Read the queue at a glance | 0.1 |
 | JOB-15 | Start more work while a job runs | 0.1 |
+| JOB-16 | Quit without losing running work | 0.1 |
 
 ---
 
@@ -107,6 +108,8 @@ Refs: ARCHITECTURE §5.3
 Release: 0.2 · Persona: everyone · Status: todo · Depends on: JOB-01
 
 As a user, I get a system notification when a long job finishes while the window is hidden, so that I do not have to watch it.
+
+This story is about being told when work finishes; not losing it by quitting is JOB-16.
 
 _Acceptance criteria are written when this version starts._
 
@@ -199,3 +202,18 @@ As a user, I start another job in the same tool while the first one runs, and ev
 - Given I leave any tool, when I come back, then the page is empty, even while its job runs; the job is in the queue.
 
 Refs: PLAN §5 · prototype: tool screens, Download media
+
+### JOB-16 Quit without losing running work
+Release: 0.1 · Persona: everyone · Status: done · Depends on: JOB-01, JOB-02
+
+As a user, I am asked before Socle Tools quits while jobs are running or waiting, so that I never stop work by closing the window without thinking.
+
+- Given jobs running or waiting, when I close the window or quit (the window's close button, the app menu, Cmd+Q on a Mac, Alt+F4 elsewhere), then a dialog says how many jobs are still running or waiting and that quitting stops them, with two buttons: Keep working, the default and the only filled button, and Quit anyway, an outlined button with red text because it stops the jobs. Keep working, Esc and the dialog's close button close the dialog and change nothing.
+- Given the dialog, when I press Quit anyway, then every running and waiting job is cancelled the way Cancel does (JOB-02) and the app quits: files already finished are kept, no partial file remains and originals are never touched.
+- Given no job running or waiting, when I close the window or quit, then the app quits at once, with no dialog.
+- Given any language in `locales/`, when the dialog shows, then its texts are in that language, in plain words.
+- Given Windows, macOS or Linux, when I close the window, then the app does the same: closing its only window quits Socle Tools, after the dialog when jobs remain. On macOS it does not stay in the Dock without a window.
+
+Today, closing the window quits on every system, macOS included: `main.rs` handles no close or exit request, so Tauri ends the app when its only window closes (read in the code, to confirm on a Mac). This is kept: with one window, an app left in the Dock would hide running jobs from the person who thinks it is closed.
+
+Refs: PLAN §5 · ARCHITECTURE §5.3 · prototype: Quit while jobs run

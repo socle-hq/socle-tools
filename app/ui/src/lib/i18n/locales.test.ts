@@ -18,9 +18,20 @@ describe('security: only the locales the app ships are accepted', () => {
 describe('criterion 1: the saved choice wins, then the system language, then English', () => {
   it('falls back to the system language when no choice is saved, and to English when it is unsupported', () => {
     expect(resolveLocale(null, 'fr')).toBe('fr')
-    expect(resolveLocale(null, 'de')).toBe('en')
+    expect(resolveLocale(null, 'ja')).toBe('en')
     expect(resolveLocale(null, null)).toBe('en')
     expect(resolveLocale('en', 'fr')).toBe('en')
     expect(resolveLocale('constructor', 'en')).toBe('en')
+  })
+})
+
+describe('START-08: Spanish, Brazilian Portuguese, Indonesian and German follow the system language', () => {
+  it('gives a Portuguese system Brazilian Portuguese whatever its region', () => {
+    expect(resolveLocale(null, 'pt-BR')).toBe('pt-BR')
+    expect(resolveLocale(null, 'pt-PT')).toBe('pt-BR')
+    expect(resolveLocale(null, 'pt')).toBe('pt-BR')
+    expect(resolveLocale(null, 'es-MX')).toBe('es')
+    expect(resolveLocale(null, 'id-ID')).toBe('id')
+    expect(resolveLocale(null, 'de-AT')).toBe('de')
   })
 })

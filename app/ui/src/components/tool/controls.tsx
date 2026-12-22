@@ -76,7 +76,7 @@ export function RadioCards<T extends string>({
             className={cn(
               'rounded-xl border border-border bg-surface p-3.5 text-start transition-[border-color,box-shadow]',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-              selected && 'border-primary ring-1 ring-primary',
+              selected && 'border-primary bg-primary-soft ring-1 ring-primary',
             )}
           >
             <b className="block font-semibold">{option.label}</b>

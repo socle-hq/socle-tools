@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import template from '../../../../.github/ISSUE_TEMPLATE/bug_report.yml?raw'
-import { reportUrl } from './report'
+import { reportUrl, whatsNewUrl } from './report'
 
 describe('FEED-04 report link', () => {
   it('report_link_has_the_version_system_and_error_code', () => {
@@ -34,5 +34,14 @@ describe('FEED-04 report link', () => {
     for (const id of ['version', 'system', 'error']) {
       expect(template).toMatch(new RegExp(`\\bid:\\s*${id}\\b`))
     }
+  })
+})
+
+describe('UPD-09: what is new opens in the language of the app', () => {
+  it('opens the website page of the version in each app language', () => {
+    expect(whatsNewUrl('0.2.0', 'en')).toBe('https://socle.heyramzy.com/whats-new/#0.2.0')
+    expect(whatsNewUrl('0.2.0', 'fr')).toBe('https://socle.heyramzy.com/fr/whats-new/#0.2.0')
+    expect(whatsNewUrl('0.2.0', 'pt-BR')).toBe('https://socle.heyramzy.com/pt-br/whats-new/#0.2.0')
+    expect(whatsNewUrl('0.2.0', 'de')).toBe('https://socle.heyramzy.com/whats-new/#0.2.0')
   })
 })

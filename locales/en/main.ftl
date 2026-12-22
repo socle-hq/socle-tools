@@ -352,7 +352,7 @@ home-drop-description = PDF, images or video. Nothing leaves this computer.
 home-choose-files = Choose files
 home-or = or
 home-search-label = What do you want to do?
-home-search-placeholder = What do you want to do? Try “compress”, “HEIC”, “WhatsApp”…
+home-search-placeholder = What do you want to do? Try “compress”, “merge”…
 home-search-no-results = No tool for that yet. Try “compress”, “convert” or “merge”.
 home-results-label = Matching tools
 home-common-tasks = Common tasks
@@ -656,6 +656,8 @@ update-ready = The update is ready.
 update-restart = Restart to update
 update-retry = Try again
 update-manual = Open the download page
+# Opens the release page of a version, with what is new in it (UPD-09).
+whats-new = See what’s new
 update-check = Check for updates
 update-checking = Checking…
 update-see = See
@@ -664,3 +666,13 @@ update-found = Version { $version } is available.
 error-update-check-failed = The update could not be checked. Check your connection, then try again.
 error-update-download-failed = The update could not be downloaded. Check your connection, then try again.
 error-update-signature-invalid = This update did not pass its security check and was refused. Nothing was installed.
+
+## JOB-16
+
+quit-title = Quit Socle Tools?
+quit-body = { $count ->
+    [one] { $count } job is still running or waiting. Quitting stops it; files already finished are kept.
+   *[other] { $count } jobs are still running or waiting. Quitting stops them; files already finished are kept.
+  }
+quit-keep-working = Keep working
+quit-anyway = Quit anyway

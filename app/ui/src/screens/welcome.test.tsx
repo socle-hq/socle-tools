@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
@@ -8,7 +8,7 @@ import { api, type Settings } from '@/lib/api/api'
 import { mockApi } from '@/lib/api/mock'
 import { DEFAULT_SETTINGS, useSettingsStore } from '@/lib/stores/settings'
 import { setSystemTheme } from '@/test/setup'
-import { renderApp, resetStores } from '@/test/render-app'
+import { LANGUAGE_NAMES, renderApp, resetStores } from '@/test/render-app'
 
 const HEADLINE = 'Everyday files, done on your computer.'
 const ANIMATION = 'The Socle mark: the block falls and the pink cornerstone rises to hold it'
@@ -68,7 +68,7 @@ describe('criterion 1: a first launch plays the Socle animation and shows the lo
     renderApp('/')
 
     expect(await screen.findByRole('heading', { name: HEADLINE })).toBeTruthy()
-    expect(screen.getByRole('img', { name: 'Socle Tools' })).toBeTruthy()
+    expect(within(screen.getByRole('main')).getByRole('img', { name: 'Socle Tools' })).toBeTruthy()
     expect(
       screen.getByText(
         'Compress, convert and merge PDFs, images and videos. Free, open source, and yours to keep.',
@@ -125,7 +125,7 @@ describe('criterion 2: the language menu sits in the top-right corner before any
     expect(trigger.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 
     fireEvent.click(trigger)
-    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['English', 'Français'])
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(LANGUAGE_NAMES)
 
     fireEvent.click(screen.getByRole('option', { name: 'Français' }))
 

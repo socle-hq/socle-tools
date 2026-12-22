@@ -20,6 +20,8 @@ const SCRIPT_TEST_FILES = [
   'scripts/update-sidecar-manifest.test.js',
   'scripts/component-manifest.test.js',
   'scripts/updater-manifest.test.js',
+  'scripts/release-notes.test.js',
+  'scripts/check-bundled-files.test.js',
 ]
 
 const GROUPS = [
@@ -63,7 +65,7 @@ const VERBOSE = process.argv.includes('--verbose')
 
 // The ref --changed compares against: --base <ref> or --base=<ref> on the
 // command line, otherwise the CHECK_BASE environment variable, otherwise
-// origin/dev. Passing --base on its own also turns on --changed.
+// origin/main. Passing --base on its own also turns on --changed.
 function baseRef(argv = process.argv.slice(2)) {
   for (let i = 0; i < argv.length; i++) {
     if (argv[i].startsWith('--base=')) return argv[i].slice('--base='.length)
@@ -73,7 +75,7 @@ function baseRef(argv = process.argv.slice(2)) {
       return argv[i + 1]
     }
   }
-  return process.env.CHECK_BASE || 'origin/dev'
+  return process.env.CHECK_BASE || 'origin/main'
 }
 
 async function main() {

@@ -8,6 +8,10 @@ body,
   height: 100%;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   overflow: hidden;
 }
@@ -21,6 +25,68 @@ body {
 
 .shell-body[data-collapsed='true'] {
   grid-template-columns: 64px minmax(0, 1fr);
+}
+
+/* One link style, as on the website: a thin line that fills in on hover; an arrow steps
+   forward (internal) or up and out (opens outside the app); pressed links dim. */
+.link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition:
+    color var(--duration-press) var(--ease-out),
+    text-decoration-color var(--duration-press) var(--ease-out),
+    opacity var(--duration-press) var(--ease-out);
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.link:active {
+  opacity: 0.6;
+}
+
+.link > svg {
+  display: inline-block;
+  transition: translate var(--duration-press) var(--ease-out);
+}
+
+.link:hover > .link-out {
+  translate: 2px -2px;
+}
+
+.back-button > svg {
+  transition: translate var(--duration-press) var(--ease-out);
+}
+
+.back-button:hover > svg {
+  translate: -3px 0;
+}
+
+/* What a selector swaps in fades up into place, as on the website. */
+.swap-in {
+  animation: swap-in var(--duration-swap-in) var(--ease-out);
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* A menu drops in from its trigger, as on the website. */
+.menu-drop-in {
+  animation: menu-drop-in var(--duration-pop-in) var(--ease-out);
+}
+
+@keyframes menu-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
 }
 
 /* The queue shows a moving bar when a tool cannot say how far it is (ARCHITECTURE §5.3). */

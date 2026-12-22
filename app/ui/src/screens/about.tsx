@@ -1,4 +1,12 @@
-import { CircleAlert, CircleArrowDown, CircleCheck, FolderOpen, LoaderCircle, RefreshCw } from 'lucide-react'
+import {
+  ArrowUpRight,
+  CircleAlert,
+  CircleArrowDown,
+  CircleCheck,
+  FolderOpen,
+  LoaderCircle,
+  RefreshCw,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import lockupColour from '@/assets/brand/socle-tools-colour.svg'
 import lockupReversed from '@/assets/brand/socle-tools-reversed.svg'
@@ -8,17 +16,17 @@ import { cn } from '@/lib/cn'
 import { api } from '@/lib/api/api'
 import { errorMessageKey } from '@/lib/errors'
 import { useFluent } from '@/lib/i18n/context'
-import { openReport, REPOSITORY_URL } from '@/lib/report'
+import { openReport, REPOSITORY_URL, whatsNewUrl } from '@/lib/report'
 import { useAppUpdateStore } from '@/lib/stores/app-update'
 import { useResolvedTheme } from '@/lib/theme'
 
 type UpdateResult = { kind: 'latest' } | { kind: 'found'; version: string } | { kind: 'error'; code: string }
 
 const LINK =
-  'rounded-sm underline underline-offset-3 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+  'link inline-flex items-center gap-1 rounded-sm hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
 export function AboutScreen() {
-  const { t } = useFluent()
+  const { t, locale } = useFluent()
   const lockup = useResolvedTheme() === 'dark' ? lockupReversed : lockupColour
   const [licenceError, setLicenceError] = useState<string | null>(null)
   const [version, setVersion] = useState<string | null>(null)
@@ -103,7 +111,19 @@ export function AboutScreen() {
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="flex min-w-0 flex-col gap-0.5">
             {version !== null ? (
-              <b className="text-[length:var(--text-md)] font-semibold">{t('about-version', { version })}</b>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <b className="text-[length:var(--text-md)] font-semibold">
+                  {t('about-version', { version })}
+                </b>
+                <button
+                  type="button"
+                  className={cn(LINK, 'text-sm text-muted-foreground')}
+                  onClick={() => void api.open_external(whatsNewUrl(version, locale))}
+                >
+                  {t('whats-new')}
+                  <ArrowUpRight className="link-out size-3.5" aria-hidden />
+                </button>
+              </div>
             ) : null}
             <UpdateStatus result={updateResult} onSee={openUpdateDialog} />
           </div>
@@ -131,6 +151,7 @@ export function AboutScreen() {
         <div className="flex flex-wrap items-center gap-2.5 text-sm text-muted-foreground">
           <button type="button" className={LINK} onClick={() => void openLicences()}>
             {t('about-third-party-licences')}
+            <ArrowUpRight className="link-out size-3.5" aria-hidden />
           </button>
           <span aria-hidden>·</span>
           <button
@@ -141,6 +162,7 @@ export function AboutScreen() {
             }}
           >
             {t('about-source-code')}
+            <ArrowUpRight className="link-out size-3.5" aria-hidden />
           </button>
         </div>
         {licenceError ? (

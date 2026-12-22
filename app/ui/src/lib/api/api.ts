@@ -235,6 +235,11 @@ export interface FilesOpenedEvent {
   paths: string[]
 }
 
+/** A close or quit is held because jobs are still running or waiting (JOB-16). */
+export interface QuitWarningEvent {
+  count: number
+}
+
 /** A drag of files over the window, from the native drag-and-drop event: real paths, never names. */
 export type FileDragEvent = { type: 'enter' } | { type: 'leave' } | { type: 'drop'; paths: string[] }
 
@@ -250,6 +255,7 @@ export interface AppEvents {
   'js-runtime-progress': JsRuntimeProgressEvent
   'app-update-progress': AppUpdateProgressEvent
   'app-update-available': AppUpdate
+  'quit-warning': QuitWarningEvent
 }
 
 export interface AppApi {
@@ -273,6 +279,8 @@ export interface AppApi {
   cancel_js_runtime_install(): Promise<void>
   /** Checks the update server; null means the installed version is the latest. */
   check_app_update(): Promise<AppUpdate | null>
+  /** The update the start-up check already found, unless dismissed; null when there is none. */
+  found_app_update(): Promise<AppUpdate | null>
   /** Downloads the update kept by the last check, sending `app-update-progress`. */
   download_app_update(): Promise<void>
   /** Installs the downloaded, verified update and restarts the app. */
@@ -283,7 +291,10 @@ export interface AppApi {
   remove_job(jobId: string): Promise<void>
   /** Runs the failed items of a job again, as a new job; the finished ones stay as they are. */
   retry_items(jobId: string, paths: string[]): Promise<Job>
+  /** Forgets the finished jobs; their result files stay where they were saved. */
   clear_finished(): Promise<void>
+  /** Cancels every running and waiting job, then quits the app (JOB-16). */
+  quit_anyway(): Promise<void>
   list_jobs(): Promise<Job[]>
   get_settings(): Promise<Settings>
   /** Saves only the fields given; the returned settings are the saved ones. */

@@ -25,6 +25,7 @@ use ts_rs::{Config, TS, TypeVisitor};
 use crate::app_update::{AppUpdate, AppUpdateProgress};
 use crate::files::ClassifiedFile;
 use crate::js_runtime::{JsRuntimeProgress, JsRuntimeStatus};
+use crate::quit::QuitWarning;
 use crate::settings::SettingsView;
 use crate::storage::{StorageCategoryId, StorageUsage};
 use crate::tools::ToolInfo;
@@ -80,6 +81,7 @@ commands! {
     app_version::system_info() -> String;
     app_version::download_support_version() -> String;
     app_update::check_app_update() -> Option<AppUpdate>;
+    app_update::found_app_update() -> Option<AppUpdate>;
     app_update::download_app_update() -> ();
     app_update::install_app_update() -> ();
     clipboard::read_clipboard_text() -> String;
@@ -99,6 +101,7 @@ commands! {
     jobs::remove_job(job_id: String) -> ();
     jobs::clear_finished() -> ();
     jobs::reveal_in_folder(path: PathBuf) -> ();
+    quit::quit_anyway() -> ();
     links::analyze_link(url: String) -> DownloadInfo;
     js_runtime::get_js_runtime() -> JsRuntimeStatus;
     js_runtime::install_js_runtime() -> JsRuntimeStatus;
@@ -142,6 +145,7 @@ events! {
     JsRuntimeProgress => "js-runtime-progress";
     AppUpdateProgress => "app-update-progress";
     AppUpdate => "app-update-available";
+    QuitWarning => "quit-warning";
 }
 
 pub fn emit<E: Event>(app: &AppHandle, payload: E) -> tauri::Result<()> {

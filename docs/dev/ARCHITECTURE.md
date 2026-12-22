@@ -139,6 +139,8 @@ The same executable starts in one of three modes:
 
 Only one app instance runs per user (`tauri-plugin-single-instance`). Opening the app again focuses the existing window and passes it any files that were opened with it.
 
+Closing the only window quits the app on every system, macOS included. The app intercepts the window close (`WindowEvent::CloseRequested`) and the app exit (`RunEvent::ExitRequested`) so that a close or quit while jobs run or wait is held and the interface is asked first (JOB-16): with no such job the app quits at once; otherwise the `quit-warning` event shows a dialog, and `quit_anyway` cancels every job the way Cancel does, waits for their partial files to be cleaned, then exits.
+
 ---
 
 ## 5. The engine
@@ -331,6 +333,7 @@ The runner reports a percentage that only grows, 100 once the tool has finished,
 | Behaviour | **Radix** primitives (under shadcn/ui): keyboard, focus, positioning, screen readers, `DirectionProvider` for right to left |
 | Styling | **Tailwind CSS v4**, with the Socle design tokens as CSS variables (`--primary`, `--accent`, `--radius`…), light and dark |
 | Motion | **Motion** (formerly Framer Motion) for short transitions: panels, queue items, results |
+| Motion values | The website's: tokens in `socle.css` (`--ease-out` for arrivals, `--ease-in` for departures, `--duration-press`, `-slide`, `-pop-in`, `-pop-out`, `-swap-in`); shared classes in `styles.css` (`.link`, `.menu-drop-in`, `.swap-in`); nothing moves with reduced motion |
 | Notifications | **Sonner** (in shadcn/ui) |
 | Command palette | **cmdk** (in shadcn/ui): Ctrl/Cmd+K to find a tool by typing |
 | Icons | **Lucide** (ISC licence), imported one by one |
@@ -363,8 +366,8 @@ The runner reports a percentage that only grows, 100 once the tool has finished,
 | Commands (interface → Rust) | Events (Rust → interface) |
 | --- | --- |
 | `list_tools`, `classify_files` | `job-progress`, `job-item-state`, `job-done`, `job-failed` |
-| `start_job`, `cancel_job`, `list_jobs`, `clear_finished` | `files-opened` (files opened with the app) |
-| `get_settings`, `set_settings` | `update-available`, `download-progress` |
+| `start_job`, `cancel_job`, `list_jobs`, `clear_finished`, `quit_anyway` | `files-opened` (files opened with the app) |
+| `get_settings`, `set_settings` | `update-available`, `download-progress`, `quit-warning` |
 | `pick_files`, `pick_folder`, `reveal_in_folder` | `mcp-request-confirmation` |
 | `install_module`, `remove_module`, `check_updates`, `apply_update` | `module-ready` |
 | `mcp_connect_client`, `mcp_log` | |
@@ -555,7 +558,7 @@ Used for updates, components (yt-dlp, Deno) and modules:
 
 **The app updates itself from 0.1** as a full signed package, never forced. The check reads a fixed `latest.json` on the `updates` release — `https://github.com/socle-hq/socle-tools/releases/download/updates/latest.json` — at start and every 24 hours while the app runs, never on a metered connection, and when the person presses "Check for updates" in Settings → About. A found update appears as a quiet line in the sidebar; clicked, a dialog shows its version, size and notes with Update and Later. Update downloads with a progress bar; the Tauri updater checks the package's signature against its own public key built into the app (a key separate from the minisign manifest key), and a package that does not match is refused with a plain message and nothing is installed. When the download is checked and ready, the dialog offers "Restart to update"; nothing restarts without the click. Updates are full packages for now — lean packages that exclude the sidecars are UPD-02, in 0.2. On Linux, only an AppImage can update itself in place; a `.deb` install is offered the download page instead. The updater plugin, in `app/src-tauri/` only, connects to the update address and starts the installer: the one accepted exception to "only `net` opens connections and only `sidecar` starts processes".
 
-**Components and modules split off in 0.2**, each with their own version, so only what changed is downloaded.
+**Components** are the parts that must change faster than the app: yt-dlp, and Deno when a site needs it. They have their own version and update from the signed manifest below. FFmpeg, qpdf and PDFium change a few times a year and come with each app version. Modules (0.5) use the same manifest.
 
 ```mermaid
 flowchart TB
@@ -563,7 +566,7 @@ flowchart TB
   V -- no --> X["Ignore, keep current versions"]
   V -- yes --> C["Compare with installed versions"]
   C --> A["App update<br/>Tauri updater, signed"]
-  C --> Y["Component update<br/>yt-dlp, FFmpeg, qpdf, Deno"]
+  C --> Y["Component update<br/>yt-dlp, Deno"]
   C --> D["Module update"]
   A & Y & D --> O["Offered with its size<br/>never forced"]
   O --> DL["Resumable download"] --> H{"SHA-256 matches?"}
@@ -571,8 +574,8 @@ flowchart TB
   H -- yes --> I["Activate"]
 ```
 
-- The **app** and each **component** and **module** have their own version; only what changed is downloaded.
-- **Lean app updates exclude the sidecars** (0.2). The installer contains everything; the update package (`.app.tar.gz`, `.nsis.zip`, `.AppImage.tar.gz`) is built without FFmpeg, qpdf and yt-dlp. At first launch the app copies its bundled sidecars into the data folder, so they keep working after a lean update.
+- The **app**, each **component** and each **module** have their own version.
+- **No lean app updates** (decision of 2026-12-18). An app update is the full signed package, sidecars included: FFmpeg and qpdf change rarely, and a second update path for them would add a way for the video and PDF tools to break. Reconsidered only if update size becomes a real problem for users.
 - The **manifest** is a small JSON file signed with minisign; the public key is compiled into the app (`deps/manifest.pub`). It is fetched at most once a day, and never on a metered connection.
 - Address: `https://github.com/socle-hq/socle-tools/releases/download/components/manifest.json`, and the same with `.minisig`. Format (schema 1): `{ "schema_version": 1, "components": { "yt-dlp": { "version": "2026.12.01", "targets": { "<target>": { "size": …, "sha256": "…", "urls": ["https://…"] } } } } }`. Sections other than `components` are ignored, so a later manifest can add the app and modules; a component is read only when asked for and strictly (unknown fields refused), so a new shape for Deno cannot break yt-dlp. A version is one to four numbers separated by dots (it is also a folder name). A manifest whose version is not newer than the one in use changes nothing, so an older signed manifest served again cannot downgrade.
 - The check runs on a background thread started after the app's start-up; it wakes every hour and fetches the manifest when the last fetch (saved as `components_checked_at` in `settings.json`) is a day old. A check that could not reach the server is tried again the next hour. Its errors are logged, never shown: the current version keeps working.
@@ -653,10 +656,10 @@ The portable `.zip` version keeps all of these next to the executable.
 
 | Workflow | What it does |
 | --- | --- |
-| `ci.yml` | On pull requests, on Windows, macOS and Linux: `cargo fmt`, `clippy`, engine tests on fixtures, interface type check and tests, licence check (`pnpm check-licenses`: `cargo-deny` and the npm packages), locale check. Runs in two stages (below). On `dev`, and when run by hand on any branch, it also builds each system's installers and keeps them as artifacts for 7 days, to try by hand |
+| `ci.yml` | On pull requests, on Windows, macOS and Linux: `cargo fmt`, `clippy`, engine tests on fixtures, interface type check and tests, licence check (`pnpm check-licenses`: `cargo-deny` and the npm packages), locale check. Runs in two stages (below). On `main` and `release/*`, and when run by hand on any branch, it also builds each system's installers and keeps them as artifacts for 7 days, to try by hand |
 | `deps.yml` | Run by hand. Builds FFmpeg (configuration from section 8) and qpdf per target, publishes them to a `deps-<date>` release with SHA-256 sums, together with their source archives and build scripts (section 8), and opens a pull request pinning them in `deps/sidecars.json`. PDFium is not built here: it is downloaded prebuilt and pinned in `deps/libraries.json` (section 8) |
 | `yt-dlp-watch.yml` | Watches yt-dlp releases, verifies and tests them, publishes a new signed manifest |
-| `release.yml` | On a version tag `v<version>` matching `package.json`: on Windows x64, macOS Apple Silicon, macOS Intel and Linux x64 (Ubuntu 22.04, the oldest supported), sets up like `ci.yml`, fetches the verified sidecars and PDFium, builds with `pnpm build` (`tauri.build.conf.json`: notices and `externalBin`), checks that the sidecars run from the build and that each installer stays under 100 MB (PLAN §9), then publishes a GitHub release with the installers, `SHA256SUMS`, `THIRD_PARTY_LICENSES.txt` and the notes in `.github/release-notes.md` (how to open an unsigned build, link to the sidecars' sources). The build adds `tauri.updater.conf.json`, so it also makes the update packages (the NSIS installer, the AppImage and the macOS app as `.app.tar.gz`), each signed with the updater key (`docs/dev/UPDATER-KEY.md`, secrets `TAURI_SIGNING_PRIVATE_KEY` and its password); `scripts/updater-manifest.js` then writes `latest.json` (version, and for each target the package address, signature and size) and replaces it on the fixed `updates` release, the address the app checks. Started by hand (`workflow_dispatch`), it builds and checks the same installers and keeps them as artifacts of the run, without a tag or a release, to try them on each system first. Later: signing (SignPath, Apple notarisation, DIST-03), lean update packages (UPD-02), mirrors |
+| `release.yml` | On a version tag `v<version>` matching `package.json`, and stopping at once if `CHANGELOG.md` has no section for that version: on Windows x64, macOS Apple Silicon, macOS Intel and Linux x64 (Ubuntu 22.04, the oldest supported), sets up like `ci.yml`, fetches the verified sidecars and PDFium, builds with `pnpm build` (`tauri.build.conf.json`: notices and `externalBin`), checks that the sidecars run from the build, puts the pinned sidecars and PDFium back in the AppImage (linuxdeploy rewrites the library path of every program it bundles, which changes their SHA-256 and makes the app refuse them; the AppImage is rebuilt around its own runtime and its update package signed again), opens every package it publishes (AppImage, `.deb`, `.dmg`, `.app.tar.gz`, NSIS installer, `.msi`) and stops if a sidecar or PDFium inside differs from its pin (`scripts/check-bundled-files.js`), flags in the run any installer above 100 MB (PLAN §9; the AppImage, which carries its own WebKitGTK, is about 140 MB), then publishes a GitHub release with the installers, named the same in every version (`Socle-Tools-windows-x64-setup.exe`, `Socle-Tools-mac-apple-silicon.dmg`, `Socle-Tools-mac-intel.dmg`, `Socle-Tools-linux-x86_64.AppImage`, and `-windows-x64.msi`, `-linux-x86_64.deb`, the `.app.tar.gz` and `.sig` files alike) so the website and README link to `releases/latest/download/<name>`, the build failing if a system's main installer is missing, `SHA256SUMS`, `THIRD_PARTY_LICENSES.txt` and the notes `scripts/release-notes.js` makes from `.github/release-notes.md`: the version's `CHANGELOG.md` section first (New, Improved, Fixed, written for users), a link to every change since the previous tag, which file fits which computer, how to open an unsigned build, and the link to the sidecars' sources. The build adds `tauri.updater.conf.json`, so it also makes the update packages (the NSIS installer, the AppImage and the macOS app as `.app.tar.gz`), each signed with the updater key (`docs/dev/UPDATER-KEY.md`, secrets `TAURI_SIGNING_PRIVATE_KEY` and its password); `scripts/updater-manifest.js` then writes `latest.json` (version, and for each target the package address, signature and size) and replaces it on the fixed `updates` release, the address the app checks. Started by hand (`workflow_dispatch`), it builds and checks the same installers and keeps them as artifacts of the run, without a tag or a release, to try them on each system first. Later: signing (SignPath, Apple notarisation, DIST-03), lean update packages (UPD-02), mirrors |
 
 Release artifacts per version: installers, portable `.zip`, update packages, `.torrent`, `SHA256SUMS`, `manifest.json` and its signature.
 
@@ -667,7 +670,7 @@ The repository is public, so GitHub's standard runners cost nothing; the aim is 
 - **Two stages.** A quick job on Linux runs `cargo fmt --check`, `clippy`, the TypeScript type check, lint and the locale check (one to two minutes). The tests and builds on Windows, macOS and Linux start only if it passes.
 - **Caches.** `Swatinem/rust-cache` for Cargo builds and the pnpm store cache through `actions/setup-node`, keyed on the lock files; verified sidecars are cached by their SHA-256.
 - **Drafts run the quick job only.** Pull requests are opened as drafts; each push to a draft runs the quick job. Marking it ready for review runs the three systems; GitHub never merges a draft, so that check always runs before a merge.
-- **Installers only where they are tried.** Pull requests run `pnpm check` without building installers. Pushes to `dev` build them, and `ci` can be run by hand on any branch (Run workflow) to get them before a merge.
+- **Installers only where they are tried.** Pull requests run `pnpm check` without building installers. Pushes to `main` and `release/*` build them, and `ci` can be run by hand on any branch (Run workflow) to get them before a merge.
 - **Documentation-only changes skip the builds.** A pull request that changes only Markdown files (`**/*.md`, `docs/dev/backlog/**`) runs the quick job alone. A last job, `ci`, passes when the quick job passed and the builds passed or were skipped; it is the only check branch protection requires, so such a pull request can still merge.
 - **Superseded runs are cancelled.** A new push to the same pull request cancels the run in progress (`concurrency` with `cancel-in-progress`).
 - **One setup for every job.** `.github/actions/setup` installs the Linux packages, Node.js, pnpm and Rust, and builds libheif through vcpkg at the commit pinned in `deps/sources.sh` (static, libde265 and dav1d, no x265), as on a Windows development computer; vcpkg's built packages are cached by that commit and the triplet.
@@ -695,7 +698,7 @@ Development happens mostly on one system (the maintainer's is Windows). CI tests
 | When | Check | How |
 | --- | --- | --- |
 | Every pull request ready for review | Rust and interface tests on the three systems | CI |
-| Every merge into `dev`, or by hand on a branch | Installers of the three systems | CI (artifacts, 7 days) |
+| Every merge into `main` or `release/*`, or by hand on a branch | Installers of the three systems | CI (artifacts, 7 days) |
 | Interface changes, from time to time | The Linux build looks and behaves like the Windows one | The AppImage built by CI, opened in WSL2 (WSLg) on Windows 11, or on a Linux computer |
 | Before every release | The macOS build: Welcome, Home, one tool of each family, Queue, Settings, AI assistants, light and dark, drag and drop, Cmd shortcuts | A real Mac (borrowed, rented in the cloud, or a tester), from the release candidate built by CI |
 | Before every release | The Windows and Linux installers install, start, update and uninstall cleanly | The installers built by CI |

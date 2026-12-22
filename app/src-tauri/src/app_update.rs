@@ -178,6 +178,23 @@ fn is_signature_error(error: &UpdaterError) -> bool {
     )
 }
 
+/// The update the scheduled check found, unless it is the dismissed one. The interface asks for
+/// it once it listens: the `app-update-available` event is sent only once, and is lost when the
+/// window is not ready in time.
+#[tauri::command]
+pub fn found_app_update(
+    app: AppHandle,
+    state: State<'_, Arc<AppUpdateState>>,
+) -> Option<AppUpdate> {
+    let update = state
+        .update
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .clone()?;
+    let dismissed = app.state::<SettingsState>().dismissed_update_version();
+    should_announce(&update.version, dismissed.as_deref()).then(|| describe(&update, installable()))
+}
+
 /// Checks for an update and keeps it, so a later Update click can download it.
 #[tauri::command]
 pub async fn check_app_update(

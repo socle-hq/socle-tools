@@ -71,7 +71,7 @@ As a user, I drop files anywhere in the window and see the tools that fit them, 
 - Given I drop three PDFs on Home, when they are classified, then PDF tools are suggested and choosing one opens it with the three files.
 - Given I drop a mix of images and videos, when they are classified, then tools for each kind are suggested with the number of files concerned.
 - Given I drop a file no tool supports, when it is classified, then a message says which kinds of files are supported.
-- Given a tool screen is open, when I drop files on it, then compatible files are added and incompatible ones are listed as skipped.
+- Given a tool screen is open, when I drop files on it, then compatible files are added and incompatible ones are listed as skipped in a notice; when every file was added, no notice appears, the list shows them.
 
 Refs: PLAN §5 · ARCHITECTURE §7.2
 
@@ -112,6 +112,8 @@ Refs: ARCHITECTURE §4
 Release: 0.6 · Persona: everyone · Status: todo · Depends on: FND-08, FEED-03
 
 As a user, I use Socle Tools in any of the 18 languages of the plan, so that I understand every screen.
+
+Spanish, Portuguese (Brazil) and Indonesian were brought forward to 0.1 on 2026-12-18, German on 2026-12-21 (drafted by AI, native reading pending); the story stays open for the other languages.
 
 _Acceptance criteria are written when this version starts._
 
@@ -198,7 +200,7 @@ Release: 0.1 · Persona: everyone · Status: done · Depends on: START-06
 As a user, I choose options with the keyboard and read figures and selections easily, so that every screen is comfortable to use.
 
 - Given a selector or the Compress PDF level cards, when I use the arrow keys, then the option changes; Home and End go to the first and last; only the chosen option is in the tab order.
-- Given dark mode, when a selector shows its chosen option, then it is lighter than the background with a white, bolder label; light mode is unchanged.
+- Given a selector, when it shows its chosen option, then a soft Pine highlight sits behind it and its label is Pine and bolder, in light and dark mode; when the choice changes, the highlight slides to the new option (no slide on first render, none with reduced motion).
 - Given "Save a video from a link" on Home or "Download video" in a tool list, when I click it, then the Download video screen opens.
 - Given tool options, when they are laid out, then selectors fill the panel width and every group title sits 16 px above its control.
 - Given sizes and times, when they show, then they use the same aligned figures as file rows; monospace is kept for colours, paths and error codes.

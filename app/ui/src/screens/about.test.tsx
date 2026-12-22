@@ -10,13 +10,25 @@ describe('About', () => {
     renderApp('/settings/about')
 
     expect(await screen.findByRole('heading', { name: 'Settings' })).toBeTruthy()
-    expect(screen.getByRole('img', { name: 'Socle Tools' })).toBeTruthy()
+    expect(within(screen.getByRole('main')).getByRole('img', { name: 'Socle Tools' })).toBeTruthy()
     expect(await screen.findByText('Version 0.1.0')).toBeTruthy()
     expect(screen.getByText('Free and open source software under the GPL-3.0. Made by Socle.')).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: 'Source code' }))
     expect(open).toHaveBeenCalledWith('https://github.com/socle-hq/socle-tools')
 
+    open.mockRestore()
+  })
+
+  it('UPD-09 criterion 2: About links to what is new in the installed version', async () => {
+    const open = vi.spyOn(api, 'open_external').mockResolvedValue(undefined)
+    resetStores()
+    renderApp('/settings/about')
+
+    await screen.findByText('Version 0.1.0')
+    fireEvent.click(screen.getByRole('button', { name: 'See what’s new' }))
+
+    expect(open).toHaveBeenCalledWith('https://socle.heyramzy.com/whats-new/#0.1.0')
     open.mockRestore()
   })
 
@@ -122,7 +134,8 @@ describe('About', () => {
     renderApp('/settings/about')
 
     const version = await screen.findByText('Version 0.1.0')
-    const line = version.parentElement?.parentElement as HTMLElement
+    // Version and its What's new link, the column under it, then the line with the button.
+    const line = version.parentElement?.parentElement?.parentElement as HTMLElement
     expect(within(line).getByRole('button', { name: 'Check for updates' })).toBeTruthy()
 
     const card = line.closest('section') as HTMLElement

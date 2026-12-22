@@ -55,7 +55,7 @@ Socle Tools puts the everyday operations in one simple app that works offline an
 | Who | Typical need |
 | --- | --- |
 | **Everyday users** (students, office workers, families) | Compress a PDF for an email, convert a photo, shrink a video, sign a form |
-| **People on limited connections** | Do everything offline; download the app once, update only what changed |
+| **People on limited connections** | Do everything offline; download the app once; downloads keep working through small yt-dlp updates |
 | **Professionals handling sensitive files** (HR, health, legal, finance) | Process documents without uploading them anywhere |
 | **Content creators** | Convert, trim and compress media; download a clip; extract audio |
 | **Developers and AI-assistant users** (potential improvement, section 6) | Let Claude, VS Code or Cursor process files in a folder: "compress every PDF here" |
@@ -124,7 +124,7 @@ What every feature relies on, delivered in 0.1:
 - **Home**: one place to start: a drop zone and a "What do you want to do?" field that understands everyday words, four common tasks as shortcuts, and "Browse all tools". Dropping files suggests the tools that fit their type. Every tool is also in the sidebar, by category.
 - **Navigation**: a collapsible sidebar (Home, Queue, the tool categories, Settings), a Back button on tool screens that names where it returns, and the command palette (Ctrl/Cmd+K).
 - **Tool screen**: the files, a few clear options with sensible defaults, the output folder, one action button.
-- **Task queue**: every job with progress, time left, cancel, and "show in folder" when done. Jobs keep running while the user moves to another tool.
+- **Task queue**: every job with progress, time left, cancel, and "show in folder" when done. Jobs keep running while the user moves to another tool. Quitting while jobs run or wait asks first, and Keep working is the default.
 - **Output**: new files next to the originals by default (`report-compressed.pdf`), or in a chosen folder. Never overwrite: a number is added if the name exists.
 - **Plain words everywhere**: errors say what went wrong and what to do, never a raw technical error; the interface never names internal tools (FFmpeg, yt-dlp, qpdf), which appear only in the licences and the logs.
 - **Settings**: language, output folder, theme (light, dark, system), storage (space used, with "Free up space" for everything not essential; user files are never touched), About with "Report a problem", modules (0.5), updates (0.2), statistics (0.6).
@@ -190,7 +190,7 @@ A module may only contain a model file or a tool published by the project, and t
 ### Updates
 
 - **App, in 0.1**: a new version arrives as a full signed package, offered with its size from a line in the sidebar, never forced. It is downloaded, its signature is checked against the key built into the app, and it is applied only when the person chooses "Restart to update".
-- **By parts, from 0.2**: the app, FFmpeg, yt-dlp and each module have their own version, so only what changed is downloaded (often about 10 MB for the app alone). Lean update packages that exclude the sidecars come with it.
+- **One package for the app**: FFmpeg, qpdf and PDFium come with each app version. Only yt-dlp (and Deno) update on their own, and modules (0.5) will have their own version. Lean app updates without the sidecars were dropped on 2026-12-18 (ARCHITECTURE §10.3).
 - **Never forced**: each update is offered with its size. A "Metered connection" option pauses them; an update file can also be imported from a USB key.
 - **Signed**: updates are verified with the Tauri updater signature before install.
 - **yt-dlp**: stays automatic and silent — small, signed updates that only keep downloads working.
@@ -199,13 +199,15 @@ A module may only contain a model file or a tool published by the project, and t
 
 ## 8. Languages
 
-English is the source language. French ships with 0.1; 18 languages by 0.6. A language is added with a folder of translations, without touching the code.
+English is the source language. French, Spanish, Portuguese (Brazil), Indonesian and German ship with 0.1; 18 languages by 0.6. A language is added with a folder of translations, without touching the code.
 
 | Code | Language | Note |
 | --- | --- | --- |
 | en | English | Source, always complete |
 | fr | French | Reviewed by the team, from 0.1 |
-| es, pt-BR, de, it, nl, pl, ru, uk, tr, id, vi | Spanish, Portuguese (Brazil), German, Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Indonesian, Vietnamese | German: longer texts, layout tested. Polish, Russian: complex plurals. |
+| es, pt-BR, id | Spanish, Portuguese (Brazil), Indonesian | From 0.1; drafted by AI, to be read by a native speaker. `pt-BR` also serves other Portuguese systems and is listed as "Português", as on the website; neutral Spanish for every region |
+| de | German | From 0.1; drafted by AI, to be read by a native speaker. Longer texts: layout to check on every screen |
+| it, nl, pl, ru, uk, tr, vi | Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Vietnamese | Polish, Russian: complex plurals. |
 | ar | Arabic | Right to left |
 | hi | Hindi | Noto Devanagari font |
 | zh-Hans, ja, ko | Chinese (simplified), Japanese, Korean | Noto CJK fonts |
@@ -278,7 +280,7 @@ New features follow what people actually use and ask for.
 | Version | Name | Content |
 | --- | --- | --- |
 | **0.1** | First base | App shell (drop, queue, never overwrite, light/dark, EN/FR). PDF: merge, split, compress, ↔ images. Images: convert, compress, resize. Video: convert, compress presets, extract audio, convert audio. Video download, with the choice of quality (4K to 480p) or audio only. Builds for Windows, macOS, Linux on GitHub Releases. |
-| **0.2** | Complete everyday | PDF: rotate, reorder, delete pages, password, sign. Images: crop, rotate. Trim audio and video. Download several links. Update by parts. Signed builds. |
+| **0.2** | Complete everyday | PDF: rotate, reorder, delete pages, password, sign. Images: crop, rotate. Trim audio and video. Download several links. Signed builds. |
 | **0.3** | Privacy and archives | See and remove personal metadata from photos and videos (location, identity, hidden previews, or everything; date kept), in a new Privacy category, metadata removal for PDF and Office, password generator. Archives: create and extract ZIP, 7z, TAR; extract RAR, ISO. |
 | **0.4** | On-device AI | Background removal (U²-Net-p). OCR, Latin script (ocrs). |
 | **0.5** | Modules | Module system with signed catalogue and fingerprint checks. Modules: Transcription, Office documents, OCR all scripts. |

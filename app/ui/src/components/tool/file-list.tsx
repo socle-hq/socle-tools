@@ -1,5 +1,5 @@
 import { File, FileImage, FileText, GripVertical, Plus, X } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { FileKind } from '@/lib/api/api'
 import { useFluent } from '@/lib/i18n/context'
 import { cn } from '@/lib/cn'
@@ -32,18 +32,48 @@ export function FileList({
 }: FileListProps) {
   const translator = useFluent()
   const { t } = translator
-  const [dragging, setDragging] = useState<number | null>(null)
-  const [over, setOver] = useState<number | null>(null)
+  const [drag, setDrag] = useState<Drag | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const moveHintId = useId()
+  const rows = useRef<Array<HTMLDivElement | null>>([])
+  const dragFrom = drag?.from ?? null
+  const startY = drag?.startY ?? 0
+  const rowHeight = drag?.height ?? 0
+  const count = files.length
 
-  function moveTo(from: number, index: number): void {
-    if (onMove && Number.isInteger(from) && from !== index) {
-      onMove(from, index)
+  // Reordering follows the pointer, not HTML5 drag and drop: Tauri's file drop turns the
+  // webview's HTML5 drag events off on Windows (PDF-01, ARCHITECTURE §7.2). The held row follows
+  // the pointer and the rows it passes slide aside; the order changes when it is let go.
+  useEffect(() => {
+    if (dragFrom === null || !onMove) {
+      return
     }
-    setDragging(null)
-    setOver(null)
-  }
+    const from = dragFrom
+    let target = from
+    const follow = (event: PointerEvent) => {
+      const offset = event.clientY - startY
+      const steps = rowHeight > 0 ? Math.round(offset / rowHeight) : 0
+      target = Math.min(count - 1, Math.max(0, from + steps))
+      setDrag({ from, startY, height: rowHeight, offset, target })
+    }
+    const drop = () => {
+      if (target !== from) {
+        onMove(from, target)
+      }
+      setDrag(null)
+    }
+    const cancel = () => {
+      setDrag(null)
+    }
+    window.addEventListener('pointermove', follow)
+    window.addEventListener('pointerup', drop)
+    window.addEventListener('pointercancel', cancel)
+    return () => {
+      window.removeEventListener('pointermove', follow)
+      window.removeEventListener('pointerup', drop)
+      window.removeEventListener('pointercancel', cancel)
+    }
+  }, [dragFrom, startY, rowHeight, count, onMove])
 
   function moveWithKeyboard(from: number, to: number): void {
     const moved = files[from]
@@ -74,35 +104,28 @@ export function FileList({
             return (
               <div
                 key={file.path}
-                data-testid="file-row"
-                draggable={Boolean(onMove)}
-                onDragStart={(event) => {
-                  setDragging(index)
-                  event.dataTransfer.setData('text/plain', String(index))
-                  event.dataTransfer.effectAllowed = 'move'
+                ref={(element) => {
+                  rows.current[index] = element
                 }}
-                onDragOver={(event) => {
-                  if (!onMove) {
+                data-testid="file-row"
+                onPointerDown={(event) => {
+                  // The whole row can be picked up; its Remove button keeps its click.
+                  if (!onMove || event.button !== 0 || (event.target as Element).closest('[data-remove]')) {
                     return
                   }
                   event.preventDefault()
-                  setOver(index)
+                  const height = rows.current[index]?.offsetHeight ?? 0
+                  setDrag({ from: index, startY: event.clientY, height, offset: 0, target: index })
                 }}
-                onDragLeave={() => {
-                  setOver((current) => (current === index ? null : current))
-                }}
-                onDrop={(event) => {
-                  event.preventDefault()
-                  const from = Number(event.dataTransfer.getData('text/plain'))
-                  moveTo(from, index)
-                }}
-                onDragEnd={() => {
-                  setDragging(null)
-                  setOver(null)
-                }}
+                style={drag ? { transform: `translateY(${rowShift(drag, index)}px)` } : undefined}
                 className={cn(
-                  'flex items-center gap-3 border-t border-border py-2.5 first:border-t-0',
-                  over === index && dragging !== index && 'bg-accent',
+                  'flex items-center gap-3 border-t border-border bg-surface py-2.5 first:border-t-0',
+                  onMove && 'cursor-grab touch-none select-none',
+                  drag?.from === index && 'cursor-grabbing',
+                  drag?.from === index && 'relative z-10 rounded-md shadow-lg',
+                  drag &&
+                    drag.from !== index &&
+                    'transition-transform duration-(--duration-slide) ease-out motion-reduce:transition-none',
                 )}
               >
                 {onMove ? (
@@ -121,7 +144,7 @@ export function FileList({
                         moveWithKeyboard(index, index + 1)
                       }
                     }}
-                    className="cursor-grab rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="cursor-grab touch-none rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
                   >
                     <GripVertical className="size-4" aria-hidden />
                   </button>
@@ -139,11 +162,12 @@ export function FileList({
                 </div>
                 <button
                   type="button"
+                  data-remove
                   aria-label={t('remove-file', { name: fileName(file.path) })}
                   onClick={() => {
                     onRemove(file.path)
                   }}
-                  className="rounded-sm p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="cursor-pointer rounded-sm p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <X className="size-4" aria-hidden />
                 </button>
@@ -170,4 +194,26 @@ export function FileList({
       </div>
     </div>
   )
+}
+
+interface Drag {
+  from: number
+  startY: number
+  height: number
+  offset: number
+  target: number
+}
+
+/** How far a row is drawn from its place while another one is held. */
+function rowShift(drag: Drag, index: number): number {
+  if (index === drag.from) {
+    return drag.offset
+  }
+  if (drag.from < drag.target && index > drag.from && index <= drag.target) {
+    return -drag.height
+  }
+  if (drag.target < drag.from && index >= drag.target && index < drag.from) {
+    return drag.height
+  }
+  return 0
 }
