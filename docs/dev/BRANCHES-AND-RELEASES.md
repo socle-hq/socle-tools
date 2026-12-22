@@ -85,14 +85,32 @@ Besides the versions, the repository keeps four kinds of release that the app or
 
 A `deps-<date>` release stays as long as `deps/sidecars.json` or a published version's release notes link to it (the GPL source of the binaries shipped); older ones can be deleted.
 
-### Knowing when a dependency is behind
+## Dependencies
 
-`deps-watch.yml` runs every Monday (and by hand). It compares what `deps/` pins with the latest upstream releases of FFmpeg, qpdf, the libraries built into them, libheif, libde265, PDFium and Deno, and opens one issue per dependency that is behind (`deps: update FFmpeg`), which GitHub notifies. A newer version later updates the open issue. Closing an issue skips that version; a newer one opens a new issue. x264 (a commit, no releases) and LAME (no release since 3.100) are not watched. yt-dlp is not either: `yt-dlp-watch.yml` publishes it on its own.
+Nobody reads every dependency. What matters is whether an attacker can reach it: the app reads files that people receive from anyone, so the code that parses them comes first.
 
-Nothing is updated automatically: a new version can change options or an API, so each update is a pull request, done by the lead agent from the issue.
+| Level | Dependencies | A published vulnerability |
+| --- | --- | --- |
+| Critical: parses files or web pages | FFmpeg and its decoders (dav1d, libvpx, Opus, Vorbis), libjpeg-turbo, libheif, libde265, qpdf, PDFium, yt-dlp, the Rust crates that read files, Tauri | Fixed within days, in a patch version |
+| Shipped | The other Rust crates of the app, including downloads and HTTPS | Fixed in the next version |
+| Tooling: never shipped | ESLint, Vite, TypeScript, Node, the GitHub actions | Fixed in the monthly round |
 
-- **Security fix** (named in the release notes): update now and publish a patch version.
-- **Anything else**: group the updates before the next minor version (`x.y.0`).
+### What watches them
+
+| Watch | Covers | Signal |
+| --- | --- | --- |
+| `deps-watch.yml`, job `watch` (Mondays) | New releases of what `deps/` pins: FFmpeg, qpdf, their libraries, libheif, libde265, PDFium, Deno | One issue per dependency behind (`deps: update FFmpeg`); a newer version updates it; closing it skips that version |
+| `deps-watch.yml`, job `audit` (Mondays) | Published advisories for the Rust crates (RustSec, `cargo-deny`) and npm packages of `main`; every pull request runs the Rust one too (`pnpm check-licenses`) | The run fails and GitHub emails the maintainer |
+| Dependabot (`.github/dependabot.yml`) | Rust crates, npm packages, GitHub actions | One grouped pull request per ecosystem each month for minor and patch releases, one per major; security updates at once |
+| `yt-dlp-watch.yml` (daily) | yt-dlp | Publishes it on its own; nothing to do |
+
+x264 (a commit, no releases) and LAME (no release since 3.100) are not watched.
+
+### The rhythm
+
+- **Advisory on a critical dependency**: update now and publish a patch version (`x.y.z+1`).
+- **Once a month**: merge the Dependabot pull requests whose CI is green; handle the `deps: update …` issues of critical dependencies. Others can wait for the next minor version.
+- **A major version** (FFmpeg 8 to 9, ESLint 10 to 11) is planned like a story: it can change options or an API. The lead agent does it from the issue, and CI plus a test release check every system before a version ships it.
 
 ### Updating a dependency
 
@@ -110,5 +128,6 @@ Every update then goes through CI and a test release (Actions, `release`, Run wo
 - **Branch ruleset** on `main` and `release/*`: pull request required, the `ci` check of `ci.yml` must pass, no force push, no deletion. Admins may bypass.
 - **Tag ruleset** on `v*`: only admins may create, move or delete a version tag.
 - **Environment `release`**: deployment limited to the tag `v*` and the branches `main` and `release/*`; it holds `TAURI_SIGNING_PRIVATE_KEY`, its password and `WEBSITE_DEPLOY_TOKEN`, which are not repository secrets. `MANIFEST_SIGNING_KEY` stays a repository secret: `yt-dlp-watch.yml` runs on a schedule from `main`.
+- **Advanced Security**: Dependabot alerts and Dependabot security updates on, private vulnerability reporting on (`SECURITY.md`), secret scanning with push protection on.
 - The signing keys are never regenerated: installed apps trust only their public keys (`docs/dev/UPDATER-KEY.md`, `docs/dev/MANIFEST-KEY.md`).
 - `main` is the default branch; branches are deleted after merge; actions are pinned to a commit and Dependabot proposes their updates weekly.

@@ -3,7 +3,7 @@
 // Watches the upstream releases of what the app ships or downloads, apart from yt-dlp which has its
 // own workflow (yt-dlp-watch.yml): for each one newer than its pin in deps/, opens an issue, or
 // updates the open one, so the maintainer decides when to update (docs/dev/BRANCHES-AND-RELEASES.md,
-// Technical releases). Nothing is updated here. Tags are read with `git ls-remote`, which needs no
+// Dependencies). Nothing is updated here. Tags are read with `git ls-remote`, which needs no
 // token.
 //
 //   node scripts/deps-watch.js            prints what is newer, changes nothing
@@ -160,7 +160,7 @@ function issueBody({ name, pinned, latest, pin }) {
   return [
     `${name} ${latest} is out; the app pins ${pinned} (\`${pin}\`).`,
     '',
-    'A new version can change its options or its API, so the update is a pull request of its own: the lead agent reads the release notes (breaking changes, security fixes), adapts the code if needed, and CI plus a test release check every system before anything ships. Steps: "Technical releases" in `docs/dev/BRANCHES-AND-RELEASES.md`.',
+    'A new version can change its options or its API, so the update is a pull request of its own: the lead agent reads the release notes (breaking changes, security fixes), adapts the code if needed, and CI plus a test release check every system before anything ships. Steps: "Dependencies" in `docs/dev/BRANCHES-AND-RELEASES.md`.',
     '',
     'Close this issue to skip this version: a new issue opens only for a newer one.',
   ].join('\n')
