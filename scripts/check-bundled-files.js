@@ -34,11 +34,13 @@ function requiredPin(pin, name, target) {
   return pin
 }
 
+// The files of a package, without following links: a mounted .dmg links to /Applications.
 function filesUnder(folder) {
-  return fs
-    .readdirSync(folder, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => path.join(entry.parentPath, entry.name))
+  return fs.readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = path.join(folder, entry.name)
+    if (entry.isDirectory()) return filesUnder(entryPath)
+    return entry.isFile() ? [entryPath] : []
+  })
 }
 
 function sha256(file) {
@@ -78,4 +80,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { pinnedFiles, problems }
+module.exports = { filesUnder, pinnedFiles, problems }
