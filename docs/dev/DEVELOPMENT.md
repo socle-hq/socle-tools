@@ -118,7 +118,7 @@ On Windows 11, WSL2 with WSLg opens Linux apps in their own window: use it to tr
 | Run the app with live reload | `pnpm tauri dev` |
 | Rust tests | `cargo test --workspace` |
 | Interface tests | `pnpm test` |
-| Everything CI checks, locally | `pnpm check` (rust and scripts in parallel, then ui: `cargo fmt --check`, clippy with warnings as errors, cargo test, Prettier, type check, lint, interface tests, the tests of the scripts, locale check, licence check); `pnpm check --changed` runs only the groups the branch touched compared with `origin/dev` |
+| Everything CI checks, locally | `pnpm check` (rust and scripts in parallel, then ui: `cargo fmt --check`, clippy with warnings as errors, cargo test, Prettier, type check, lint, interface tests, the tests of the scripts, locale check, licence check); `pnpm check --changed` runs only the groups the branch touched compared with `origin/main` |
 | Locale check alone | `pnpm check-locales` |
 | Licence check alone | `pnpm check-licenses`: `cargo-deny` (licences, advisories, sources; duplicate crates only warn) and every npm package, against the one allow list in `deny.toml`. Needs the network for the advisory database |
 | Third-party notices | `pnpm third-party-licenses` writes `target/notices/THIRD_PARTY_LICENSES.txt` (Rust crates through `cargo-about`, npm production packages, fonts, sidecars from `deps/sidecars.json`) |
@@ -131,7 +131,7 @@ FND-01 creates these scripts, except `fetch-deps` (FND-05), `bindings` (FND-06),
 
 ### Checks
 
-Run the smallest check for what you changed while working: `cargo test -p <crate> --test <file>` for a Rust test, `pnpm --filter socle-tools-ui exec vitest run <path>` for an interface test. Before committing, run `pnpm check --changed`, which runs only the groups (rust, ui, scripts) the branch touched compared with `origin/dev`. Both stream every step's output live, each line prefixed with its group (`[rust]`, `[ui]`, `[scripts]`), and repeat a failed step's full output at the end; `node scripts/check.js` without `--verbose` prints only the start and result of each step. Run the full `pnpm check` once, before the pull request. Never run two full checks at the same time on one machine: the parallel load makes Vitest workers time out.
+Run the smallest check for what you changed while working: `cargo test -p <crate> --test <file>` for a Rust test, `pnpm --filter socle-tools-ui exec vitest run <path>` for an interface test. Before committing, run `pnpm check --changed`, which runs only the groups (rust, ui, scripts) the branch touched compared with `origin/main`. Both stream every step's output live, each line prefixed with its group (`[rust]`, `[ui]`, `[scripts]`), and repeat a failed step's full output at the end; `node scripts/check.js` without `--verbose` prints only the start and result of each step. Run the full `pnpm check` once, before the pull request. Never run two full checks at the same time on one machine: the parallel load makes Vitest workers time out.
 
 The repository root is a pnpm workspace (`pnpm-workspace.yaml`) whose only package is `app/ui`; run every command from the root. Prettier leaves the brand assets, Markdown and generated bindings untouched (`.prettierignore`). Every text file uses LF line endings, whatever the local Git settings (`.gitattributes`).
 
@@ -169,9 +169,7 @@ The principles are in `AGENTS.md` (Writing code); this section holds the concret
 
 ### Branches and commits
 
-- Two long-lived branches, both protected; nobody pushes to them directly:
-  - `dev`: where finished work comes together. Every story branch starts from `dev` and its pull request targets `dev`.
-  - `main`: released versions only. It changes only when a version is released, and every release tag (`v0.1.0`) is on `main`.
+- How branches, versions and the changelog fit together: `docs/dev/BRANCHES-AND-RELEASES.md`. In short: `main` holds what is ready to ship, each story has its own branch merged into `main`, a version is prepared on `release/<x.y>` and published by a tag (`v0.1.0`). Nobody pushes to `main` or `release/*` directly.
 - Branch names use the Conventional Commits types, then the story id when there is one: `<type>/<story-id>-<short-name>`.
 
   | Type | For | Example |
@@ -184,17 +182,16 @@ The principles are in `AGENTS.md` (Writing code); this section holds the concret
 
 - Lower case, words separated by hyphens, no accents or spaces, two to four words after the id. Branches are deleted after merge (automatic on GitHub).
 - Commit messages follow Conventional Commits, with the area as scope: `feat(engine): add pdf_compress operation`, `fix(ui): keep queue open on navigation`, `docs(backlog): detail DL-05`.
-- Pull requests into `dev` are squash-merged; the squash title is the pull request title.
-- A release is a pull request from `dev` to `main`, titled `release: v0.1.0`, merged with a merge commit (not squashed, so that `dev` and `main` keep the same history). The maintainer then tags `main` and the release pipeline builds from that tag.
+- Story pull requests are squash-merged into `main`; the squash title is the pull request title. A pull request from `release/<x.y>` into `main` is merged with a merge commit.
 - Releasing a version, a patch included (`0.1.1`):
-  1. On a branch from `dev`, set the version in `Cargo.toml`, `package.json` and `app/ui/package.json` (then `cargo update --workspace` for `Cargo.lock`), and add its section to `CHANGELOG.md`: `## 0.1.1`, then up to three parts, `### New`, `### Improved`, `### Fixed`, a few lines each, written for people who use the app (what they can do, what they noticed); internal changes stay out. From 0.1.0, the same section goes in each language's `locales/<language>/CHANGELOG.md` (next to its `main.ftl`; English stays in the root `CHANGELOG.md`), drafted like the app's texts; the website shows the visitor's language and falls back to English for a version not yet translated. The release page on GitHub stays in English.
-  2. Merge it into `dev`, then the `release: v0.1.1` pull request from `dev` to `main`.
-  3. Tag `main` (`v0.1.1`). `release.yml` stops at once if the tag differs from the version or `CHANGELOG.md` has no section for it; otherwise it builds the three systems and publishes the release page, which opens with that section, and `latest.json`, so installed apps offer the update and their "See what's new" link (UPD-09) opens that page.
+  1. On a branch from `release/<x.y>` (created from `main`), set the version in `Cargo.toml`, `package.json` and `app/ui/package.json` (then `cargo update --workspace` for `Cargo.lock`), and turn `## Unreleased` in `CHANGELOG.md` into the version's section: `## 0.1.1`, then up to three parts, `### New`, `### Improved`, `### Fixed`, a few lines each, written for people who use the app (what they can do, what they noticed); internal changes stay out. From 0.1.0, the same section goes in each language's `locales/<language>/CHANGELOG.md` (next to its `main.ftl`; English stays in the root `CHANGELOG.md`), drafted like the app's texts; the website shows the visitor's language and falls back to English for a version not yet translated. The release page on GitHub stays in English.
+  2. Merge it into `release/<x.y>` and run a test release from that branch (Actions, `release`, Run workflow).
+  3. Tag the head of `release/<x.y>` (`v0.1.1`). `release.yml` stops at once if the tag differs from the version or `CHANGELOG.md` has no section for it; otherwise it builds the three systems and publishes the release page, which opens with that section, and `latest.json`, so installed apps offer the update and their "See what's new" link (UPD-09) opens that page.
   4. Last, `release.yml` starts the website's deploy (`deploy.yml` in `socle-website`, with the `WEBSITE_DEPLOY_TOKEN` secret) so the site shows the new version and what is new, and waits for that deploy to finish. It is a job of its own (`website`): if it or the deploy fails, the release is already published; use "Re-run failed jobs" on the run.
   5. Check the release page: the four installers, `SHA256SUMS`, the notes. A macOS build that fails in `bundle_dmg.sh` is a runner hiccup: rerun the failed job (`gh run rerun <id> --failed`).
-- The release secrets (`TAURI_SIGNING_PRIVATE_KEY`, its password, `WEBSITE_DEPLOY_TOKEN`) belong to the `release` environment, which only `v*` tags and `dev` may use: a test release (`workflow_dispatch`) runs from `dev`. Only admins may create `v*` tags (tag ruleset). The actions are pinned to a commit; Dependabot proposes their updates weekly.
-- After a merge into `dev`, the next story starts from the updated `dev` (`git switch dev`, `git pull`). With two leads at once, the second branch is rebased on `dev` after the first is merged.
-- GitHub settings: `main` is the default branch, the one visitors see; pull requests still target `dev`, so they name it (`gh pr create --base dev`). Squash merging and merge commits allowed, rebase merging off; branches deleted after merge. A ruleset on `dev` and `main` requires a pull request and the `ci` check of `ci.yml` to pass, and forbids force pushes and deletion (FND-11).
+  6. Merge `release/<x.y>` back into `main` (pull request, merge commit).
+- The release secrets and the GitHub settings: `docs/dev/BRANCHES-AND-RELEASES.md` (GitHub settings).
+- After a merge into `main`, the next story starts from the updated `main` (`git switch main`, `git pull`). With two leads at once, the second branch is rebased on `main` after the first is merged.
 
 ### Pull requests
 

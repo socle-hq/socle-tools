@@ -1,7 +1,7 @@
 # Checks pull requests on Windows, macOS and Linux (docs/dev/ARCHITECTURE.md §14). A quick job on
 # Linux runs the fast checks on every push. The full `pnpm check` on the three systems starts only
 # when it passes and the pull request is ready for review (not a draft), and is skipped when a pull
-# request changes only Markdown. Installers are built on dev, or by hand for any branch (Run workflow).
+# request changes only Markdown. Installers are built on main, or by hand for any branch (Run workflow).
 # The `ci` job sums them up: it is the one check branch protection requires.
 
 name: ci
@@ -10,9 +10,10 @@ on:
   pull_request:
     # ready_for_review: a draft turned ready runs the full check.
     types: [opened, synchronize, reopened, ready_for_review]
-  # Runs on dev too, so that pull requests start from its caches, and builds the installers there.
+  # Runs on main and the release branches too, so that pull requests start from their caches, and
+  # builds the installers there.
   push:
-    branches: [dev]
+    branches: [main, 'release/**']
   # Builds the installers of any branch, to try it by hand before it merges.
   workflow_dispatch:
 

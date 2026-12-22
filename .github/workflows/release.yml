@@ -44,8 +44,8 @@ jobs:
           - target: x86_64-unknown-linux-gnu
             runner: ubuntu-22.04
     runs-on: ${{ matrix.runner }}
-    # The updater signing key is a secret of the `release` environment, which only version tags and
-    # dev may use (docs/dev/DEVELOPMENT.md, Releasing a version).
+    # The updater signing key is a secret of the `release` environment, which only version tags, main
+    # and the release branches may use (docs/dev/BRANCHES-AND-RELEASES.md).
     environment: release
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

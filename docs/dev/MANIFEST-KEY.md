@@ -16,7 +16,7 @@ The tool writes the public key into `deps/manifest.pub` and the secret key into 
 ## 2. Commit the public key
 
 ```powershell
-git switch -c chore/manifest-key origin/dev
+git switch -c chore/manifest-key origin/main
 git add deps/manifest.pub
 git commit -m "chore(deps): component manifest public key"
 git push -u origin chore/manifest-key

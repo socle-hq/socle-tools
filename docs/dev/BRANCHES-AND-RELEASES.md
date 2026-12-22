@@ -1,0 +1,81 @@
+# Branches and releases
+
+How work reaches `main`, how a version is prepared and published, and when the changelog is written. Commands, branch names and commit messages: `docs/dev/DEVELOPMENT.md` §5.
+
+## The rules
+
+- **`main` holds what is ready to ship.** It always builds and passes CI. Work that is not ready stays on its branch.
+- **A version is a tag** (`v0.1.0`). Pushing it builds and publishes the release (`release.yml`).
+- **A release branch is a line of versions**, named with two numbers: `release/0.1` carries `v0.1.0`, then the fixes `v0.1.1`, `v0.1.2`. It is created when a version is prepared, never for a single patch.
+
+| Branch | Role | Lives |
+| --- | --- | --- |
+| `main` | Finished work, ready to ship | Always |
+| `feat/…`, `fix/…`, `docs/…`, `chore/…`, `refactor/…` | One story or fix, merged into `main` by a squashed pull request | Days |
+| `release/x.y` | Prepare version `x.y.0`, then its fixes `x.y.1`… | While the version is maintained |
+
+## The changelog is written as the work is done
+
+`CHANGELOG.md` starts with an `## Unreleased` section. Each pull request that changes something a user can see or do adds its line there, under `### New`, `### Improved` or `### Fixed`, in plain words. Internal changes add nothing. The line is reviewed with the code.
+
+When a version is prepared, `## Unreleased` is read once as a whole, rewritten where needed, renamed to the version (`## 0.1.0`) and translated into `locales/<language>/CHANGELOG.md`. Translations are made at that point only; the website shows English for a section not yet translated and never shows `## Unreleased`.
+
+## From a story to a published version
+
+```
+feat/…  ──PR──▶  main  ──branch──▶  release/0.1  ──tag v0.1.0──▶  published
+                   ▲                      │
+                   └──────PR (fixes)──────┘
+```
+
+### 1. Every story or fix
+
+1. Branch from an up-to-date `main`.
+2. Work, test, and add the user-facing line under `## Unreleased` in `CHANGELOG.md`.
+3. Pull request into `main`; CI green; squash merge.
+
+Choosing what goes into a version is choosing what is merged into `main`, in the order of `docs/dev/backlog/releases/<version>.md`.
+
+### 2. Prepare the version
+
+1. Create `release/0.1` from `main`.
+2. On a branch from it, one pull request into `release/0.1`:
+   - the version in `Cargo.toml`, `package.json` and `app/ui/package.json` (then `cargo update --workspace` for `Cargo.lock`);
+   - `## Unreleased` reviewed and renamed `## 0.1.0`, with a new empty `## Unreleased` above it;
+   - the section translated in each `locales/<language>/CHANGELOG.md`.
+3. Run a test release from `release/0.1` (Actions, `release`, Run workflow): it builds and checks every package without publishing. Try them on each system.
+4. A bug found now is fixed by a pull request into `release/0.1`, with its line in `## 0.1.0`.
+
+Meanwhile `main` goes on with the next version; nothing waits.
+
+### 3. Publish
+
+1. Tag the head of `release/0.1` with `v0.1.0` and push the tag. `release.yml` stops at once if the tag differs from the version or `CHANGELOG.md` has no `## 0.1.0`; otherwise it builds, publishes the release page (it opens with that section), the update file the installed apps check, and rebuilds the website.
+2. Pull request from `release/0.1` into `main`, merged with a merge commit (not squashed), so `main` gets the fixes, the version and the reviewed changelog.
+
+### 4. Fix a published version
+
+1. Pull request into `release/0.1` with the fix and a `## 0.1.1` section.
+2. Set the version to `0.1.1`, tag `v0.1.1`, push the tag.
+3. Pull request from `release/0.1` into `main` to bring the fix back.
+
+A fix for an old line with no release branch yet: create `release/0.1` from the tag `v0.1.0` first.
+
+## Summary
+
+| When | Branch | Changelog |
+| --- | --- | --- |
+| Each story or fix | `feat/…` → `main` | One line under `## Unreleased` |
+| Prepare the version | `release/x.y` from `main` | `## Unreleased` reviewed, renamed `## x.y.0`, translated |
+| Bug before publishing | Pull request → `release/x.y` | Line added to `## x.y.0` |
+| Publish | Tag `vx.y.0` on `release/x.y` | Nothing: the release page uses the section |
+| After publishing | `release/x.y` → `main` (merge commit) | `main` gets the reviewed section |
+| Urgent fix | Pull request → `release/x.y`, tag `vx.y.1` | New `## x.y.1` section |
+
+## GitHub settings
+
+- **Branch ruleset** on `main` and `release/*`: pull request required, the `ci` check of `ci.yml` must pass, no force push, no deletion. Admins may bypass.
+- **Tag ruleset** on `v*`: only admins may create, move or delete a version tag.
+- **Environment `release`**: deployment limited to the tag `v*` and the branches `main` and `release/*`; it holds `TAURI_SIGNING_PRIVATE_KEY`, its password and `WEBSITE_DEPLOY_TOKEN`, which are not repository secrets. `MANIFEST_SIGNING_KEY` stays a repository secret: `yt-dlp-watch.yml` runs on a schedule from `main`.
+- The signing keys are never regenerated: installed apps trust only their public keys (`docs/dev/UPDATER-KEY.md`, `docs/dev/MANIFEST-KEY.md`).
+- `main` is the default branch; branches are deleted after merge; actions are pinned to a commit and Dependabot proposes their updates weekly.

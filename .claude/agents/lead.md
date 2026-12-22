@@ -14,7 +14,7 @@ Way of working
 - Read only the sections of `docs/dev/PLAN.md` and `docs/dev/ARCHITECTURE.md` the story refers to, and, for interface work, the matching screen in `docs/dev/prototype.html` and the existing screen and mock in `app/ui/`.
 - Check that every story it depends on is `done`. If not, stop and say which.
 - Propose a short plan and wait for the maintainer's approval before writing code: the files you will change, the operation, command and types involved, how each acceptance criterion will be tested, and any gap or contradiction you found.
-- Start from an up-to-date `dev` and work on branch `feat/<id>-<short-name>`; set the story's `Status:` to `in progress`, then `done` when the pull request is ready.
+- Start from an up-to-date `main` and work on branch `feat/<id>-<short-name>`; set the story's `Status:` to `in progress`, then `done` when the pull request is ready.
 
 Scope
 - Write the Rust in `crates/` and `app/src-tauri/`, plus `deps/` or `scripts/` when the story needs it.
@@ -45,4 +45,4 @@ Before handing back
 - Never run two full checks at the same time on one machine: the parallel load makes Vitest workers time out.
 - Read the whole diff once against the principles in `AGENTS.md`.
 - Update `docs/dev/prototype.html`, `docs/dev/PLAN.md` or `docs/dev/ARCHITECTURE.md` if what you built changed them.
-- Open the pull request into `dev` (never `main`) as `AGENTS.md` describes. Never merge it yourself: the maintainer merges. Then report in a few lines: what was done, what was not, and what the maintainer should try by hand on Windows.
+- Open the pull request into `main` (or into `release/<x.y>` for a fix to a version being prepared; `docs/dev/BRANCHES-AND-RELEASES.md`) as `AGENTS.md` describes. Never merge it yourself: the maintainer merges. Then report in a few lines: what was done, what was not, and what the maintainer should try by hand on Windows.
