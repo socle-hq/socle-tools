@@ -2,6 +2,13 @@
 
 Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
 
+## 0.0.10
+
+### Amélioré
+
+- L’installateur Windows s’affiche dans votre langue.
+- Les outils qui lisent les vidéos, les sons, les images et les PDF sont à jour, avec leurs correctifs de sécurité.
+
 ## 0.0.9
 
 ### Corrigé
