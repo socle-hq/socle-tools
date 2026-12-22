@@ -57,7 +57,7 @@ ts-rs = { version = "12.0.1", features = ["serde-json-impl"] }
 unic-langid = "0.9.6"
 # The system's certificate store (platform-verifier), not a bundled root list.
 ureq = { version = "3.5.2", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
-windows = "0.62.2"
+windows = "0.101.0"
 # Reads the Deno zip; deflate through flate2, already in the tree.
 zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }
 
