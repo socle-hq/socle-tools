@@ -1,53 +1,53 @@
 {
-  "sourceRelease": "https://github.com/socle-hq/socle-tools/releases/tag/deps-2026-12-17",
+  "sourceRelease": "https://github.com/socle-hq/socle-tools/releases/tag/deps-2026-12-22",
   "sidecars": [
     {
       "name": "FFmpeg",
       "binary": "ffmpeg",
-      "version": "8.1.4",
+      "version": "9.1",
       "license": "GPL-3.0-or-later",
       "licenseFile": "licenses/ffmpeg.txt",
       "targets": {
         "aarch64-apple-darwin": {
-          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-17/ffmpeg-aarch64-apple-darwin",
-          "sha256": "7be36e9e226bf000633145528b631bc0422ed628353a4261ca1157d5a6388d65"
+          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-22/ffmpeg-aarch64-apple-darwin",
+          "sha256": "f7d786546f3c2098b3123441fe3f209ca4a94ca0545d387b7869d2487dbe25e7"
         },
         "x86_64-apple-darwin": {
-          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-17/ffmpeg-x86_64-apple-darwin",
-          "sha256": "c2dcee42e3c5ee82d4fd4c8aa8f49a930f500e7800ffd8dbd59575c19e22fcab"
+          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-22/ffmpeg-x86_64-apple-darwin",
+          "sha256": "11e9684ba18850179ac7c2d150299e6f38a6db62380b7f71106c9ac76c314460"
         },
         "x86_64-pc-windows-msvc": {
-          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-17/ffmpeg-x86_64-pc-windows-msvc.exe",
-          "sha256": "6b73d8f51eaa3b03a3904cf6c840b678fb999abfc0a4877d115eb78443264cfd"
+          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-22/ffmpeg-x86_64-pc-windows-msvc.exe",
+          "sha256": "a5524f71d425ab334e13a6c44106383976fcbc803e2cdead846bc64e24cb7c68"
         },
         "x86_64-unknown-linux-gnu": {
-          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-17/ffmpeg-x86_64-unknown-linux-gnu",
-          "sha256": "e550e34f637e59a92836b8a912b325cf82f33c3685cb7dd0a9064d0f46ae1c91"
+          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-22/ffmpeg-x86_64-unknown-linux-gnu",
+          "sha256": "39432563dabdc864298bbb4d01f14c8883fe6432f1687eaabd62642995562014"
         }
       }
     },
     {
       "name": "qpdf",
       "binary": "qpdf",
-      "version": "12.4.2",
+      "version": "12.4.4",
       "license": "Apache-2.0",
       "licenseFile": "licenses/qpdf.txt",
       "targets": {
         "aarch64-apple-darwin": {
-          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-17/qpdf-aarch64-apple-darwin",
-          "sha256": "5e5a8ccc3dbfc27c1c973292c3fe141db1998914ec68df898a5b3d1930104c12"
+          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-22/qpdf-aarch64-apple-darwin",
+          "sha256": "7e46d30ec3faa062d150f1b11723c17de4222583106d6cfc84e39ce72dbb018d"
         },
         "x86_64-apple-darwin": {
-          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-17/qpdf-x86_64-apple-darwin",
-          "sha256": "4c447e176ff0fc003364b9042b2928262de144e04ac4ceff87bd6eaa2c23d151"
+          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-22/qpdf-x86_64-apple-darwin",
+          "sha256": "9a2cb11b53f30f47d0a45535e378ded6fb7099e3316bfdd49024415202b02c20"
         },
         "x86_64-pc-windows-msvc": {
-          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-17/qpdf-x86_64-pc-windows-msvc.exe",
-          "sha256": "2ac7d215a65593d0fa92a9c0a43e059a2c486fdd6e838cb96b5460d142cda794"
+          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-22/qpdf-x86_64-pc-windows-msvc.exe",
+          "sha256": "39537e6e3b080e1483fa3e581501d72189de0c7aeaada5f8996577a32d0c6b41"
         },
         "x86_64-unknown-linux-gnu": {
-          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-17/qpdf-x86_64-unknown-linux-gnu",
-          "sha256": "29be13936d768d4b316b9693a8b5f0f2f791e0feda3252e433f7c9dabeaeb5fc"
+          "url": "https://github.com/socle-hq/socle-tools/releases/download/deps-2026-12-22/qpdf-x86_64-unknown-linux-gnu",
+          "sha256": "17e01480bbfd33f60b382d9701b801a8d5d71feab5670ab0a978050bda11fe5c"
         }
       }
     },
