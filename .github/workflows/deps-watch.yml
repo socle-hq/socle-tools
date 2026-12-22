@@ -1,0 +1,27 @@
+# Once a week, compares the versions pinned in deps/ (FFmpeg, qpdf and the libraries built into
+# them, PDFium, Deno) with their latest upstream releases, and opens or updates one issue per
+# dependency that is behind (scripts/deps-watch.js). It changes no file: updating is a pull request
+# of its own (docs/dev/BRANCHES-AND-RELEASES.md, Technical releases). yt-dlp has its own workflow,
+# which publishes on its own and needs the manifest signing key; this one needs no secret.
+
+name: deps-watch
+
+on:
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Open or update the issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/deps-watch.js --issues

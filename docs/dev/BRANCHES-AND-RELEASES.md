@@ -72,6 +72,39 @@ A fix for an old line with no release branch yet: create `release/0.1` from the 
 | After publishing | `release/x.y` → `main` (merge commit) | `main` gets the reviewed section |
 | Urgent fix | Pull request → `release/x.y`, tag `vx.y.1` | New `## x.y.1` section |
 
+## Technical releases
+
+Besides the versions, the repository keeps four kinds of release that the app or the build read. They are marked "Technical" and are never deleted while in use.
+
+| Release | Holds | Changes | Who |
+| --- | --- | --- | --- |
+| `updates` | `latest.json`, the file installed apps check for a new version | At every version tag: `release.yml` replaces it | Automatic |
+| `components` | The signed yt-dlp manifest; installed apps update yt-dlp from it without a new version of the app | When `yt-dlp-watch.yml` (daily) finds a new yt-dlp, verifies and tries it | Automatic; GitHub emails the maintainer if it fails |
+| `deps-<date>` | FFmpeg and qpdf built by `deps.yml`, with their sources and build scripts (GPL) | Only when `deps.yml` is run by hand | Maintainer, see below |
+| `v<x.y.z>` | A published version: installers, notes, `SHA256SUMS` | At its tag | Maintainer |
+
+A `deps-<date>` release stays as long as `deps/sidecars.json` or a published version's release notes link to it (the GPL source of the binaries shipped); older ones can be deleted.
+
+### Knowing when a dependency is behind
+
+`deps-watch.yml` runs every Monday (and by hand). It compares what `deps/` pins with the latest upstream releases of FFmpeg, qpdf, the libraries built into them, libheif, libde265, PDFium and Deno, and opens one issue per dependency that is behind (`deps: update FFmpeg`), which GitHub notifies. A newer version later updates the open issue. Closing an issue skips that version; a newer one opens a new issue. x264 (a commit, no releases) and LAME (no release since 3.100) are not watched. yt-dlp is not either: `yt-dlp-watch.yml` publishes it on its own.
+
+Nothing is updated automatically: a new version can change options or an API, so each update is a pull request, done by the lead agent from the issue.
+
+- **Security fix** (named in the release notes): update now and publish a patch version.
+- **Anything else**: group the updates before the next minor version (`x.y.0`).
+
+### Updating a dependency
+
+| Dependency | Steps |
+| --- | --- |
+| FFmpeg, qpdf, a library in `deps/sources.sh` | Pull request that changes its version, address and SHA-256 in `deps/sources.sh` (and the FFmpeg configuration if needed). Once merged, run `deps` (Actions, Run workflow): it builds the three systems, publishes `deps-<date>` and opens the pull request that pins it in `deps/sidecars.json`. Merge it; the next version ships the new builds. |
+| libheif, libde265 | The same, with `VCPKG_COMMIT` moved to a vcpkg commit whose ports carry the new version. |
+| PDFium | Only to a branch that `pdfium-render` supports (its `pdfium_<branch>` feature): update the crate and `deps/libraries.json` (release, addresses, SHA-256 of each archive and library) together. |
+| Deno | `node scripts/pin-deno.js <version>` rewrites `deps/deno.json`; the app downloads it on first need. |
+
+Every update then goes through CI and a test release (Actions, `release`, Run workflow) before a version ships it.
+
 ## GitHub settings
 
 - **Branch ruleset** on `main` and `release/*`: pull request required, the `ci` check of `ci.yml` must pass, no force push, no deletion. Admins may bypass.
