@@ -15,7 +15,7 @@ jobs:
   sources:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Fetch and verify the source archives
         run: bash deps/fetch-sources.sh sources
       - name: Archive the build scripts
@@ -23,7 +23,7 @@ jobs:
           git archive --format=tar.gz --prefix=socle-tools-deps/
           --output=sources/socle-tools-deps-build-scripts.tar.gz
           HEAD deps .github/workflows/deps.yml
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sources
           path: sources/
@@ -67,7 +67,7 @@ jobs:
           pipx install ninja
       - name: Install the build tools (Windows)
         if: runner.os == 'Windows'
-        uses: msys2/setup-msys2@v2
+        uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
         with:
           msystem: MINGW64
           update: true
@@ -75,8 +75,8 @@ jobs:
             diffutils git make perl xz
             mingw-w64-x86_64-toolchain mingw-w64-x86_64-cmake mingw-w64-x86_64-meson
             mingw-w64-x86_64-nasm mingw-w64-x86_64-ninja mingw-w64-x86_64-pkgconf
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: sources
           path: sources
@@ -91,7 +91,7 @@ jobs:
         run: |
           bash deps/build-ffmpeg.sh "$TARGET" sources out
           bash deps/build-qpdf.sh "$TARGET" sources out
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sidecars-${{ matrix.target }}
           path: out/
@@ -104,15 +104,15 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: sources
           path: release
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: sidecars-*
           path: binaries
