@@ -5,7 +5,7 @@
   "license": "GPL-3.0-only",
   "packageManager": "pnpm@11.29.1",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "scripts": {
     "tauri": "tauri",
