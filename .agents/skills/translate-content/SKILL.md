@@ -25,7 +25,7 @@ The base language gives the meaning, not the wording. An unclear base gives an u
 
 ## 3. Review each language, without the base text
 
-Read each language as if it were the only one, with the two reviews of the `write-content` skill (each text alone, then the whole page). A sentence that sounds translated is written again, even if it is correct.
+Read each language as if it were the only one, with the two reviews of the `write-content` skill (each text alone, then the whole page). A sentence that sounds translated is written again, even if it is correct. When you find a fault in one language, look for the same fault in all the others at once.
 
 Then read all the languages side by side: same meaning, same facts, same promise, nothing added.
 
