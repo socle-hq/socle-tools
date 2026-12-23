@@ -648,7 +648,7 @@ error-output-missing = Hasil ini tidak dapat ditemukan lagi. Pastikan hasil itu 
 
 update-available = Pembaruan tersedia
 update-title = Socle Tools { $version } tersedia
-update-size = { $size }
+update-size = Ukuran unduhan: { $size }
 update-action = Perbarui
 update-later = Nanti
 update-downloading = Mengunduh pembaruan… { $progress }%
