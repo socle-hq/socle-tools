@@ -65,9 +65,9 @@ Decide what the page says before the layout. Words made to fill a finished desig
 Take each text out of the page, from the paragraph to the smallest label, and read it as someone who has never heard of the project. Ask:
 
 1. **Would someone say this?** Read it aloud. If you would not say it, write it again.
-2. **Who or what?** "It", "they", "the", "this" must point to one thing only.
+2. **Who or what?** "It", "they", "the", "this" must point to one thing only, already named or shown on the page.
 3. **Can it mean something else?** Look for the second meaning on purpose, project names that are common words included.
-4. **Is it true exactly as written?** Watch "all", "most", "never", "nothing".
+4. **Is it true exactly as written?** Watch "all", "most", "never", "nothing". A title or a step is true in every case; what is true only sometimes goes under it, as an example.
 5. **Would a neighbour know every word?**
 6. **Does it say something?** If removing it loses nothing, remove it.
 
