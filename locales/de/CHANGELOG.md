@@ -2,6 +2,13 @@
 
 Übersetzung von `CHANGELOG.md` im Stammverzeichnis, das maßgeblich ist: gleiche Versionen und gleiche Abschnitte.
 
+## 0.0.10
+
+### Verbessert
+
+- Das Windows-Installationsprogramm erscheint in Ihrer Sprache.
+- Die Werkzeuge, die Videos, Töne, Bilder und PDFs lesen, sind auf dem neuesten Stand, mit ihren Sicherheitskorrekturen.
+
 ## 0.0.9
 
 ### Behoben

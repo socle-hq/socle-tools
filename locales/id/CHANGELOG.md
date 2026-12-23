@@ -2,6 +2,13 @@
 
 Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian yang sama.
 
+## 0.0.10
+
+### Ditingkatkan
+
+- Pemasang Windows tampil dalam bahasa Anda.
+- Alat yang membaca video, suara, gambar, dan PDF sudah diperbarui, lengkap dengan perbaikan keamanannya.
+
 ## 0.0.9
 
 ### Diperbaiki

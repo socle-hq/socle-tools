@@ -2,6 +2,13 @@
 
 Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e mesmas partes.
 
+## 0.0.10
+
+### Melhorado
+
+- O instalador do Windows aparece no seu idioma.
+- As ferramentas que leem vídeos, sons, imagens e PDFs estão atualizadas, com suas correções de segurança.
+
 ## 0.0.9
 
 ### Corrigido
