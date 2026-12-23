@@ -12,13 +12,13 @@ Pick the one file for your computer:
 | Linux with an Intel or AMD processor, as recent as Ubuntu 22.04 | `Socle-Tools-linux-x86_64.AppImage` |
 | Ubuntu or Debian | `Socle-Tools-linux-x86_64.deb` (instead of the AppImage) |
 
-Which Mac? Apple menu > **About This Mac**: "Chip Apple M…" is Apple Silicon, "Processor Intel" is Intel.
+Which Mac? Open the Apple menu, then **About This Mac**. If the chip's name starts with Apple, like Apple M1, choose Apple Silicon. If you see Intel, choose Intel.
 
 The other files are not for installing: the `.msi` is for companies that deploy Windows apps, the `.sig` and `.app.tar.gz` files are for the app's automatic updates, `SHA256SUMS` lets you check a download, `THIRD_PARTY_LICENSES.txt` lists the licences.
 
 ### Open it the first time
 
-This version doesn't have an Apple or Microsoft certificate yet, so Windows and macOS ask for confirmation the first time. Updates installed from inside the app do not need these steps again.
+This version doesn't have an Apple or Microsoft certificate yet, so Windows and macOS show a warning the first time you open it. Updates installed from inside the app do not need these steps again.
 
 **Windows**
 

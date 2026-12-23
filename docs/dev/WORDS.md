@@ -41,3 +41,7 @@ Never translated: Socle, Socle Tools, file names, formats.
 | Lancez la ligne, puis ouvrez-la | Opens the line or the app? | Exécutez la ligne, puis rouvrez l'app |
 | sin subidas | Also means "without increases" | sin subir archivos |
 | vier Verknüpfungen | Desktop icons, not quick access | vier Schnellzugriffe |
+| While a job runs, open another tool: the Queue keeps track of them all | "The Queue" was never mentioned before, and "them all" follows one job | …: a queue shows how each job is going |
+| Choose the tool, then the level | Neither was mentioned before | Choose a tool, then a level |
+| Windows and macOS ask you to confirm | macOS does not ask: it says the app is damaged | Windows and macOS show a warning |
+| If you see Apple M1, M2 or later | Leaves out Apple chips with another name | If the chip's name starts with Apple, like Apple M1 |

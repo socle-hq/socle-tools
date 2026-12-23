@@ -1,6 +1,6 @@
 # Open Socle Tools the first time
 
-Socle Tools doesn't have an Apple or Microsoft certificate yet. That is why Windows and macOS ask you to confirm the first time you open it: they cannot tell who made the app. A certificate costs money and takes time; it is planned for a later version.
+Socle Tools doesn't have an Apple or Microsoft certificate yet. That is why Windows and macOS show a warning the first time you open it: they cannot tell who made the app. A certificate costs money and takes time; it is planned for a later version.
 
 Until then, you can check what you install: the code is public, and every file of a release has a code in `SHA256SUMS` that lets you check your download (see [Check your download](#check-your-download)).
 
@@ -20,7 +20,7 @@ Download one file from the [latest release](https://github.com/socle-hq/socle-to
 | Linux with an Intel or AMD processor, as recent as Ubuntu 22.04 | `Socle-Tools-linux-x86_64.AppImage` |
 | Ubuntu or Debian | `Socle-Tools-linux-x86_64.deb` (instead of the AppImage) |
 
-**Which Mac do I have?** Open the Apple menu, choose **About This Mac**. "Chip Apple M1" (or M2, M3…) is Apple Silicon; "Processor Intel" is Intel.
+**Which Mac do I have?** Open the Apple menu, choose **About This Mac**. If the chip's name starts with Apple, like Apple M1, choose Apple Silicon. If you see Intel, choose Intel.
 
 File names are the same in every version; the release page says which version it is. The other files of a release are not for installing: the `.msi` is for companies that deploy Windows apps, the `.sig` and `.app.tar.gz` files are for the app's automatic updates.
 
