@@ -14,7 +14,7 @@ nav-queue-running = { $count ->
 sidebar-label = Seitenleiste
 sidebar-collapse = Seitenleiste einklappen
 sidebar-expand = Seitenleiste ausklappen
-back-to = Zurück zu { $destination }
+back-to = Zurück: { $destination }
 skip-to-content = Zum Inhalt springen
 main-label = Hauptinhalt
 settings-nav-label = Bereiche der Einstellungen
@@ -22,6 +22,7 @@ palette-key-escape = Esc
 palette-key-up = ↑
 palette-key-down = ↓
 palette-key-enter = ↵
+shortcut-key-control = Strg
 shortcut-key-queue = J
 shortcut-key-settings = ,
 shortcut-key-search = K
@@ -148,13 +149,13 @@ download-reminder-title = Respektieren Sie die Plattform und die Urheber
 download-reminder = Laden Sie nur herunter, was Sie behalten dürfen. Dieser Hinweis erscheint nur einmal.
 download-component-title = Manche Seiten brauchen beim ersten Mal einen kleinen Zusatz
 download-component-body = Er ist etwa { $size } groß. Er wird einmal gespeichert und für spätere Downloads wiederverwendet.
-download-component-download = Laden
+download-component-download = Herunterladen
 download-component-not-now = Nicht jetzt
 download-component-cancel = Abbrechen
 download-component-retry = Erneut versuchen
-download-component-installing = Zusatz wird geladen… { $progress } %
-download-component-progress-label = Zusatz wird geladen
-download-component-offer = Zusatz laden
+download-component-installing = Zusatz wird heruntergeladen… { $progress } %
+download-component-progress-label = Zusatz wird heruntergeladen
+download-component-offer = Zusatz herunterladen
 download-saved = In Downloads gespeichert
 download-duration-unknown = Länge unbekannt
 download-finishing = Wird abgeschlossen…
@@ -162,16 +163,16 @@ download-speed = { $speed }/s
 download-time-left = { $time } verbleibend
 download-meta = { $site } · { $duration } · bis { $quality }
 download-meta-audio = { $site } · { $duration } · nur Audio
-download-action = { $quality } laden · { $size }
-download-action-no-size = { $quality } laden
-download-action-audio = Audio laden · { $size }
-download-action-audio-no-size = Audio laden
-download-action-idle = Laden
+download-action = { $quality } herunterladen · { $size }
+download-action-no-size = { $quality } herunterladen
+download-action-audio = Audio herunterladen · { $size }
+download-action-audio-no-size = Audio herunterladen
+download-action-idle = Herunterladen
 error-link-unsupported = Dieser Link kann nicht heruntergeladen werden. Kopieren Sie die Adresse der Videoseite und versuchen Sie es erneut.
 error-link-private = Dieses Video ist privat oder nicht mehr verfügbar. Prüfen Sie, ob es sich in Ihrem Browser öffnen lässt.
-error-js-runtime-needed = Diese Seite braucht einen kleinen Zusatz, um ihre Videos zu laden.
+error-js-runtime-needed = Diese Seite braucht einen kleinen Zusatz, damit ihre Videos heruntergeladen werden können.
 error-download-refused = Die Seite hat die Übertragung dieses Videos vorerst verweigert. Warten Sie einen Moment und versuchen Sie es erneut oder wählen Sie eine andere Qualität.
-error-component-download-failed = Der Zusatz konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
+error-component-download-failed = Der Zusatz konnte nicht heruntergeladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
 error-component-damaged = Der Zusatz war beim Eintreffen beschädigt und wurde gelöscht. Versuchen Sie es erneut und melden Sie das Problem, falls es weiter auftritt.
 quality-4k = 4K
 quality-2k = 2K
@@ -206,7 +207,7 @@ move-file-hint = Mit den Pfeiltasten nach oben und unten verschieben Sie diese D
 file-moved = { $name } steht jetzt an Position { $position } von { $total }.
 output-folder = Neben den Originalen gespeichert, nichts wird überschrieben
 output-folder-in = In { $folder } gespeichert, nichts wird überschrieben
-job-queued = Wartet auf den Start
+job-queued = Wartet
 job-progress = { $progress } %
 job-cancel = Abbrechen
 job-done = { $count ->
@@ -214,7 +215,7 @@ job-done = { $count ->
    *[other] Fertig. { $count } Dateien gespeichert
   }
 job-status-dismiss = Schließen
-job-cancelled = Abgebrochen. Es wurde nichts geschrieben.
+job-cancelled = Abgebrochen. Bereits fertige Dateien bleiben erhalten.
 job-failed-title = Dieser Auftrag wurde gestoppt
 job-announce-progress = { $tool }: { $progress } %
 job-announce-done = { $tool }: { $count ->
@@ -224,7 +225,7 @@ job-announce-done = { $tool }: { $count ->
 job-announce-failed = { $tool }: gestoppt
 error-not-smaller = { $name } ist bereits so klein wie möglich, daher wurde das Original behalten.
 file-unsupported-yet = Noch nicht unterstützt. Dieses Format kommt in einer späteren Version.
-error-image-format-unsupported = { $name } hat ein Bildformat, das dieses Werkzeug noch nicht verarbeiten kann. Es kommt in einer späteren Version.
+error-image-format-unsupported = { $name } hat ein Bildformat, das dieses Werkzeug noch nicht verarbeiten kann. Dieses Format kommt in einer späteren Version.
 error-image-too-large = { $name } hat zu viele Pixel, um sicher verarbeitet zu werden. Wählen Sie ein kleineres Bild und versuchen Sie es erneut.
 error-image-unreadable = Socle Tools konnte { $name } nicht lesen. Prüfen Sie, ob sich das Bild noch öffnen lässt, und versuchen Sie es erneut.
 error-image-invalid-options = Einige Einstellungen für dieses Bild sind ungültig. Ändern Sie sie und versuchen Sie es erneut.
@@ -261,7 +262,7 @@ level-strong = Stark
 images-level-recommended-hint = Viel kleiner, gleiches Aussehen
 images-level-strong-hint = Kleinste Größe, Bilder weniger scharf
 allow-lossy-png = Verlustbehaftetes PNG erlauben
-allow-lossy-png-hint = Ausgeschaltet bleibt PNG verlustfrei.
+allow-lossy-png-hint = Eingeschaltet werden PNGs viel kleiner, verlieren aber einige Farben.
 compress-images-cta = { $count ->
     [one] { $count } Bild komprimieren
    *[other] { $count } Bilder komprimieren
@@ -342,12 +343,12 @@ images-pdf-cta-plain = PDF erstellen
 ## IMG-02
 
 queue-item-kept-original = Original behalten – es war bereits so klein wie möglich.
-queue-item-larger-than-original = Etwas größer als das Original – die Foto-Details wurden entfernt.
+queue-item-larger-than-original = Etwas größer als das Original, aber ohne die Angaben zum Foto.
 
 ## START-03
 
 home-drop-title = Dateien hier ablegen
-home-drop-description = PDFs, Bilder, Videos oder Audio. Nichts verlässt diesen Computer.
+home-drop-description = PDFs, Bilder, Videos oder Audio. Ihre Dateien verlassen diesen Computer nie.
 home-choose-files = Dateien auswählen
 home-or = oder
 home-search-label = Was möchten Sie tun?
@@ -376,7 +377,7 @@ palette-hint-close = zum Schließen
 action-queue = Warteschlange
 action-queue-keywords = aufträge fortschritt warten warteschlange
 action-settings = Einstellungen
-action-settings-keywords = einstellungen präferenzen sprache design thema ordner
+action-settings-keywords = einstellungen präferenzen sprache design thema ordner darstellung
 action-report = Problem melden
 action-report-keywords = problem fehler bug feedback melden
 
@@ -423,10 +424,10 @@ dropped-for-kind = Für { $kind }
 dropped-unsupported = Diese Dateien werden noch nicht unterstützt: { $names }. Socle Tools öffnet PDFs, Bilder, Videos und Audiodateien.
 dropped-unreadable = Socle Tools konnte { $names } nicht öffnen. Legen Sie Dateien statt Ordner ab und prüfen Sie, ob sich jede Datei noch öffnen lässt.
 dropped-notice-added = { $count ->
-    [one] 1 Datei zu { $tool } hinzugefügt
-   *[other] { $count } Dateien zu { $tool } hinzugefügt
+    [one] 1 Datei zu „{ $tool }“ hinzugefügt
+   *[other] { $count } Dateien zu „{ $tool }“ hinzugefügt
   }
-dropped-notice-none = Keine Datei zu { $tool } hinzugefügt
+dropped-notice-none = Keine Datei zu „{ $tool }“ hinzugefügt
 dropped-notice-skipped = { $count ->
     [one] 1 übersprungen: { $names }
    *[other] { $count } übersprungen: { $names }
@@ -438,16 +439,16 @@ welcome-headline = Ihre alltäglichen Dateien, direkt auf Ihrem Computer bearbei
 welcome-intro = PDFs zusammenfügen, Bilder komprimieren, Videos umwandeln und Medien über einen Link herunterladen. Kostenlos, Open Source und für immer Ihres.
 welcome-promise-private = Ihre Dateien verlassen diesen Computer nie
 welcome-promise-originals = Originale werden nie verändert
-welcome-promise-offline = Funktioniert offline, ohne Konto
+welcome-promise-offline = Ohne Konto. Funktioniert offline, außer bei Downloads
 welcome-get-started = Los geht’s
 welcome-drop-hint = oder Dateien einfach irgendwo ablegen
 welcome-animation-alt = Das Socle-Zeichen: Der Block fällt und der rosa Eckstein steigt auf, um ihn zu halten
 language-trigger = Sprache: { $language }
 language-menu = Sprache
 settings-language-title = Sprache
-settings-language-description = Folgt Ihrem System, solange Sie nichts anderes wählen.
+settings-language-description = Verwendet die Sprache Ihres Systems, solange Sie keine andere wählen.
 settings-theme-title = Darstellung
-settings-theme-description = Folgt Ihrem System, solange Sie nichts anderes wählen.
+settings-theme-description = Verwendet die Darstellung Ihres Systems, solange Sie keine andere wählen.
 theme-system = System
 theme-light = Hell
 theme-dark = Dunkel
@@ -538,7 +539,7 @@ output-folder-error = Die Ordnerauswahl konnte nicht geöffnet werden. Versuchen
 
 unit-byte = B
 
-queue-clear-finished = Erledigte entfernen
+queue-clear-finished = Abgeschlossene entfernen
 queue-remove = { $title } aus der Liste entfernen
 queue-remove-hint = Aus der Liste entfernen
 queue-section-progress = In Arbeit
@@ -561,10 +562,10 @@ queue-rest-files = { $count ->
    *[other] { $count } weitere Dateien
   }
 queue-cancel = Abbrechen
-queue-retry = Wiederholen
+queue-retry = Erneut versuchen
 queue-retry-skipped = { $count ->
-    [one] 1 übersprungene Datei wiederholen
-   *[other] { $count } übersprungene Dateien wiederholen
+    [one] 1 übersprungene Datei erneut versuchen
+   *[other] { $count } übersprungene Dateien erneut versuchen
   }
 queue-show-in-folder = Im Ordner anzeigen
 queue-show-folders = Ordner anzeigen
@@ -575,7 +576,7 @@ queue-folder-files = { $count ->
 queue-report = Dieses Problem melden
 queue-details = Details
 queue-error-code = Code: { $code }
-queue-waiting = Wartet auf den Start
+queue-waiting = Wartet
 queue-working = In Arbeit
 queue-state-queued = Wartet
 queue-state-done = Fertig
@@ -608,8 +609,8 @@ error-unsupported-format = { $name } hat ein Format, das dieses Werkzeug nicht l
 error-network-error = Der Download wurde unterbrochen, weil die Verbindung verloren ging. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
 error-download-failed = Das Video konnte nicht heruntergeladen werden. Prüfen Sie den Link und versuchen Sie es erneut.
 error-tool-missing = Ein Teil der App fehlt. Installieren Sie Socle Tools neu und versuchen Sie es erneut.
-error-job-failed = Der Auftrag wurde vor dem Ende angehalten. Versuchen Sie es erneut.
-error-nothing-to-retry = Diese Dateien müssen nicht mehr erneut versucht werden. Starten Sie bei Bedarf einen neuen Auftrag.
+error-job-failed = Der Auftrag wurde vorzeitig beendet. Versuchen Sie es erneut.
+error-nothing-to-retry = Für diese Dateien ist kein neuer Versuch mehr nötig. Starten Sie bei Bedarf einen neuen Auftrag.
 error-operation-panicked = Das Werkzeug wurde bei der Arbeit an der Datei unerwartet beendet. Die Datei wurde nicht verändert. Versuchen Sie es erneut und melden Sie das Problem, falls es weiter auftritt.
 error-cancelled = Der Auftrag wurde abgebrochen, bevor er fertig war.
 error-unknown = Etwas ist schiefgelaufen. Versuchen Sie es erneut und melden Sie das Problem, falls es weiter auftritt.

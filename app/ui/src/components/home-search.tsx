@@ -77,7 +77,7 @@ export function HomeSearch() {
           }}
         />
         <span className="pointer-events-none flex shrink-0 items-center gap-0.5" aria-hidden>
-          <Kbd>{shortcutModifier()}</Kbd>
+          <Kbd>{shortcutModifier(t)}</Kbd>
           <Kbd>{t('shortcut-key-search')}</Kbd>
         </span>
       </div>

@@ -6,7 +6,7 @@ nav-home = Beranda
 nav-queue = Antrean
 nav-tools = Alat
 nav-settings = Pengaturan
-nav-main = Utama
+nav-main = Navigasi utama
 nav-queue-running = { $count ->
     [one] { $count } tugas berjalan
    *[other] { $count } tugas berjalan
@@ -22,6 +22,7 @@ palette-key-escape = Esc
 palette-key-up = ↑
 palette-key-down = ↓
 palette-key-enter = ↵
+shortcut-key-control = Ctrl
 shortcut-key-queue = J
 shortcut-key-settings = ,
 shortcut-key-search = K
@@ -145,8 +146,8 @@ download-smallest = Video terkecil
 download-sizes-note = Ukuran hanya perkiraan. Hanya kualitas yang tersedia untuk video ini yang ditampilkan.
 download-quicktime-note = QuickTime Player mungkin tidak bisa membuka kualitas ini. Sebagian besar pemutar video lain bisa.
 download-reminder-title = Hormati platform dan kreatornya
-download-reminder = Unduh hanya yang Anda punya hak untuk menyimpannya. Pengingat ini hanya ditampilkan sekali.
-download-component-title = Beberapa situs memerlukan unduhan tambahan kecil pada pertama kali
+download-reminder = Unduh hanya konten yang berhak Anda simpan. Pengingat ini hanya ditampilkan sekali.
+download-component-title = Beberapa situs memerlukan unduhan tambahan kecil saat pertama kali
 download-component-body = Ukurannya sekitar { $size }. Disimpan sekali dan dipakai ulang untuk unduhan berikutnya.
 download-component-download = Unduh
 download-component-not-now = Nanti saja
@@ -184,7 +185,7 @@ duration-minutes-seconds = { $minutes } mnt { $seconds } dtk
 
 ## MEDIA-02
 
-error-video-too-long-for-preset = { $name } terlalu panjang untuk mencapai ukuran ini dengan kualitas yang layak ditonton. Potong dulu, atau pilih Lebih ringan, resolusi sama.
+error-video-too-long-for-preset = { $name } terlalu panjang untuk mencapai ukuran ini dengan kualitas yang layak ditonton. Potong dulu, atau pilih “Lebih ringan, resolusi sama”.
 
 ## IMG-01
 
@@ -206,7 +207,7 @@ move-file-hint = Gunakan tombol panah atas dan bawah untuk memindahkan file ini.
 file-moved = { $name } sekarang berada di posisi { $position } dari { $total }.
 output-folder = Disimpan di folder file asli, tanpa menimpa apa pun
 output-folder-in = Disimpan di { $folder }, tanpa menimpa apa pun
-job-queued = Menunggu untuk dimulai
+job-queued = Menunggu
 job-progress = { $progress }%
 job-cancel = Batal
 job-done = { $count ->
@@ -214,7 +215,7 @@ job-done = { $count ->
    *[other] Selesai. { $count } file disimpan
   }
 job-status-dismiss = Tutup
-job-cancelled = Dibatalkan. Tidak ada yang ditulis.
+job-cancelled = Dibatalkan. File yang sudah selesai tetap disimpan.
 job-failed-title = Tugas ini berhenti
 job-announce-progress = { $tool }: { $progress }%
 job-announce-done = { $tool }: { $count ->
@@ -223,8 +224,8 @@ job-announce-done = { $tool }: { $count ->
   }
 job-announce-failed = { $tool }: berhenti
 error-not-smaller = { $name } sudah sekecil mungkin, jadi file asli dipertahankan.
-file-unsupported-yet = Belum didukung. Format ini hadir di versi berikutnya.
-error-image-format-unsupported = { $name } ada dalam format gambar yang belum bisa diproses alat ini. Dukungannya hadir di versi berikutnya.
+file-unsupported-yet = Belum didukung. Format ini hadir di versi mendatang.
+error-image-format-unsupported = { $name } ada dalam format gambar yang belum bisa diproses alat ini. Dukungannya hadir di versi mendatang.
 error-image-too-large = { $name } memiliki terlalu banyak piksel untuk diproses dengan aman. Pilih gambar yang lebih kecil, lalu coba lagi.
 error-image-unreadable = Socle Tools tidak dapat membaca { $name }. Pastikan gambar itu masih bisa dibuka, lalu coba lagi.
 error-image-invalid-options = Beberapa pengaturan untuk gambar ini tidak valid. Ubah pengaturannya, lalu coba lagi.
@@ -262,7 +263,7 @@ level-strong = Kuat
 images-level-recommended-hint = Jauh lebih ringan, tampilan sama
 images-level-strong-hint = Ukuran terkecil, gambar kurang tajam
 allow-lossy-png = Izinkan PNG dengan kehilangan kualitas
-allow-lossy-png-hint = Mati: PNG tetap tanpa kehilangan kualitas.
+allow-lossy-png-hint = Nyala: PNG jauh lebih ringan, tetapi kehilangan beberapa warna.
 compress-images-cta = { $count ->
     [one] Kompres { $count } gambar
    *[other] Kompres { $count } gambar
@@ -343,12 +344,12 @@ images-pdf-cta-plain = Buat PDF
 ## IMG-02
 
 queue-item-kept-original = File asli dipertahankan, karena file itu memang sudah sekecil mungkin.
-queue-item-larger-than-original = Sedikit lebih besar dari file asli, detail foto telah dihapus.
+queue-item-larger-than-original = Sedikit lebih besar dari file asli, tetapi tanpa detail foto.
 
 ## START-03
 
 home-drop-title = Letakkan file Anda di sini
-home-drop-description = PDF, gambar, video, atau audio. Tidak ada yang meninggalkan komputer ini.
+home-drop-description = PDF, gambar, video, atau audio. File Anda tidak pernah meninggalkan komputer ini.
 home-choose-files = Pilih file
 home-or = atau
 home-search-label = Apa yang ingin Anda lakukan?
@@ -424,10 +425,10 @@ dropped-for-kind = Untuk { $kind }
 dropped-unsupported = File ini belum didukung: { $names }. Socle Tools membuka PDF, gambar, video dan audio.
 dropped-unreadable = Socle Tools tidak dapat membuka { $names }. Letakkan file, bukan folder, dan pastikan setiap file masih bisa dibuka.
 dropped-notice-added = { $count ->
-    [one] 1 file ditambahkan ke { $tool }
-   *[other] { $count } file ditambahkan ke { $tool }
+    [one] 1 file ditambahkan ke “{ $tool }”
+   *[other] { $count } file ditambahkan ke “{ $tool }”
   }
-dropped-notice-none = Tidak ada file yang ditambahkan ke { $tool }
+dropped-notice-none = Tidak ada file yang ditambahkan ke “{ $tool }”
 dropped-notice-skipped = { $count ->
     [one] 1 dilewati: { $names }
    *[other] { $count } dilewati: { $names }
@@ -440,16 +441,16 @@ welcome-headline = File sehari-hari, diproses di komputer Anda.
 welcome-intro = Gabungkan PDF, kompres gambar, konversi video, dan unduh media dari tautan. Gratis, open source, dan milik Anda selamanya.
 welcome-promise-private = File Anda tidak pernah meninggalkan komputer ini
 welcome-promise-originals = File asli tidak pernah diubah
-welcome-promise-offline = Berfungsi offline, tanpa akun
+welcome-promise-offline = Tanpa akun. Berfungsi offline, kecuali untuk mengunduh
 welcome-get-started = Mulai
 welcome-drop-hint = atau letakkan file di mana saja
 welcome-animation-alt = Logo Socle: balok jatuh dan batu penjuru merah muda naik untuk menopangnya
 language-trigger = Bahasa: { $language }
 language-menu = Bahasa
 settings-language-title = Bahasa
-settings-language-description = Mengikuti sistem Anda, kecuali jika Anda memilih bahasa lain.
+settings-language-description = Memakai bahasa sistem Anda, kecuali jika Anda memilih bahasa lain.
 settings-theme-title = Tema
-settings-theme-description = Mengikuti sistem Anda, kecuali jika Anda memilih tema lain.
+settings-theme-description = Memakai tema sistem Anda, kecuali jika Anda memilih tema lain.
 theme-system = Sistem
 theme-light = Terang
 theme-dark = Gelap
@@ -461,7 +462,7 @@ about-licence = Perangkat lunak bebas dan open source di bawah GPL-3.0. Dibuat o
 about-third-party-licences = Lisensi pihak ketiga
 about-source-code = Kode sumber
 about-problem-title = Ada yang tidak berfungsi?
-about-problem-description = Laporan Anda menjadi tiket di GitHub, agar bisa diperbaiki di versi berikutnya. Laporan akan terbuka di peramban Anda dengan versi aplikasi dan sistem Anda sudah terisi. Nama dan isi file tidak pernah disertakan, dan tidak ada yang dikirim sebelum Anda mengirimkannya.
+about-problem-description = Laporan Anda menjadi tiket di GitHub, agar masalahnya bisa diperbaiki di versi mendatang. Laporan akan terbuka di peramban Anda dengan versi aplikasi dan sistem Anda sudah terisi. Nama dan isi file tidak pernah disertakan, dan tidak ada yang dikirim sebelum Anda mengirimkannya.
 about-report = Laporkan masalah
 report-email-prompt = Tidak punya akun GitHub?
 report-email-link = Kirim lewat email
@@ -496,7 +497,7 @@ storage-free-up-none = Tidak ada yang bisa dibebaskan
 storage-freeing = Membebaskan…
 storage-can-be-freed = Bisa dibebaskan
 storage-essential = Diperlukan
-storage-kept = Disimpan
+storage-kept = Dipertahankan
 storage-loading = Mengukur apa yang disimpan aplikasi di komputer ini…
 storage-load-error = Ruang yang dipakai tidak dapat diukur. File Anda tidak tersentuh.
 storage-retry = Coba lagi
@@ -577,7 +578,7 @@ queue-folder-files = { $count ->
 queue-report = Laporkan masalah ini
 queue-details = Rincian
 queue-error-code = Kode: { $code }
-queue-waiting = Menunggu untuk dimulai
+queue-waiting = Menunggu
 queue-working = Sedang berjalan
 queue-state-queued = Menunggu
 queue-state-done = Selesai
@@ -609,7 +610,7 @@ error-disk-full = Ruang kosong di disk tidak cukup. Kosongkan sedikit ruang, lal
 error-unsupported-format = { $name } ada dalam format yang tidak bisa dibaca alat ini. Konversi dulu, atau pilih file lain.
 error-network-error = Unduhan berhenti karena koneksi terputus. Periksa koneksi Anda, lalu coba lagi.
 error-download-failed = Video tidak dapat diunduh. Periksa tautannya, lalu coba lagi.
-error-tool-missing = Sebagian aplikasi hilang. Pasang ulang Socle Tools, lalu coba lagi.
+error-tool-missing = Ada bagian aplikasi yang hilang. Pasang ulang Socle Tools, lalu coba lagi.
 error-job-failed = Tugas berhenti sebelum selesai. Coba lagi.
 error-nothing-to-retry = File ini tidak perlu dicoba lagi. Mulai tugas baru jika perlu.
 error-operation-panicked = Alat berhenti tak terduga saat mengerjakan file. File tidak diubah. Coba lagi, dan laporkan masalahnya jika terus terjadi.

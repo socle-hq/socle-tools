@@ -6,7 +6,7 @@ nav-home = Início
 nav-queue = Fila
 nav-tools = Ferramentas
 nav-settings = Configurações
-nav-main = Principal
+nav-main = Navegação principal
 nav-queue-running = { $count ->
     [one] { $count } tarefa em andamento
    *[other] { $count } tarefas em andamento
@@ -22,6 +22,7 @@ palette-key-escape = Esc
 palette-key-up = ↑
 palette-key-down = ↓
 palette-key-enter = ↵
+shortcut-key-control = Ctrl
 shortcut-key-queue = J
 shortcut-key-settings = ,
 shortcut-key-search = K
@@ -206,7 +207,7 @@ move-file-hint = Use as setas para cima e para baixo para mover este arquivo.
 file-moved = { $name } agora está na posição { $position } de { $total }.
 output-folder = Salvo ao lado dos originais, sem substituir nada
 output-folder-in = Salvo em { $folder }, sem substituir nada
-job-queued = Aguardando para começar
+job-queued = Aguardando
 job-progress = { $progress }%
 job-cancel = Cancelar
 job-done = { $count ->
@@ -214,7 +215,7 @@ job-done = { $count ->
    *[other] Concluído. { $count } arquivos salvos
   }
 job-status-dismiss = Fechar
-job-cancelled = Cancelado. Nada foi gravado.
+job-cancelled = Cancelado. Os arquivos já concluídos são mantidos.
 job-failed-title = Esta tarefa parou
 job-announce-progress = { $tool }: { $progress }%
 job-announce-done = { $tool }: { $count ->
@@ -224,7 +225,7 @@ job-announce-done = { $tool }: { $count ->
 job-announce-failed = { $tool }: parou
 error-not-smaller = { $name } já está o menor possível, então o original foi mantido.
 file-unsupported-yet = Ainda não é compatível. Este formato chega em uma versão futura.
-error-image-format-unsupported = { $name } está em um formato de imagem que esta ferramenta ainda não consegue processar. Ele chega em uma versão futura.
+error-image-format-unsupported = { $name } está em um formato de imagem que esta ferramenta ainda não consegue processar. Este formato chega em uma versão futura.
 error-image-too-large = { $name } tem pixels demais para ser processado com segurança. Escolha uma imagem menor e tente de novo.
 error-image-unreadable = O Socle Tools não conseguiu ler { $name }. Verifique se a imagem ainda abre e tente de novo.
 error-image-invalid-options = Algumas configurações desta imagem não são válidas. Altere-as e tente de novo.
@@ -262,7 +263,7 @@ level-strong = Forte
 images-level-recommended-hint = Bem mais leve, mesmo visual
 images-level-strong-hint = Menor tamanho possível, imagens menos nítidas
 allow-lossy-png = Permitir PNG com perda
-allow-lossy-png-hint = Desativado, o PNG continua sem perda.
+allow-lossy-png-hint = Ativado, os PNGs ficam bem mais leves, mas perdem algumas cores.
 compress-images-cta = { $count ->
     [one] Comprimir { $count } imagem
    *[other] Comprimir { $count } imagens
@@ -343,12 +344,12 @@ images-pdf-cta-plain = Criar PDF
 ## IMG-02
 
 queue-item-kept-original = O original foi mantido — ele já estava o menor possível.
-queue-item-larger-than-original = Um pouco maior que o original — os detalhes da foto foram removidos.
+queue-item-larger-than-original = Um pouco maior que o original, mas sem os detalhes da foto.
 
 ## START-03
 
 home-drop-title = Solte seus arquivos aqui
-home-drop-description = PDFs, imagens, vídeos ou áudio. Nada sai deste computador.
+home-drop-description = PDFs, imagens, vídeos ou áudio. Seus arquivos nunca saem deste computador.
 home-choose-files = Escolher arquivos
 home-or = ou
 home-search-label = O que você quer fazer?
@@ -424,10 +425,10 @@ dropped-for-kind = Para { $kind }
 dropped-unsupported = Estes arquivos ainda não são compatíveis: { $names }. O Socle Tools abre PDFs, imagens, vídeos e áudios.
 dropped-unreadable = O Socle Tools não conseguiu abrir { $names }. Solte arquivos em vez de pastas, e verifique se cada arquivo ainda abre.
 dropped-notice-added = { $count ->
-    [one] 1 arquivo adicionado a { $tool }
-   *[other] { $count } arquivos adicionados a { $tool }
+    [one] 1 arquivo adicionado a “{ $tool }”
+   *[other] { $count } arquivos adicionados a “{ $tool }”
   }
-dropped-notice-none = Nenhum arquivo adicionado a { $tool }
+dropped-notice-none = Nenhum arquivo adicionado a “{ $tool }”
 dropped-notice-skipped = { $count ->
     [one] 1 ignorado: { $names }
    *[other] { $count } ignorados: { $names }
@@ -440,16 +441,16 @@ welcome-headline = Seus arquivos do dia a dia, processados no seu computador.
 welcome-intro = Junte PDFs, comprima imagens, converta vídeos e baixe mídia de um link. Gratuito, de código aberto e seu para sempre.
 welcome-promise-private = Seus arquivos nunca saem deste computador
 welcome-promise-originals = Os originais nunca são alterados
-welcome-promise-offline = Funciona offline, sem conta
+welcome-promise-offline = Sem conta. Funciona offline, exceto para downloads
 welcome-get-started = Começar
 welcome-drop-hint = ou solte arquivos em qualquer lugar
 welcome-animation-alt = A marca Socle: o bloco cai e a pedra angular rosa sobe para segurá-lo
 language-trigger = Idioma: { $language }
 language-menu = Idioma
 settings-language-title = Idioma
-settings-language-description = Segue o seu sistema, a menos que você escolha outro idioma.
+settings-language-description = Usa o idioma do seu sistema, a menos que você escolha outro.
 settings-theme-title = Tema
-settings-theme-description = Segue o seu sistema, a menos que você escolha outro tema.
+settings-theme-description = Usa o tema do seu sistema, a menos que você escolha outro.
 theme-system = Sistema
 theme-light = Claro
 theme-dark = Escuro
@@ -461,7 +462,7 @@ about-licence = Software livre e de código aberto sob a licença GPL-3.0. Feito
 about-third-party-licences = Licenças de terceiros
 about-source-code = Código-fonte
 about-problem-title = Algo não está funcionando?
-about-problem-description = Seu relato vira um chamado no GitHub, para ser corrigido em uma versão futura. Ele abre no seu navegador com a versão do app e o seu sistema já preenchidos. Nomes e conteúdos dos arquivos nunca são incluídos, e nada é enviado até você confirmar.
+about-problem-description = Seu relato vira um chamado no GitHub, para que o problema seja corrigido em uma versão futura. Ele abre no seu navegador com a versão do app e o seu sistema já preenchidos. Nomes e conteúdos dos arquivos nunca são incluídos, e nada é enviado até você confirmar.
 about-report = Relatar um problema
 report-email-prompt = Não tem conta no GitHub?
 report-email-link = Enviar por e-mail
@@ -506,14 +507,14 @@ storage-clearing = Limpando…
 storage-cleared = { $size } liberados. Seus arquivos e resultados não foram tocados.
 storage-nothing-to-free = Nada mais para liberar. Seus arquivos e resultados não foram tocados.
 storage-components-name = Componentes baixados
-storage-components-description = Partes extras que algumas ferramentas adicionaram depois. Baixadas de novo só se você precisar.
+storage-components-description = Partes extras que algumas ferramentas baixaram. Baixadas de novo só se você precisar.
 storage-temporary-name = Arquivos temporários
 storage-temporary-description = Deixados por tarefas canceladas. Também são apagados sempre que o app inicia.
 storage-logs-name = Registros técnicos
 storage-logs-description = Úteis se você relatar um problema.
 storage-job-history-name = Histórico de tarefas
 storage-job-history-description = As tarefas dos últimos 30 dias.
-storage-essential-name = Socle Tools, suas ferramentas e suas configurações
+storage-essential-name = Socle Tools, as ferramentas do app e as suas configurações
 storage-essential-description = Tudo o que o app precisa para funcionar. Removido só quando você o desinstala.
 storage-legend-essential = Essencial
 storage-legend-components = Componentes
@@ -559,8 +560,8 @@ queue-kind-video = Vídeo
 queue-kind-audio = Áudio
 queue-kind-file = Arquivo
 queue-rest-files = { $count ->
-    [one] 1 arquivo a mais
-   *[other] { $count } arquivos a mais
+    [one] mais 1 arquivo
+   *[other] mais { $count } arquivos
   }
 queue-cancel = Cancelar
 queue-retry = Tentar de novo
@@ -577,7 +578,7 @@ queue-folder-files = { $count ->
 queue-report = Relatar este problema
 queue-details = Detalhes
 queue-error-code = Código: { $code }
-queue-waiting = Aguardando para começar
+queue-waiting = Aguardando
 queue-working = Em andamento
 queue-state-queued = Aguardando
 queue-state-done = Concluído

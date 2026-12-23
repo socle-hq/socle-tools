@@ -4,11 +4,22 @@ For people who use the app: up to three parts per version, **New**, **Improved**
 plain lines each. This file is the reference; each language has its translation in
 `locales/<language>/CHANGELOG.md`. Steps: `docs/dev/DEVELOPMENT.md` (Releasing a version).
 
+## 0.0.13
+
+### Improved
+
+- The app’s texts are more accurate and sound more natural in all six languages.
+
+### Fixed
+
+- When you cancel a job, the message now says that files already finished are kept.
+- In German, keyboard shortcuts show “Strg” instead of “Ctrl”.
+
 ## 0.0.12
 
 ### Improved
 
-- The texts of the app are clearer in the six languages.
+- The app’s texts are clearer in all six languages.
 
 ### Fixed
 
@@ -24,7 +35,7 @@ plain lines each. This file is the reference; each language has its translation 
 
 ### Improved
 
-- The Windows installer speaks your language.
+- The Windows installer is available in six languages.
 - The parts of the app that read videos, sounds, pictures and PDFs are updated, with security fixes.
 
 ## 0.0.9
@@ -43,22 +54,21 @@ plain lines each. This file is the reference; each language has its translation 
 
 ### New
 
-- The Socle website shows what is new in each version, in your language.
+- The Socle website shows what is new in each version, in several languages.
 
 ### Improved
 
 - The download buttons on the website give you the file directly.
-- Test version: nothing changes in the app.
 
 ### Fixed
 
-- “See what’s new” opens the page in your browser.
+- “See what’s new” now opens the page in your browser.
 
 ## 0.0.6
 
 ### New
 
-- “See what’s new” in Settings > About and in the update window opens what is new in each version.
+- Read what changed in each version with “See what’s new”, in Settings > About or in the update window.
 
 ## 0.0.5
 

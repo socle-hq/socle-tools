@@ -26,7 +26,9 @@ describe('START-11 criterion 1: every launch, the first included, opens on the s
 
     const logo = await screen.findByRole('img', { name: 'Socle Tools' })
     expect(logo.getAttribute('src')).toContain('animated-tools-on-light')
-    expect(screen.queryByRole('heading', { name: 'Everyday files, done on your computer.' })).toBeNull()
+    expect(
+      screen.queryByRole('heading', { name: 'Your everyday files, handled on your computer.' }),
+    ).toBeNull()
     expect(screen.queryByRole('navigation')).toBeNull()
   })
 
@@ -45,13 +47,15 @@ describe('START-11 criterion 1: every launch, the first included, opens on the s
 
     const logo = await screen.findByRole('img', { name: 'Socle Tools' })
     expect(logo.getAttribute('src')).toContain('animated-tools-on-light')
-    expect(screen.queryByRole('heading', { name: 'Everyday files, done on your computer.' })).toBeNull()
+    expect(
+      screen.queryByRole('heading', { name: 'Your everyday files, handled on your computer.' }),
+    ).toBeNull()
 
     act(() => {
       vi.advanceTimersByTime(3100)
     })
     expect(
-      await screen.findByRole('heading', { name: 'Everyday files, done on your computer.' }),
+      await screen.findByRole('heading', { name: 'Your everyday files, handled on your computer.' }),
     ).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: 'Get started' }))

@@ -2,6 +2,17 @@
 
 Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e mesmas partes.
 
+## 0.0.13
+
+### Melhorado
+
+- Os textos do app estão mais precisos e naturais nos seis idiomas.
+
+### Corrigido
+
+- Ao cancelar uma tarefa, a mensagem agora informa que os arquivos já concluídos são mantidos.
+- Em alemão, os atalhos de teclado mostram “Strg” em vez de “Ctrl”.
+
 ## 0.0.12
 
 ### Melhorado
@@ -22,7 +33,7 @@ Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e me
 
 ### Melhorado
 
-- O instalador do Windows aparece no seu idioma.
+- O instalador do Windows está disponível em seis idiomas.
 - Os componentes que leem vídeos, sons, imagens e PDFs foram atualizados, com correções de segurança.
 
 ## 0.0.9
@@ -41,22 +52,21 @@ Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e me
 
 ### Novo
 
-- O site da Socle mostra as novidades de cada versão, no seu idioma.
+- O site da Socle mostra as novidades de cada versão, em vários idiomas.
 
 ### Melhorado
 
 - Os botões de download do site entregam o arquivo diretamente.
-- Versão de teste: nada muda no app.
 
 ### Corrigido
 
-- “Ver as novidades” abre a página no seu navegador.
+- “Ver as novidades” agora abre a página no seu navegador.
 
 ## 0.0.6
 
 ### Novo
 
-- “Ver as novidades”, em Configurações > Sobre e na janela de atualização, abre o que muda em cada versão.
+- Leia o que muda em cada versão com “Ver as novidades”, em Configurações > Sobre ou na janela de atualização.
 
 ## 0.0.5
 
