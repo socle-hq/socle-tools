@@ -4,6 +4,17 @@ For people who use the app: up to three parts per version, **New**, **Improved**
 plain lines each. This file is the reference; each language has its translation in
 `locales/<language>/CHANGELOG.md`. Steps: `docs/dev/DEVELOPMENT.md` (Releasing a version).
 
+## 0.0.13
+
+### Improved
+
+- The app’s texts are more accurate and sound more natural in all six languages.
+
+### Fixed
+
+- When you cancel a job, the message now says that files already finished are kept.
+- In German, keyboard shortcuts show “Strg” instead of “Ctrl”.
+
 ## 0.0.12
 
 ### Improved

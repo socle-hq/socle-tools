@@ -2,6 +2,17 @@
 
 Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e mesmas partes.
 
+## 0.0.13
+
+### Melhorado
+
+- Os textos do app estão mais precisos e naturais nos seis idiomas.
+
+### Corrigido
+
+- Ao cancelar uma tarefa, a mensagem agora informa que os arquivos já concluídos são mantidos.
+- Em alemão, os atalhos de teclado mostram “Strg” em vez de “Ctrl”.
+
 ## 0.0.12
 
 ### Melhorado
