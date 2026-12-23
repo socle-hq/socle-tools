@@ -4,6 +4,16 @@ For people who use the app: up to three parts per version, **New**, **Improved**
 plain lines each. This file is the reference; each language has its translation in
 `locales/<language>/CHANGELOG.md`. Steps: `docs/dev/DEVELOPMENT.md` (Releasing a version).
 
+## 0.0.12
+
+### Improved
+
+- The texts of the app are clearer in the six languages.
+
+### Fixed
+
+- In French and German, the hint in the search field on Home is no longer cut short.
+
 ## 0.0.11
 
 ### Improved
