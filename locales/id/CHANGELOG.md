@@ -2,6 +2,17 @@
 
 Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian yang sama.
 
+## 0.0.13
+
+### Ditingkatkan
+
+- Teks aplikasi lebih akurat dan alami dalam enam bahasa.
+
+### Diperbaiki
+
+- Saat Anda membatalkan tugas, pesannya kini menjelaskan bahwa file yang sudah selesai tetap disimpan.
+- Dalam bahasa Jerman, pintasan keyboard menampilkan “Strg”, bukan “Ctrl”.
+
 ## 0.0.12
 
 ### Ditingkatkan

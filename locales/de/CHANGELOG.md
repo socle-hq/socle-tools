@@ -2,6 +2,17 @@
 
 Übersetzung von `CHANGELOG.md` im Stammverzeichnis, das maßgeblich ist: gleiche Versionen und gleiche Abschnitte.
 
+## 0.0.13
+
+### Verbessert
+
+- Die Texte der App sind in allen sechs Sprachen genauer und natürlicher.
+
+### Behoben
+
+- Wenn Sie einen Auftrag abbrechen, sagt die Meldung jetzt, dass bereits fertige Dateien erhalten bleiben.
+- Auf Deutsch zeigen die Tastenkürzel „Strg“ statt „Ctrl“.
+
 ## 0.0.12
 
 ### Verbessert

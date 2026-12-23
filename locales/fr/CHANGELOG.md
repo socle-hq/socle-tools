@@ -2,6 +2,17 @@
 
 Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
 
+## 0.0.13
+
+### Amélioré
+
+- Les textes de l’application sont plus justes et plus naturels dans les six langues.
+
+### Corrigé
+
+- Quand vous annulez une tâche, le message indique maintenant que les fichiers déjà terminés sont conservés.
+- En allemand, les raccourcis clavier affichent « Strg » au lieu de « Ctrl ».
+
 ## 0.0.12
 
 ### Amélioré
