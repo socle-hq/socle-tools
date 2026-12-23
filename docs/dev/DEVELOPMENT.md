@@ -182,14 +182,14 @@ The principles are in `AGENTS.md` (Writing code); this section holds the concret
 
 - Lower case, words separated by hyphens, no accents or spaces, two to four words after the id. Branches are deleted after merge (automatic on GitHub).
 - Commit messages follow Conventional Commits, with the area as scope: `feat(engine): add pdf_compress operation`, `fix(ui): keep queue open on navigation`, `docs(backlog): detail DL-05`.
-- Story pull requests are squash-merged into `main`; the squash title is the pull request title. A pull request from `release/<x.y>` into `main` is merged with a merge commit.
+- Story pull requests are squash-merged into `main`; the squash title is the pull request title. A published version comes back into `main` from a copy of its release branch, `chore/back-<version>`, merged with a merge commit.
 - Releasing a version, a patch included (`0.1.1`):
   1. On a branch from `release/<x.y>` (created from `main`), set the version in `Cargo.toml`, `package.json` and `app/ui/package.json` (then `cargo update --workspace` for `Cargo.lock`), and turn `## Unreleased` in `CHANGELOG.md` into the version's section: `## 0.1.1`, then up to three parts, `### New`, `### Improved`, `### Fixed`, a few lines each, written for people who use the app (what they can do, what they noticed); internal changes stay out. From 0.1.0, the same section goes in each language's `locales/<language>/CHANGELOG.md` (next to its `main.ftl`; English stays in the root `CHANGELOG.md`), drafted like the app's texts; the website shows the visitor's language and falls back to English for a version not yet translated. The release page on GitHub stays in English.
   2. Merge it into `release/<x.y>` and run a test release from that branch (Actions, `release`, Run workflow).
   3. Tag the head of `release/<x.y>` (`v0.1.1`). `release.yml` stops at once if the tag differs from the version or `CHANGELOG.md` has no section for it; otherwise it builds the three systems and publishes the release page, which opens with that section, and `latest.json`, so installed apps offer the update and their "See what's new" link (UPD-09) opens that page.
   4. Last, `release.yml` starts the website's deploy (`deploy.yml` in `socle-website`, with the `WEBSITE_DEPLOY_TOKEN` secret) so the site shows the new version and what is new, and waits for that deploy to finish. It is a job of its own (`website`): if it or the deploy fails, the release is already published; use "Re-run failed jobs" on the run.
   5. Check the release page: the four installers, `SHA256SUMS`, the notes. A macOS build that fails in `bundle_dmg.sh` is a runner hiccup: rerun the failed job (`gh run rerun <id> --failed`).
-  6. Merge `release/<x.y>` back into `main` (pull request, merge commit).
+  6. Bring it back into `main`: a pull request from `chore/back-<version>`, a copy of `release/<x.y>`, merged with a merge commit (never from the release branch itself, which GitHub would delete).
 - The release secrets and the GitHub settings: `docs/dev/BRANCHES-AND-RELEASES.md` (GitHub settings).
 - After a merge into `main`, the next story starts from the updated `main` (`git switch main`, `git pull`). With two leads at once, the second branch is rebased on `main` after the first is merged.
 
