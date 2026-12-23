@@ -2,6 +2,16 @@
 
 Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian yang sama.
 
+## 0.0.12
+
+### Ditingkatkan
+
+- Teks aplikasi lebih jelas dalam enam bahasa.
+
+### Diperbaiki
+
+- Dalam bahasa Prancis dan Jerman, petunjuk di kolom pencarian Beranda tidak lagi terpotong.
+
 ## 0.0.11
 
 ### Ditingkatkan

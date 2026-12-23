@@ -2,6 +2,16 @@
 
 Übersetzung von `CHANGELOG.md` im Stammverzeichnis, das maßgeblich ist: gleiche Versionen und gleiche Abschnitte.
 
+## 0.0.12
+
+### Verbessert
+
+- Die Texte der App sind in den sechs Sprachen klarer.
+
+### Behoben
+
+- Auf Deutsch und Französisch wird der Hinweis im Suchfeld der Startseite nicht mehr abgeschnitten.
+
 ## 0.0.11
 
 ### Verbessert

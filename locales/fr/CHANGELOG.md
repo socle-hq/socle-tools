@@ -2,6 +2,16 @@
 
 Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
 
+## 0.0.12
+
+### Amélioré
+
+- Les textes de l’application sont plus clairs dans les six langues.
+
+### Corrigé
+
+- En français et en allemand, le texte d’aide du champ de recherche de l’accueil n’est plus coupé.
+
 ## 0.0.11
 
 ### Amélioré
