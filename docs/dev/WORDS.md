@@ -1,0 +1,36 @@
+# Words of Socle
+
+The word list the `write-content` and `translate-content` skills ask for. It is for Socle only; the skills themselves fit any project. The same file is used in socle-website and socle-tools: a change to one goes to both.
+
+Base language: English. Other languages: French, German, Spanish, Portuguese, Indonesian.
+Never translated: Socle, Socle Tools, file names, formats.
+
+| | Address | Variety | Queue | Tools | Settings | Levels |
+|---|---|---|---|---|---|---|
+| French | vous | international | File d'attente | Outils | Paramètres | Léger, Recommandé, Fort |
+| German | Sie | standard | Warteschlange | Werkzeuge | Einstellungen | Leicht, Empfohlen, Stark |
+| Spanish | tú | neutral: "video", "equipo", never "vídeo", "ordenador". "Computadora" when "equipo" alone is unclear | Cola | Herramientas | Ajustes | Ligero, Recomendado, Fuerte |
+| Portuguese | você | Brazil | Fila | Ferramentas | Configurações | Leve, Recomendado, Forte |
+| Indonesian | Anda | standard | Antrean | Alat | Pengaturan | Ringan, Disarankan, Kuat |
+
+- Any other word: the app is the reference, `locales/<lang>/main.ftl` in socle-tools. If the app's word is wrong, tell the maintainer: it changes in the app first.
+- English: "open source", never with a hyphen.
+
+## Where the texts are
+
+- **Website:** `src/i18n.ts` and `src/tools.ts`. Tool names are copied from the app.
+- **App:** `locales/<lang>/main.ftl` (Fluent). Keep every key, every `{ $variable }` and the plural branches the file already has; the noun itself does not change in Indonesian.
+- **Changelog:** `CHANGELOG.md` and `locales/<lang>/CHANGELOG.md`: same versions, same parts, with the headings already used in that language.
+
+## Corrections made in this project
+
+| Before | Problem | After |
+|---|---|---|
+| The website's server | "The" makes it one known site | A website's server |
+| Most websites send your files to their servers | Not true: most websites do not | Most online tools send your files to their servers |
+| Nothing goes over the internet | Not true: updates and video links do | Your file never leaves your computer |
+| A whole folder at once | Not true: the app takes files, not folders | Several photos at a time |
+| Un projet Socle | "Socle" is a common word: "a base project" | Un projet de Socle |
+| Lancez la ligne, puis ouvrez-la | Opens the line or the app? | Exécutez la ligne, puis rouvrez l'app |
+| sin subidas | Also means "without increases" | sin subir archivos |
+| vier Verknüpfungen | Desktop icons, not quick access | vier Schnellzugriffe |

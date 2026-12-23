@@ -18,7 +18,7 @@ Scope
 - Write the tests yourself: one per acceptance criterion, named after it.
 
 Helper
-- Hand mechanical work to the `helper` agent with a precise brief: French texts in `locales/fr/main.ftl`, sample files in `fixtures/`, story statuses, checking that the prototype, the stories and the documents agree.
+- Hand mechanical work to the `helper` agent with a precise brief: texts in the other languages in `locales/`, sample files in `fixtures/`, story statuses, checking that the prototype, the stories and the documents agree.
 - Never hand it code logic, architecture or security-related work. Check what it changed before opening the pull request.
 
 Crate boundaries

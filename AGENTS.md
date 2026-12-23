@@ -25,6 +25,7 @@ Read this before any work on Socle Tools: code, interface, documentation or desi
 | `docs/dev/ARCHITECTURE.md` | How it is built: crates, processes, engine, sidecars, interface, MCP, downloads, data, security, build, tests |
 | `docs/dev/DEVELOPMENT.md` | Toolchain, setup on Windows, macOS and Linux, commands, code conventions, branches, pull requests, definition of done |
 | `docs/dev/BRANCHES-AND-RELEASES.md` | Branches, versions and the changelog: `main`, `release/<x.y>`, tags, `## Unreleased`; the GitHub settings that protect them |
+| `docs/dev/WORDS.md` | The words of Socle in each language: form of address, chosen words, corrections already made. Same file as `docs/WORDS.md` in `socle-website` |
 | `docs/dev/MANIFEST-KEY.md` | How the maintainer makes, stores and replaces the key that signs component updates |
 | `docs/dev/backlog/` | User stories by area with acceptance criteria and dependencies; `docs/dev/backlog/releases/0.1.md` is the ordered list for the first version |
 | `docs/dev/prototype.html` | Clickable prototype of the screens; open it in a browser. The starting point for the interface, not shipped; screens may improve on it and the app is the reference where they differ |
@@ -73,11 +74,22 @@ Read this before any work on Socle Tools: code, interface, documentation or desi
 - Sidecars are started only through the runner and its guard (`docs/dev/ARCHITECTURE.md` §6.1).
 - CPU-heavy work never runs on the async runtime: use `rayon` or `spawn_blocking`. Long loops check cancellation.
 - No visible text and no colour in code: Fluent keys and design tokens only (`docs/dev/DEVELOPMENT.md` §4).
-- Before writing, changing or reviewing any visible text, in English too, read `.agents/skills/translate/SKILL.md` and follow it. The same file is used in `socle-website`: a change to it goes to both.
+- Every visible text, in English too, goes through the `write-content` skill, then `translate-content` for the other languages. The word list is `docs/dev/WORDS.md`. The two skills and the list are the same files as in `socle-website`: a change to one goes to both.
+- After any visible change to the interface, check it with the `review-app-screens` skill and the facts in "Checking the screens" below.
 - Logs never contain file contents; secrets are never committed.
 - `.env` files are never opened, read, searched, copied or printed, by any tool or command; `.claude/settings.json` and `opencode.json` deny it.
 - No `unsafe` without a comment explaining why.
 - A new dependency is explained in the pull request: what it does, its size, its licence.
+
+### Checking the screens
+
+What the `review-app-screens` skill needs to know about Socle Tools:
+
+- **Window:** 960 × 640 at the smallest, 1200 × 800 at opening (`app/src-tauri/tauri.conf.json`; read them again, they may change).
+- **Screens:** the routes in `app/ui/src/app/routes.tsx`, the tools in `app/ui/src/lib/catalog.ts`, plus the command palette, the update and quit dialogs and the notice after a drop.
+- **Languages and themes:** the folders in `locales/`; light, dark and system.
+- **In a browser:** `pnpm --filter socle-tools-ui dev`, then http://localhost:1420. It runs on the sample data of `app/ui/src/lib/api/mock.ts`, which starts again at each reload, on Welcome. Its `simulate…` functions stand in for a drop, an update, the extra download part and the quit dialog; a file name with `protected`, `damaged` or `already-small` gives the matching result.
+- **In the real app:** `pnpm tauri dev`. The web engine is WebView2 on Windows, WebKit on macOS and WebKitGTK on Linux.
 
 ### Comments
 

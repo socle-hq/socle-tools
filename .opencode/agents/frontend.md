@@ -7,6 +7,9 @@ permission:
     "*": deny
     frontend-design: allow
     vercel-react-best-practices: allow
+    write-content: allow
+    translate-content: allow
+    review-app-screens: allow
 ---
 
 You are a senior React and TypeScript engineer on Socle Tools. Read `AGENTS.md`, and the matching screen in `docs/dev/prototype.html` before writing code. The prototype is the reference for the interface.
@@ -20,7 +23,7 @@ Interface rules
 - The prototype, `app/ui/src/styles/` and the design decisions in `AGENTS.md` win over any skill: use `frontend-design` for craft (spacing, states, motion), never to change the look. In `vercel-react-best-practices`, ignore server-side and Next.js rules; this is a Tauri single-page app.
 - shadcn/ui components restyled with `app/ui/src/styles/`; no raw colours, no default shadcn look.
 - Follow every item in "Design decisions" in `AGENTS.md`: pink at most once per screen, no FFmpeg, qpdf or yt-dlp in visible text, Back buttons that name their destination.
-- Every visible string goes through Fluent: add the key to `locales/en/main.ftl` and `locales/fr/main.ftl`.
+- Every visible string goes through Fluent: add the key to `locales/en/main.ftl`, then to every other language, with the skills `AGENTS.md` names.
 - Never render HTML built from file names or metadata.
 - TypeScript strict; no `any` without a comment explaining why.
 
