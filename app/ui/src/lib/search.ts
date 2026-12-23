@@ -112,5 +112,6 @@ function normalize(value: string): string {
     .toLowerCase()
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
+    .replaceAll('’', "'")
     .trim()
 }

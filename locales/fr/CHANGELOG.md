@@ -1,25 +1,25 @@
 # Nouveautés de Socle Tools
 
-Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
+Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
 
 ## 0.0.11
 
 ### Amélioré
 
-- Un nom ou une ligne coupés s’affichent en entier quand vous passez la souris dessus.
+- Passez la souris sur un nom ou une ligne coupés pour les lire en entier.
 
 ## 0.0.10
 
 ### Amélioré
 
 - L’installateur Windows s’affiche dans votre langue.
-- Les outils qui lisent les vidéos, les sons, les images et les PDF sont à jour, avec leurs correctifs de sécurité.
+- Les composants qui lisent les vidéos, les sons, les images et les PDF ont été mis à jour, avec des correctifs de sécurité.
 
 ## 0.0.9
 
 ### Corrigé
 
-- Sous Linux, l’AppImage compresse de nouveau les PDF, comme les autres outils qui étaient refusés.
+- Sous Linux, la compression des PDF fonctionne de nouveau dans l’AppImage, comme les autres outils qui ne marchaient plus.
 
 ## 0.0.8
 
@@ -36,17 +36,17 @@ Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mê
 ### Amélioré
 
 - Les boutons de téléchargement du site donnent directement le fichier.
-- Version de test : rien ne change dans l’application.
+- Version de test : rien ne change dans l’application.
 
 ### Corrigé
 
-- « Voir les nouveautés » ouvre bien la page dans votre navigateur.
+- « Voir les nouveautés » ouvre bien la page dans votre navigateur.
 
 ## 0.0.6
 
 ### Nouveau
 
-- « Voir les nouveautés », dans Paramètres > À propos et dans la fenêtre de mise à jour, ouvre ce qui change dans chaque version.
+- « Voir les nouveautés », dans Paramètres > À propos et dans la fenêtre de mise à jour, ouvre ce qui change dans chaque version.
 
 ## 0.0.5
 

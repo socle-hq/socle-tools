@@ -8,20 +8,20 @@ plain lines each. This file is the reference; each language has its translation 
 
 ### Improved
 
-- A name or a line cut short shows in full when you hover it.
+- Hover over a name or a line that is cut short to read it in full.
 
 ## 0.0.10
 
 ### Improved
 
 - The Windows installer speaks your language.
-- The tools that read videos, sounds, pictures and PDFs are up to date, with their security fixes.
+- The parts of the app that read videos, sounds, pictures and PDFs are updated, with security fixes.
 
 ## 0.0.9
 
 ### Fixed
 
-- On Linux, the AppImage compresses PDFs again, along with the other tools that were refused.
+- On Linux, compressing a PDF works again in the AppImage, and so do the other tools that had stopped working.
 
 ## 0.0.8
 

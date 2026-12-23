@@ -37,7 +37,7 @@ describe('criterion 2: Settings lists each language once, in its own name, and s
     fireEvent.click(screen.getByRole('option', { name: 'Français' }))
 
     expect(await screen.findByRole('heading', { name: 'Paramètres' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Langue : Français' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Langue\u00a0: Français' })).toBeTruthy()
     expect(screen.getByText('Langue')).toBeTruthy()
     expect(screen.getByText('Thème')).toBeTruthy()
   })

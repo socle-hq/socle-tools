@@ -178,7 +178,7 @@ describe('MEDIA-06: an audio file dropped on Home offers Convert audio', () => {
 
     dropFiles('episode.mp3')
 
-    expect(await screen.findByRole('heading', { name: 'For the 1 audio file' })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'For 1 audio file' })).toBeTruthy()
     expect(screen.getByRole('link', { name: /Convert audio/ })).toBeTruthy()
   })
 })

@@ -99,7 +99,7 @@ describe('START-03 criterion 2: typing everyday words finds the right tool', () 
   it('finds tools with everyday French words', async () => {
     resetStores({ language: 'fr' })
     renderApp('/')
-    const input = await screen.findByRole('combobox', { name: 'Que voulez-vous faire ?' })
+    const input = await screen.findByRole('combobox', { name: 'Que voulez-vous faire\u00a0?' })
 
     const cases: [string, string][] = [
       ['reduire', 'Compresser un PDF'],

@@ -79,7 +79,7 @@ storage-description = Lo que la aplicación guarda en este equipo y lo que se pu
 about-title = Acerca de
 about-description = Versión, licencias y cómo informar de un problema.
 
-welcome-title = Bienvenido
+welcome-title = Te damos la bienvenida
 welcome-description = Lo que hace la aplicación, en pocas palabras.
 
 not-found-title = Página no encontrada
@@ -145,7 +145,7 @@ download-smallest = Video más pequeño
 download-sizes-note = Los tamaños son aproximados. Solo se muestran las calidades que ofrece este video.
 download-quicktime-note = QuickTime Player podría no abrir esta calidad. La mayoría de los demás reproductores de video sí pueden.
 download-reminder-title = Respeta la plataforma y al creador
-download-reminder = Descarga solo lo que tienes derecho a conservar. Se muestra una vez.
+download-reminder = Descarga solo lo que tienes derecho a conservar. Este aviso se muestra solo una vez.
 download-component-title = Algunos sitios necesitan una pequeña descarga extra la primera vez
 download-component-body = Pesa unos { $size }. Se guarda una vez y se reutiliza en las siguientes descargas.
 download-component-download = Descargar
@@ -204,8 +204,8 @@ remove-file = Quitar { $name }
 move-file = Mover { $name }
 move-file-hint = Usa las flechas arriba y abajo para mover este archivo.
 file-moved = { $name } está ahora en la posición { $position } de { $total }.
-output-folder = Se guarda junto a los originales, nunca se sobrescribe
-output-folder-in = Se guarda en { $folder }, nunca se sobrescribe
+output-folder = Se guarda junto a los originales, sin sobrescribir nada
+output-folder-in = Se guarda en { $folder }, sin sobrescribir nada
 job-queued = En espera de empezar
 job-progress = { $progress }%
 job-cancel = Cancelar
@@ -224,7 +224,7 @@ job-announce-done = { $tool }: { $count ->
 job-announce-failed = { $tool }: detenido
 error-not-smaller = { $name } ya está lo más pequeño posible, así que se ha conservado el original.
 file-unsupported-yet = Todavía no es compatible. Este formato llegará en una versión posterior.
-error-image-format-unsupported = { $name } está en un formato de imagen que esta herramienta todavía no puede tratar. Llegará en una versión posterior.
+error-image-format-unsupported = { $name } está en un formato de imagen que esta herramienta todavía no puede procesar. Llegará en una versión posterior.
 error-image-too-large = { $name } tiene demasiados píxeles para procesarse con seguridad. Elige una imagen más pequeña y vuelve a intentarlo.
 error-image-unreadable = Socle Tools no pudo leer { $name }. Comprueba que la imagen todavía se abre y vuelve a intentarlo.
 error-image-invalid-options = Algunos ajustes de esta imagen no son válidos. Cámbialos y vuelve a intentarlo.
@@ -260,7 +260,7 @@ level-light = Ligero
 level-recommended = Recomendado
 level-strong = Fuerte
 images-level-recommended-hint = Mucho más ligero, mismo aspecto
-images-level-strong-hint = Tamaño mínimo, imágenes más suaves
+images-level-strong-hint = Tamaño mínimo, imágenes menos nítidas
 allow-lossy-png = Permitir PNG con pérdida
 allow-lossy-png-hint = Desactivado, el PNG se mantiene sin pérdida.
 compress-images-cta = { $count ->
@@ -271,7 +271,7 @@ compress-images-cta-plain = Comprimir imágenes
 
 pdf-level-light-hint = Mejor calidad, ahorro menor
 pdf-level-recommended-hint = Mucho más pequeño, páginas nítidas
-pdf-level-strong-hint = Tamaño mínimo, imágenes más suaves
+pdf-level-strong-hint = Tamaño mínimo, imágenes menos nítidas
 compress-pdf-cta = { $count ->
     [one] Comprimir { $count } PDF
    *[other] Comprimir { $count } PDF
@@ -306,7 +306,7 @@ merge-cta-plain = Unir PDF
 split-mode = Cómo dividir
 split-every = Cada página
 split-pages = Elegir páginas
-pages-to-extract = Páginas a extraer
+pages-to-extract = Páginas para extraer
 pages-hint = Por ejemplo 1-3, 7, 10-12.
 pages-error-missing = { $pages ->
     [one] Este PDF tiene { $pages } página. La página { $page } no existe.
@@ -348,17 +348,17 @@ queue-item-larger-than-original = Un poco más pesado que el original: se han qu
 ## START-03
 
 home-drop-title = Suelta tus archivos aquí
-home-drop-description = PDF, imágenes o video. Nada sale de este equipo.
+home-drop-description = PDF, imágenes, videos o audio. Nada sale de este equipo.
 home-choose-files = Elegir archivos
 home-or = o
 home-search-label = ¿Qué quieres hacer?
-home-search-placeholder = ¿Qué quieres hacer? Prueba “comprimir”, “unir”…
-home-search-no-results = Todavía no hay ninguna herramienta para eso. Prueba “comprimir”, “convertir” o “unir”.
+home-search-placeholder = ¿Qué quieres hacer? Comprimir, convertir, descargar…
+home-search-no-results = Todavía no hay ninguna herramienta para eso. Prueba con “comprimir”, “convertir” o “descargar”.
 home-results-label = Herramientas que coinciden
 home-common-tasks = Tareas habituales
 home-shortcut-compress-pdf = Hacer un PDF más pequeño
 home-shortcut-convert-images = Fotos del iPhone a JPG
-home-shortcut-compress-video = Video para un mensaje
+home-shortcut-compress-video = Un video fácil de enviar
 home-shortcut-download-video = Guardar un video o un sonido desde un enlace
 home-looking-for = ¿Buscas otra cosa?
 home-browse-all = Ver todas las herramientas
@@ -369,7 +369,7 @@ palette-title = Paleta de comandos
 palette-search-label = Buscar herramientas y acciones
 palette-tools = Herramientas
 palette-go-to = Ir a
-palette-empty = Todavía no hay ninguna herramienta ni acción para eso. Prueba “comprimir”, “convertir” o “unir”.
+palette-empty = Todavía no hay ninguna herramienta ni acción para eso. Prueba con “comprimir”, “convertir” o “descargar”.
 palette-hint-move = para moverte
 palette-hint-open = para abrir
 palette-hint-close = para cerrar
@@ -436,8 +436,8 @@ dropped-notice-dismiss = Cerrar
 
 ## START-02
 
-welcome-headline = Archivos del día a día, tratados en tu equipo.
-welcome-intro = Comprime, convierte y une PDF, imágenes y videos. Gratis, de código abierto y tuyo.
+welcome-headline = Tus archivos del día a día, procesados en tu equipo.
+welcome-intro = Une PDF, comprime imágenes, convierte videos y descarga multimedia desde un enlace. Gratis, de código abierto y tuyo para siempre.
 welcome-promise-private = Tus archivos nunca salen de este equipo
 welcome-promise-originals = Los originales nunca se modifican
 welcome-promise-offline = Funciona sin conexión, sin cuenta
@@ -447,7 +447,7 @@ welcome-animation-alt = La marca Socle: el bloque cae y la piedra angular rosa s
 language-trigger = Idioma: { $language }
 language-menu = Idioma
 settings-language-title = Idioma
-settings-language-description = Detectado desde tu sistema.
+settings-language-description = Sigue a tu sistema, salvo que elijas otro idioma.
 settings-theme-title = Tema
 settings-theme-description = Sigue a tu sistema, salvo que elijas otra cosa.
 theme-system = Sistema
@@ -456,7 +456,7 @@ theme-dark = Oscuro
 theme-menu = Tema
 theme-trigger = Tema: { $theme }
 about-version = Versión { $version }
-about-download-support = Soporte de descargas: versión { $version }
+about-download-support = Componente de descarga: versión { $version }
 about-licence = Software libre y de código abierto bajo la licencia GPL-3.0. Hecho por Socle.
 about-third-party-licences = Licencias de terceros
 about-source-code = Código fuente
@@ -508,7 +508,7 @@ storage-nothing-to-free = No queda nada que liberar. Tus archivos y resultados n
 storage-components-name = Componentes descargados
 storage-components-description = Piezas extra que algunas herramientas añadieron después. Se vuelven a descargar solo si las necesitas.
 storage-temporary-name = Archivos temporales
-storage-temporary-description = Dejados por tareas canceladas. También se limpian en cada inicio.
+storage-temporary-description = Dejados por tareas canceladas. También se borran cada vez que se inicia la aplicación.
 storage-logs-name = Registros técnicos
 storage-logs-description = Útiles si informas de un problema.
 storage-job-history-name = Historial de tareas
@@ -613,7 +613,7 @@ error-tool-missing = Falta una parte de la aplicación. Reinstala Socle Tools y 
 error-job-failed = La tarea se detuvo antes de terminar. Vuelve a intentarlo.
 error-nothing-to-retry = Estos archivos ya no necesitan volver a intentarse. Inicia una nueva tarea si hace falta.
 error-operation-panicked = La herramienta se detuvo de forma inesperada mientras trabajaba con el archivo. El archivo no se ha modificado. Vuelve a intentarlo, e informa del problema si sigue pasando.
-error-cancelled = El trabajo se canceló antes de terminar.
+error-cancelled = La tarea se canceló antes de terminar.
 error-unknown = Algo salió mal. Vuelve a intentarlo, e informa del problema si sigue pasando.
 
 ## START-05
@@ -640,7 +640,7 @@ error-test-wait-failed = Este archivo de prueba falló a propósito, para compro
 error-job-no-files = No se ha elegido ningún archivo. Añade al menos uno y vuelve a intentarlo.
 error-job-unknown = Esta tarea ya no está en la cola.
 error-job-not-finished = Esta tarea sigue en curso. Cancélala primero o espera a que termine.
-error-path-not-allowed = Socle Tools solo puede abrir los archivos que añadiste y los resultados que ha creado. Vuelve a añadir el archivo y vuelve a intentarlo.
+error-path-not-allowed = Socle Tools solo puede abrir los archivos que añadiste y los resultados que ha creado. Añade de nuevo el archivo e inténtalo otra vez.
 error-output-missing = Este resultado ya no se encuentra. Comprueba que no se haya movido ni borrado.
 
 ## UPD-01 / UPD-07
@@ -653,7 +653,7 @@ update-later = Más tarde
 update-downloading = Descargando la actualización… { $progress }%
 update-downloading-label = Descargando la actualización
 update-ready = La actualización está lista.
-update-restart = Reinicia para actualizar
+update-restart = Reiniciar para actualizar
 update-retry = Reintentar
 update-manual = Abrir la página de descarga
 # Opens the release page of a version, with what is new in it (UPD-09).
@@ -663,7 +663,7 @@ update-checking = Comprobando…
 update-see = Ver
 update-latest = Tienes la última versión.
 update-found = La versión { $version } está disponible.
-error-update-check-failed = No se pudo comprobar la actualización. Comprueba tu conexión y vuelve a intentarlo.
+error-update-check-failed = No se pudieron buscar actualizaciones. Comprueba tu conexión y vuelve a intentarlo.
 error-update-download-failed = No se pudo descargar la actualización. Comprueba tu conexión y vuelve a intentarlo.
 error-update-signature-invalid = Esta actualización no ha superado su comprobación de seguridad y se ha rechazado. No se ha instalado nada.
 
