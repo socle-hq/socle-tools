@@ -36,7 +36,7 @@ describe('About', () => {
     resetStores()
     renderApp('/settings/about')
 
-    expect(await screen.findByText('Download support: version 2026.12.01')).toBeTruthy()
+    expect(await screen.findByText('Download component: version 2026.12.01')).toBeTruthy()
   })
 
   it('FEED-04: the Report a problem button opens a prefilled issue', async () => {

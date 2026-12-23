@@ -197,7 +197,7 @@ describe('NO-MCP: AI assistants are not part of the app', () => {
 
     expect(
       await within(dialog).findByText(
-        'No tool or action for that yet. Try “compress”, “convert” or “merge”.',
+        'No tool or action for that yet. Try “compress”, “convert” or “download”.',
       ),
     ).toBeTruthy()
     expect(within(dialog).queryAllByRole('option')).toHaveLength(0)
@@ -213,7 +213,7 @@ describe('START-03 criterion 5: a tool from a later version is not shown', () =>
     for (const word of ['archive', 'rotate', 'password']) {
       fireEvent.change(input, { target: { value: word } })
       expect(
-        await screen.findByText('No tool for that yet. Try “compress”, “convert” or “merge”.'),
+        await screen.findByText('No tool for that yet. Try “compress”, “convert” or “download”.'),
       ).toBeTruthy()
       expect(screen.queryAllByRole('option')).toHaveLength(0)
     }
@@ -223,7 +223,7 @@ describe('START-03 criterion 5: a tool from a later version is not shown', () =>
     fireEvent.change(paletteInput, { target: { value: 'archive' } })
     expect(
       await within(dialog).findByText(
-        'No tool or action for that yet. Try “compress”, “convert” or “merge”.',
+        'No tool or action for that yet. Try “compress”, “convert” or “download”.',
       ),
     ).toBeTruthy()
     expect(within(dialog).queryAllByRole('option')).toHaveLength(0)

@@ -103,7 +103,9 @@ describe('criterion DL-01: download a video from a link', () => {
     submitLink(LINK)
 
     expect(await screen.findByText('Respect the platform and the creator')).toBeTruthy()
-    expect(screen.getByText('Download only what you have the right to keep. Shown once.')).toBeTruthy()
+    expect(
+      screen.getByText('Download only what you have the right to keep. This reminder is shown only once.'),
+    ).toBeTruthy()
     await waitFor(async () => {
       expect((await api.get_settings()).downloadReminderSeen).toBe(true)
     })
@@ -707,7 +709,7 @@ describe('criterion DL-FOLDER: Change picks the folder of this download', () => 
 
     fireEvent.click(screen.getByRole('button', { name: 'Change' }))
 
-    expect(await screen.findByText(`Saved in ${RESULTS}, never overwritten`)).toBeTruthy()
+    expect(await screen.findByText(`Saved in ${RESULTS}, nothing is overwritten`)).toBeTruthy()
     expect(pickFolder).toHaveBeenCalledTimes(1)
     expect(router.state.location.pathname).toBe('/tools/video/download-video')
 

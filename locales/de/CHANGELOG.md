@@ -6,20 +6,20 @@
 
 ### Verbessert
 
-- Ein abgeschnittener Name oder eine abgeschnittene Zeile erscheint vollständig, wenn Sie mit der Maus darauf zeigen.
+- Zeigen Sie mit der Maus auf einen abgeschnittenen Namen oder eine abgeschnittene Zeile, um den ganzen Text zu lesen.
 
 ## 0.0.10
 
 ### Verbessert
 
 - Das Windows-Installationsprogramm erscheint in Ihrer Sprache.
-- Die Werkzeuge, die Videos, Töne, Bilder und PDFs lesen, sind auf dem neuesten Stand, mit ihren Sicherheitskorrekturen.
+- Die Komponenten, die Videos, Töne, Bilder und PDFs lesen, wurden aktualisiert und enthalten Sicherheitskorrekturen.
 
 ## 0.0.9
 
 ### Behoben
 
-- Unter Linux komprimiert das AppImage wieder PDFs, ebenso die anderen Werkzeuge, die abgelehnt wurden.
+- Unter Linux funktioniert das Komprimieren von PDFs im AppImage wieder, ebenso die anderen Werkzeuge, die ausgefallen waren.
 
 ## 0.0.8
 

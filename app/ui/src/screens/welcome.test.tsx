@@ -71,7 +71,7 @@ describe('criterion 1: a first launch plays the Socle animation and shows the lo
     expect(within(screen.getByRole('main')).getByRole('img', { name: 'Socle Tools' })).toBeTruthy()
     expect(
       screen.getByText(
-        'Compress, convert and merge PDFs, images and videos. Free, open source, and yours to keep.',
+        'Merge PDFs, compress images, convert videos and download media from a link. Free, open source, and yours to keep.',
       ),
     ).toBeTruthy()
 
@@ -134,8 +134,8 @@ describe('criterion 2: the language menu sits in the top-right corner before any
         name: 'Vos fichiers du quotidien, traités sur votre ordinateur.',
       }),
     ).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Langue : Français' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Thème : Système' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Langue\u00a0: Français' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Thème\u00a0: Système' })).toBeTruthy()
   })
 })
 

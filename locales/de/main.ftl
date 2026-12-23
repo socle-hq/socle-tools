@@ -59,7 +59,7 @@ tool-extract-audio-name = Audio extrahieren
 tool-extract-audio-description = MP3, M4A oder WAV
 tool-convert-audio-name = Audio umwandeln
 tool-convert-audio-description = MP3, WAV, FLAC, AAC, OGG oder M4A
-tool-download-video-name = Medien laden
+tool-download-video-name = Medien herunterladen
 tool-download-video-description = Von einem Video- oder Audiolink
 
 ## Screens
@@ -71,7 +71,7 @@ queue-title = Warteschlange
 settings-title = Einstellungen
 settings-nav-general = Allgemein
 settings-general-title = Allgemein
-settings-general-description = Sprache, Erscheinungsbild und Speicherort Ihrer Ergebnisse.
+settings-general-description = Sprache, Darstellung und Speicherort Ihrer Ergebnisse.
 
 storage-title = Speicher
 storage-description = Was die App auf diesem Computer aufbewahrt und was freigegeben werden kann.
@@ -145,14 +145,14 @@ download-smallest = Kleinstes Video
 download-sizes-note = Die Größen sind Schätzwerte. Es werden nur die Qualitäten angezeigt, die dieses Video bietet.
 download-quicktime-note = Der QuickTime Player öffnet diese Qualität möglicherweise nicht. Die meisten anderen Videoplayer können es.
 download-reminder-title = Respektieren Sie die Plattform und die Urheber
-download-reminder = Laden Sie nur herunter, was Sie behalten dürfen. Wird einmal angezeigt.
+download-reminder = Laden Sie nur herunter, was Sie behalten dürfen. Dieser Hinweis erscheint nur einmal.
 download-component-title = Manche Seiten brauchen beim ersten Mal einen kleinen Zusatz
 download-component-body = Er ist etwa { $size } groß. Er wird einmal gespeichert und für spätere Downloads wiederverwendet.
 download-component-download = Laden
 download-component-not-now = Nicht jetzt
 download-component-cancel = Abbrechen
 download-component-retry = Erneut versuchen
-download-component-installing = Zusatz wird geladen… { $progress } %
+download-component-installing = Zusatz wird geladen… { $progress } %
 download-component-progress-label = Zusatz wird geladen
 download-component-offer = Zusatz laden
 download-saved = In Downloads gespeichert
@@ -194,7 +194,7 @@ add-images = Bilder hinzufügen
 add-pdfs = PDFs hinzufügen
 add-pdf = PDF hinzufügen
 files-empty-image = Noch keine Bilder. Fügen Sie einige hinzu, um zu beginnen.
-files-empty-pdf = Noch keine PDF. Fügen Sie eine hinzu, um zu beginnen.
+files-empty-pdf = Noch kein PDF. Fügen Sie eines hinzu, um zu beginnen.
 file-pages = { $count ->
     [one] { $count } Seite
    *[other] { $count } Seiten
@@ -204,10 +204,10 @@ remove-file = { $name } entfernen
 move-file = { $name } verschieben
 move-file-hint = Mit den Pfeiltasten nach oben und unten verschieben Sie diese Datei.
 file-moved = { $name } steht jetzt an Position { $position } von { $total }.
-output-folder = Neben den Originalen gespeichert, nie überschrieben
-output-folder-in = In { $folder } gespeichert, nie überschrieben
+output-folder = Neben den Originalen gespeichert, nichts wird überschrieben
+output-folder-in = In { $folder } gespeichert, nichts wird überschrieben
 job-queued = Wartet auf den Start
-job-progress = { $progress } %
+job-progress = { $progress } %
 job-cancel = Abbrechen
 job-done = { $count ->
     [one] Fertig. { $count } Datei gespeichert
@@ -216,7 +216,7 @@ job-done = { $count ->
 job-status-dismiss = Schließen
 job-cancelled = Abgebrochen. Es wurde nichts geschrieben.
 job-failed-title = Dieser Auftrag wurde gestoppt
-job-announce-progress = { $tool }: { $progress } %
+job-announce-progress = { $tool }: { $progress } %
 job-announce-done = { $tool }: { $count ->
     [one] fertig, 1 Datei gespeichert
    *[other] fertig, { $count } Dateien gespeichert
@@ -247,7 +247,7 @@ quality-webp-lossless = WEBP ist in dieser Version verlustfrei, daher gilt die Q
 background = Hintergrund
 background-hint = Transparente Bereiche verwenden diese Farbe.
 keep-metadata = Metadaten behalten
-keep-metadata-hint = Aus behält das Aufnahmedatum und entfernt die GPS-Position. Ein behält alle Angaben des Bildes, auch GPS.
+keep-metadata-hint = Ausgeschaltet bleibt das Aufnahmedatum erhalten und die GPS-Position wird entfernt. Eingeschaltet bleiben alle Angaben des Bildes erhalten, auch GPS.
 convert-cta = { $count ->
     [one] { $count } Bild umwandeln
    *[other] { $count } Bilder umwandeln
@@ -259,9 +259,9 @@ level-light = Leicht
 level-recommended = Empfohlen
 level-strong = Stark
 images-level-recommended-hint = Viel kleiner, gleiches Aussehen
-images-level-strong-hint = Kleinste Größe, Bilder weicher
+images-level-strong-hint = Kleinste Größe, Bilder weniger scharf
 allow-lossy-png = Verlustbehaftetes PNG erlauben
-allow-lossy-png-hint = Aus hält PNG verlustfrei.
+allow-lossy-png-hint = Ausgeschaltet bleibt PNG verlustfrei.
 compress-images-cta = { $count ->
     [one] { $count } Bild komprimieren
    *[other] { $count } Bilder komprimieren
@@ -270,7 +270,7 @@ compress-images-cta-plain = Bilder komprimieren
 
 pdf-level-light-hint = Beste Qualität, geringere Einsparung
 pdf-level-recommended-hint = Viel kleiner, Seiten bleiben scharf
-pdf-level-strong-hint = Kleinste Größe, Bilder weicher
+pdf-level-strong-hint = Kleinste Größe, Bilder weniger scharf
 compress-pdf-cta = { $count ->
     [one] { $count } PDF komprimieren
    *[other] { $count } PDFs komprimieren
@@ -297,10 +297,10 @@ resize-cta-plain = Bildgröße ändern
 merge-options = Optionen
 merge-bookmarks = Pro Datei ein Lesezeichen hinzufügen
 merge-cta = { $count ->
-    [one] { $count } PDF zusammenführen
-   *[other] { $count } PDFs zusammenführen
+    [one] { $count } PDF zusammenfügen
+   *[other] { $count } PDFs zusammenfügen
   }
-merge-cta-plain = PDFs zusammenführen
+merge-cta-plain = PDFs zusammenfügen
 
 split-mode = Art der Teilung
 split-every = Jede Seite
@@ -347,17 +347,17 @@ queue-item-larger-than-original = Etwas größer als das Original – die Foto-D
 ## START-03
 
 home-drop-title = Dateien hier ablegen
-home-drop-description = PDF, Bilder oder Video. Nichts verlässt diesen Computer.
+home-drop-description = PDFs, Bilder, Videos oder Audio. Nichts verlässt diesen Computer.
 home-choose-files = Dateien auswählen
 home-or = oder
 home-search-label = Was möchten Sie tun?
-home-search-placeholder = Was möchten Sie tun? Probieren Sie „komprimieren“, „zusammenführen“ …
-home-search-no-results = Dafür gibt es noch kein Werkzeug. Probieren Sie „komprimieren“, „umwandeln“ oder „zusammenführen“.
+home-search-placeholder = Was möchten Sie tun? Komprimieren, herunterladen …
+home-search-no-results = Dafür gibt es noch kein Werkzeug. Probieren Sie „komprimieren“, „umwandeln“ oder „herunterladen“.
 home-results-label = Passende Werkzeuge
 home-common-tasks = Häufige Aufgaben
 home-shortcut-compress-pdf = PDF verkleinern
 home-shortcut-convert-images = iPhone-Fotos in JPG
-home-shortcut-compress-video = Video für eine Nachricht
+home-shortcut-compress-video = Video leicht verschicken
 home-shortcut-download-video = Video oder Ton von einem Link speichern
 home-looking-for = Suchen Sie etwas anderes?
 home-browse-all = Alle Werkzeuge ansehen
@@ -368,7 +368,7 @@ palette-title = Befehlspalette
 palette-search-label = Werkzeuge und Aktionen suchen
 palette-tools = Werkzeuge
 palette-go-to = Gehe zu
-palette-empty = Dafür gibt es noch kein Werkzeug und keine Aktion. Probieren Sie „komprimieren“, „umwandeln“ oder „zusammenführen“.
+palette-empty = Dafür gibt es noch kein Werkzeug und keine Aktion. Probieren Sie „komprimieren“, „umwandeln“ oder „herunterladen“.
 palette-hint-move = zum Navigieren
 palette-hint-open = zum Öffnen
 palette-hint-close = zum Schließen
@@ -380,7 +380,7 @@ action-settings-keywords = einstellungen präferenzen sprache design thema ordne
 action-report = Problem melden
 action-report-keywords = problem fehler bug feedback melden
 
-tool-merge-pdf-keywords = kombinieren verbinden zusammenfügen reihenfolge
+tool-merge-pdf-keywords = kombinieren verbinden zusammenfügen zusammenführen reihenfolge
 tool-split-pdf-keywords = extrahieren seiten bereich schneiden trennen
 tool-compress-pdf-keywords = kleiner verkleinern reduzieren e-mail größe komprimieren
 tool-pdf-images-keywords = png jpg exportieren seiten bilder
@@ -434,8 +434,8 @@ dropped-notice-skipped = { $count ->
 dropped-notice-dismiss = Schließen
 ## START-02
 
-welcome-headline = Alltägliche Dateien, direkt auf Ihrem Computer erledigt.
-welcome-intro = PDFs, Bilder und Videos komprimieren, umwandeln und zusammenfügen. Kostenlos, Open Source und für immer Ihres.
+welcome-headline = Ihre alltäglichen Dateien, direkt auf Ihrem Computer bearbeitet.
+welcome-intro = PDFs zusammenfügen, Bilder komprimieren, Videos umwandeln und Medien über einen Link herunterladen. Kostenlos, Open Source und für immer Ihres.
 welcome-promise-private = Ihre Dateien verlassen diesen Computer nie
 welcome-promise-originals = Originale werden nie verändert
 welcome-promise-offline = Funktioniert offline, ohne Konto
@@ -445,7 +445,7 @@ welcome-animation-alt = Das Socle-Zeichen: Der Block fällt und der rosa Eckstei
 language-trigger = Sprache: { $language }
 language-menu = Sprache
 settings-language-title = Sprache
-settings-language-description = Wird anhand Ihres Systems erkannt.
+settings-language-description = Folgt Ihrem System, solange Sie nichts anderes wählen.
 settings-theme-title = Darstellung
 settings-theme-description = Folgt Ihrem System, solange Sie nichts anderes wählen.
 theme-system = System
@@ -454,12 +454,12 @@ theme-dark = Dunkel
 theme-menu = Darstellung
 theme-trigger = Darstellung: { $theme }
 about-version = Version { $version }
-about-download-support = Download-Support: Version { $version }
+about-download-support = Download-Komponente: Version { $version }
 about-licence = Freie Open-Source-Software unter der GPL-3.0. Entwickelt von Socle.
 about-third-party-licences = Lizenzen von Drittanbietern
 about-source-code = Quellcode
 about-problem-title = Funktioniert etwas nicht?
-about-problem-description = Ihre Meldung wird zu einem Ticket auf GitHub, damit das Problem in einer nächsten Version behoben werden kann. Es öffnet sich in Ihrem Browser, mit der App-Version und Ihrem System bereits eingetragen. Dateinamen und Inhalte werden nie übermittelt, und nichts wird gesendet, bevor Sie es abschicken.
+about-problem-description = Ihre Meldung wird zu einem Ticket auf GitHub, damit das Problem in einer künftigen Version behoben werden kann. Es öffnet sich in Ihrem Browser, mit der App-Version und Ihrem System bereits eingetragen. Dateinamen und Inhalte werden nie übermittelt, und nichts wird gesendet, bevor Sie es abschicken.
 about-report = Problem melden
 report-email-prompt = Kein GitHub-Konto?
 report-email-link = Per E-Mail senden
@@ -468,13 +468,13 @@ report-email-body =
     Version: { $version }
     System: { $system }
 
-    Was ist passiert:
+    Was passiert ist:
 report-email-body-error =
     Version: { $version }
     System: { $system }
     Fehlercode: { $error }
 
-    Was ist passiert:
+    Was passiert ist:
 
 about-open-logs = Protokollordner öffnen
 about-copy-diagnostic-info = Diagnoseinfos kopieren
@@ -506,7 +506,7 @@ storage-nothing-to-free = Nichts mehr freizugeben. Ihre Dateien und Ergebnisse w
 storage-components-name = Heruntergeladene Komponenten
 storage-components-description = Zusätzliche Teile, die manche Werkzeuge später nachgeladen haben. Werden nur bei Bedarf erneut heruntergeladen.
 storage-temporary-name = Temporäre Dateien
-storage-temporary-description = Bleiben von abgebrochenen Aufträgen übrig. Werden auch bei jedem Start bereinigt.
+storage-temporary-description = Bleiben von abgebrochenen Aufträgen übrig. Werden auch bei jedem Start der App gelöscht.
 storage-logs-name = Technische Protokolle
 storage-logs-description = Nützlich, wenn Sie ein Problem melden.
 storage-job-history-name = Auftragsverlauf
@@ -547,7 +547,7 @@ queue-empty-title = Nichts in Arbeit
 queue-empty-description = Aufträge, die Sie starten, erscheinen hier.
 queue-tool-format = { $tool } nach { $format }
 queue-and-more = { $count ->
-    [one] und 1 weiterer
+    [one] und 1 weitere
    *[other] und { $count } weitere
   }
 queue-files-skipped = { $skipped } von { $total } übersprungen
@@ -586,9 +586,9 @@ queue-time-left = { $count ->
     [one] noch etwa 1 Minute
    *[other] noch etwa { $count } Minuten
   }
-queue-progress = { $percent }%
+queue-progress = { $percent } %
 queue-progress-label = Fortschritt: { $tool }
-queue-size-gain = −{ $percent }%
+queue-size-gain = −{ $percent } %
 error-file-unreadable = Socle Tools konnte { $name } nicht lesen. Prüfen Sie, ob sich die Datei noch öffnen lässt, und versuchen Sie es erneut.
 error-path-not-local = { $name } verweist auf ein Gerät, nicht auf eine Datei in einem Ordner. Wählen Sie eine Datei aus einem Ordner und versuchen Sie es erneut.
 error-file-not-regular = { $name } ist keine Datei, mit der Socle Tools arbeiten kann. Wählen Sie eine Datei statt eines Ordners oder Geräts.
@@ -611,7 +611,7 @@ error-tool-missing = Ein Teil der App fehlt. Installieren Sie Socle Tools neu un
 error-job-failed = Der Auftrag wurde vor dem Ende angehalten. Versuchen Sie es erneut.
 error-nothing-to-retry = Diese Dateien müssen nicht mehr erneut versucht werden. Starten Sie bei Bedarf einen neuen Auftrag.
 error-operation-panicked = Das Werkzeug wurde bei der Arbeit an der Datei unerwartet beendet. Die Datei wurde nicht verändert. Versuchen Sie es erneut und melden Sie das Problem, falls es weiter auftritt.
-error-cancelled = Die Arbeit wurde abgebrochen, bevor sie fertig war.
+error-cancelled = Der Auftrag wurde abgebrochen, bevor er fertig war.
 error-unknown = Etwas ist schiefgelaufen. Versuchen Sie es erneut und melden Sie das Problem, falls es weiter auftritt.
 
 ## START-05
@@ -648,7 +648,7 @@ update-title = Socle Tools { $version } ist verfügbar
 update-size = { $size }
 update-action = Aktualisieren
 update-later = Später
-update-downloading = Update wird heruntergeladen… { $progress }%
+update-downloading = Update wird heruntergeladen… { $progress } %
 update-downloading-label = Update wird heruntergeladen
 update-ready = Das Update ist bereit.
 update-restart = Neu starten und aktualisieren
@@ -669,8 +669,8 @@ error-update-signature-invalid = Dieses Update hat die Sicherheitsprüfung nicht
 
 quit-title = Socle Tools beenden?
 quit-body = { $count ->
-    [one] { $count } Auftrag läuft noch oder wartet. Beim Beenden wird er angehalten; bereits fertige Dateien bleiben erhalten.
-   *[other] { $count } Aufträge laufen noch oder warten. Beim Beenden werden sie angehalten; bereits fertige Dateien bleiben erhalten.
+    [one] { $count } Auftrag läuft noch oder wartet. Beim Beenden wird er abgebrochen; bereits fertige Dateien bleiben erhalten.
+   *[other] { $count } Aufträge laufen noch oder warten. Beim Beenden werden sie abgebrochen; bereits fertige Dateien bleiben erhalten.
   }
 quit-keep-working = Weiterarbeiten
 quit-anyway = Trotzdem beenden

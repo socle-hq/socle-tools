@@ -80,7 +80,7 @@ describe("FND-08 criterion 3: an engine error code is shown with its Fluent mess
     const en = createTranslator('en')
 
     expect(fr.t(errorMessageKey(error.code), errorArgs(error, 'report.pdf'))).toBe(
-      "report.pdf n'est pas un fichier que Socle Tools peut traiter. Choisissez un fichier plutôt qu'un dossier ou un périphérique.",
+      'report.pdf n’est pas un fichier que Socle Tools peut traiter. Choisissez un fichier plutôt qu’un dossier ou un périphérique.',
     )
     expect(en.t(errorMessageKey(error.code), errorArgs(error, 'report.pdf'))).toBe(
       'report.pdf is not a file Socle Tools can work on. Choose a file rather than a folder or a device.',
@@ -89,7 +89,7 @@ describe("FND-08 criterion 3: an engine error code is shown with its Fluent mess
 
   it('shows the general message, in French, for a code it does not know', () => {
     expect(createTranslator('fr').t(errorMessageKey('no-such-code'))).toBe(
-      "Un problème est survenu. Réessayez, et signalez-le s'il persiste.",
+      'Un problème est survenu. Réessayez, et signalez-le s’il persiste.',
     )
   })
 })

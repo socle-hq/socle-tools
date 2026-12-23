@@ -6,20 +6,20 @@ Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian 
 
 ### Ditingkatkan
 
-- Nama atau baris yang terpotong tampil utuh saat Anda mengarahkan mouse ke atasnya.
+- Arahkan mouse ke nama atau baris yang terpotong untuk membacanya secara utuh.
 
 ## 0.0.10
 
 ### Ditingkatkan
 
 - Pemasang Windows tampil dalam bahasa Anda.
-- Alat yang membaca video, suara, gambar, dan PDF sudah diperbarui, lengkap dengan perbaikan keamanannya.
+- Komponen yang membaca video, suara, gambar, dan PDF telah diperbarui, dengan perbaikan keamanan.
 
 ## 0.0.9
 
 ### Diperbaiki
 
-- Di Linux, AppImage kembali dapat mengompres PDF, begitu juga alat lain yang sebelumnya ditolak.
+- Di Linux, kompres PDF kembali berfungsi di AppImage, begitu juga alat lain yang sempat tidak berfungsi.
 
 ## 0.0.8
 
@@ -40,7 +40,7 @@ Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian 
 
 ### Diperbaiki
 
-- “Lihat yang baru” membuka halamannya di browser Anda.
+- “Lihat yang baru” membuka halamannya di peramban Anda.
 
 ## 0.0.6
 

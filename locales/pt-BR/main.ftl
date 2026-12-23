@@ -145,7 +145,7 @@ download-smallest = Menor vídeo
 download-sizes-note = Os tamanhos são estimados. Só aparecem as qualidades que este vídeo oferece.
 download-quicktime-note = O QuickTime Player pode não abrir esta qualidade. A maioria dos outros players de vídeo consegue.
 download-reminder-title = Respeite a plataforma e o criador
-download-reminder = Baixe apenas o que você tem o direito de guardar. Exibido uma vez.
+download-reminder = Baixe apenas o que você tem o direito de guardar. Este aviso aparece só uma vez.
 download-component-title = Alguns sites precisam de um pequeno download extra na primeira vez
 download-component-body = Tem cerca de { $size }. Ele é salvo uma vez e reutilizado nos próximos downloads.
 download-component-download = Baixar
@@ -172,7 +172,7 @@ error-link-private = Este vídeo é privado ou não está mais disponível. Veri
 error-js-runtime-needed = Este site precisa de uma pequena parte extra para baixar os vídeos.
 error-download-refused = O site recusou enviar este vídeo por enquanto. Espere um pouco e tente de novo, ou escolha outra qualidade.
 error-component-download-failed = Não foi possível baixar a parte extra. Verifique sua conexão e tente de novo.
-error-component-damaged = A parte extra chegou com defeito e foi apagada. Tente de novo e informe o problema se ele continuar.
+error-component-damaged = A parte extra chegou danificada e foi apagada. Tente de novo e relate o problema se ele continuar.
 quality-4k = 4K
 quality-2k = 2K
 quality-full-hd = Full HD
@@ -204,8 +204,8 @@ remove-file = Remover { $name }
 move-file = Mover { $name }
 move-file-hint = Use as setas para cima e para baixo para mover este arquivo.
 file-moved = { $name } agora está na posição { $position } de { $total }.
-output-folder = Salvo ao lado dos originais, nunca substituídos
-output-folder-in = Salvo em { $folder }, nunca substituído
+output-folder = Salvo ao lado dos originais, sem substituir nada
+output-folder-in = Salvo em { $folder }, sem substituir nada
 job-queued = Aguardando para começar
 job-progress = { $progress }%
 job-cancel = Cancelar
@@ -228,9 +228,9 @@ error-image-format-unsupported = { $name } está em um formato de imagem que est
 error-image-too-large = { $name } tem pixels demais para ser processado com segurança. Escolha uma imagem menor e tente de novo.
 error-image-unreadable = O Socle Tools não conseguiu ler { $name }. Verifique se a imagem ainda abre e tente de novo.
 error-image-invalid-options = Algumas configurações desta imagem não são válidas. Altere-as e tente de novo.
-error-image-encode-failed = A nova imagem não pôde ser preparada. Tente de novo e informe o problema se ele continuar.
+error-image-encode-failed = A nova imagem não pôde ser preparada. Tente de novo e relate o problema se ele continuar.
 error-image-write-failed = A nova imagem não pôde ser salva. Verifique se é possível gravar na pasta e tente de novo.
-error-image-resize-failed = Não foi possível redimensionar { $name }. Tente de novo e informe o problema se ele continuar.
+error-image-resize-failed = Não foi possível redimensionar { $name }. Tente de novo e relate o problema se ele continuar.
 
 format-pdf = PDF
 format-jpg = JPG
@@ -248,7 +248,7 @@ quality-webp-lossless = O WEBP é sem perda nesta versão, então a qualidade n�
 background = Fundo
 background-hint = As áreas transparentes usam esta cor.
 keep-metadata = Manter metadados
-keep-metadata-hint = Desligado mantém a data da foto e remove a posição GPS. Ligado mantém todos os detalhes que a imagem guarda, incluindo o GPS.
+keep-metadata-hint = Desativado, a data da foto é mantida e a posição GPS é removida. Ativado, todos os detalhes da imagem são mantidos, inclusive o GPS.
 convert-cta = { $count ->
     [one] Converter { $count } imagem
    *[other] Converter { $count } imagens
@@ -260,9 +260,9 @@ level-light = Leve
 level-recommended = Recomendado
 level-strong = Forte
 images-level-recommended-hint = Bem mais leve, mesmo visual
-images-level-strong-hint = Menor tamanho possível, imagens mais suaves
+images-level-strong-hint = Menor tamanho possível, imagens menos nítidas
 allow-lossy-png = Permitir PNG com perda
-allow-lossy-png-hint = Desligado mantém o PNG sem perda.
+allow-lossy-png-hint = Desativado, o PNG continua sem perda.
 compress-images-cta = { $count ->
     [one] Comprimir { $count } imagem
    *[other] Comprimir { $count } imagens
@@ -271,7 +271,7 @@ compress-images-cta-plain = Comprimir imagens
 
 pdf-level-light-hint = Melhor qualidade, economia menor
 pdf-level-recommended-hint = Bem menor, páginas nítidas
-pdf-level-strong-hint = Menor tamanho possível, imagens mais suaves
+pdf-level-strong-hint = Menor tamanho possível, imagens menos nítidas
 compress-pdf-cta = { $count ->
     [one] Comprimir { $count } PDF
    *[other] Comprimir { $count } PDFs
@@ -329,7 +329,7 @@ pdf-images-cta-plain = Criar imagens
 
 page-size = Tamanho da página
 page-size-a4 = A4
-page-size-letter = Letter
+page-size-letter = Carta
 page-size-fit = Ajustar à imagem
 margins = Margens
 unit-mm = mm
@@ -348,17 +348,17 @@ queue-item-larger-than-original = Um pouco maior que o original — os detalhes 
 ## START-03
 
 home-drop-title = Solte seus arquivos aqui
-home-drop-description = PDF, imagens ou vídeo. Nada sai deste computador.
+home-drop-description = PDFs, imagens, vídeos ou áudio. Nada sai deste computador.
 home-choose-files = Escolher arquivos
 home-or = ou
 home-search-label = O que você quer fazer?
-home-search-placeholder = O que você quer fazer? Tente “comprimir”, “juntar”…
-home-search-no-results = Nenhuma ferramenta para isso ainda. Tente “comprimir”, “converter” ou “juntar”.
+home-search-placeholder = O que você quer fazer? Comprimir, converter, baixar…
+home-search-no-results = Nenhuma ferramenta para isso ainda. Tente “comprimir”, “converter” ou “baixar”.
 home-results-label = Ferramentas correspondentes
 home-common-tasks = Tarefas comuns
 home-shortcut-compress-pdf = Deixar um PDF menor
 home-shortcut-convert-images = Fotos do iPhone para JPG
-home-shortcut-compress-video = Vídeo para uma mensagem
+home-shortcut-compress-video = Um vídeo fácil de enviar
 home-shortcut-download-video = Salvar um vídeo ou um áudio a partir de um link
 home-looking-for = Procurando outra coisa?
 home-browse-all = Ver todas as ferramentas
@@ -369,8 +369,8 @@ palette-title = Paleta de comandos
 palette-search-label = Buscar ferramentas e ações
 palette-tools = Ferramentas
 palette-go-to = Ir para
-palette-empty = Nenhuma ferramenta ou ação para isso ainda. Tente “comprimir”, “converter” ou “juntar”.
-palette-hint-move = para mover
+palette-empty = Nenhuma ferramenta ou ação para isso ainda. Tente “comprimir”, “converter” ou “baixar”.
+palette-hint-move = para navegar
 palette-hint-open = para abrir
 palette-hint-close = para fechar
 
@@ -436,8 +436,8 @@ dropped-notice-dismiss = Fechar
 
 ## START-02
 
-welcome-headline = Arquivos do dia a dia, feitos no seu computador.
-welcome-intro = Comprima, converta e junte PDFs, imagens e vídeos. Gratuito, código aberto e que fica com você.
+welcome-headline = Seus arquivos do dia a dia, processados no seu computador.
+welcome-intro = Junte PDFs, comprima imagens, converta vídeos e baixe mídia de um link. Gratuito, de código aberto e seu para sempre.
 welcome-promise-private = Seus arquivos nunca saem deste computador
 welcome-promise-originals = Os originais nunca são alterados
 welcome-promise-offline = Funciona offline, sem conta
@@ -447,16 +447,16 @@ welcome-animation-alt = A marca Socle: o bloco cai e a pedra angular rosa sobe p
 language-trigger = Idioma: { $language }
 language-menu = Idioma
 settings-language-title = Idioma
-settings-language-description = Detectado pelo seu sistema.
+settings-language-description = Segue o seu sistema, a menos que você escolha outro idioma.
 settings-theme-title = Tema
-settings-theme-description = Segue o seu sistema, a menos que você escolha.
+settings-theme-description = Segue o seu sistema, a menos que você escolha outro tema.
 theme-system = Sistema
 theme-light = Claro
 theme-dark = Escuro
 theme-menu = Tema
 theme-trigger = Tema: { $theme }
 about-version = Versão { $version }
-about-download-support = Suporte a downloads: versão { $version }
+about-download-support = Componente de download: versão { $version }
 about-licence = Software livre e de código aberto sob a licença GPL-3.0. Feito pela Socle.
 about-third-party-licences = Licenças de terceiros
 about-source-code = Código-fonte
@@ -508,7 +508,7 @@ storage-nothing-to-free = Nada mais para liberar. Seus arquivos e resultados nã
 storage-components-name = Componentes baixados
 storage-components-description = Partes extras que algumas ferramentas adicionaram depois. Baixadas de novo só se você precisar.
 storage-temporary-name = Arquivos temporários
-storage-temporary-description = Deixados por tarefas canceladas. Também são limpos a cada início.
+storage-temporary-description = Deixados por tarefas canceladas. Também são apagados sempre que o app inicia.
 storage-logs-name = Registros técnicos
 storage-logs-description = Úteis se você relatar um problema.
 storage-job-history-name = Histórico de tarefas
@@ -565,8 +565,8 @@ queue-rest-files = { $count ->
 queue-cancel = Cancelar
 queue-retry = Tentar de novo
 queue-retry-skipped = { $count ->
-    [one] Tentar de novo 1 arquivo ignorado
-   *[other] Tentar de novo { $count } arquivos ignorados
+    [one] Tentar de novo com 1 arquivo ignorado
+   *[other] Tentar de novo com { $count } arquivos ignorados
   }
 queue-show-in-folder = Mostrar na pasta
 queue-show-folders = Mostrar pastas
@@ -578,7 +578,7 @@ queue-report = Relatar este problema
 queue-details = Detalhes
 queue-error-code = Código: { $code }
 queue-waiting = Aguardando para começar
-queue-working = Trabalhando
+queue-working = Em andamento
 queue-state-queued = Aguardando
 queue-state-done = Concluído
 queue-state-failed = Falhou
@@ -612,9 +612,9 @@ error-download-failed = Não foi possível baixar o vídeo. Verifique o link e t
 error-tool-missing = Uma parte do app está faltando. Reinstale o Socle Tools e tente de novo.
 error-job-failed = A tarefa parou antes de terminar. Tente de novo.
 error-nothing-to-retry = Estes arquivos não precisam mais ser tentados de novo. Inicie uma nova tarefa, se preciso.
-error-operation-panicked = A ferramenta parou de repente enquanto trabalhava no arquivo. O arquivo não foi alterado. Tente de novo e informe o problema se ele continuar.
-error-cancelled = O trabalho foi cancelado antes de terminar.
-error-unknown = Algo deu errado. Tente de novo e informe o problema se ele continuar.
+error-operation-panicked = A ferramenta parou de repente enquanto trabalhava no arquivo. O arquivo não foi alterado. Tente de novo e relate o problema se ele continuar.
+error-cancelled = A tarefa foi cancelada antes de terminar.
+error-unknown = Algo deu errado. Tente de novo e relate o problema se ele continuar.
 
 ## START-05
 
@@ -663,7 +663,7 @@ update-checking = Verificando…
 update-see = Ver
 update-latest = Você tem a versão mais recente.
 update-found = A versão { $version } está disponível.
-error-update-check-failed = Não foi possível verificar a atualização. Verifique sua conexão e tente de novo.
+error-update-check-failed = Não foi possível verificar se há atualizações. Verifique sua conexão e tente de novo.
 error-update-download-failed = Não foi possível baixar a atualização. Verifique sua conexão e tente de novo.
 error-update-signature-invalid = Esta atualização não passou na verificação de segurança e foi recusada. Nada foi instalado.
 

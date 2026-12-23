@@ -145,7 +145,7 @@ download-smallest = Smallest video
 download-sizes-note = Sizes are estimates. Only the qualities this video offers are listed.
 download-quicktime-note = QuickTime Player might not open this quality. Most other video players can.
 download-reminder-title = Respect the platform and the creator
-download-reminder = Download only what you have the right to keep. Shown once.
+download-reminder = Download only what you have the right to keep. This reminder is shown only once.
 download-component-title = Some sites need a small extra download the first time
 download-component-body = It is about { $size }. It is saved once and reused for later downloads.
 download-component-download = Download
@@ -204,8 +204,8 @@ remove-file = Remove { $name }
 move-file = Move { $name }
 move-file-hint = Use the up and down arrow keys to move this file.
 file-moved = { $name } is now at position { $position } of { $total }.
-output-folder = Saved next to the originals, never overwritten
-output-folder-in = Saved in { $folder }, never overwritten
+output-folder = Saved next to the originals, nothing is overwritten
+output-folder-in = Saved in { $folder }, nothing is overwritten
 job-queued = Waiting to start
 job-progress = { $progress }%
 job-cancel = Cancel
@@ -260,7 +260,7 @@ level-light = Light
 level-recommended = Recommended
 level-strong = Strong
 images-level-recommended-hint = Much lighter, same look
-images-level-strong-hint = Smallest size, images softer
+images-level-strong-hint = Smallest size, images less sharp
 allow-lossy-png = Allow lossy PNG
 allow-lossy-png-hint = Off keeps PNG lossless.
 compress-images-cta = { $count ->
@@ -271,7 +271,7 @@ compress-images-cta-plain = Compress images
 
 pdf-level-light-hint = Best quality, smaller saving
 pdf-level-recommended-hint = Much smaller, pages stay sharp
-pdf-level-strong-hint = Smallest size, images softer
+pdf-level-strong-hint = Smallest size, images less sharp
 compress-pdf-cta = { $count ->
     [one] Compress { $count } PDF
    *[other] Compress { $count } PDFs
@@ -348,17 +348,17 @@ queue-item-larger-than-original = Slightly larger than the original — the phot
 ## START-03
 
 home-drop-title = Drop your files here
-home-drop-description = PDF, images or video. Nothing leaves this computer.
+home-drop-description = PDFs, images, videos or audio. Nothing leaves this computer.
 home-choose-files = Choose files
 home-or = or
 home-search-label = What do you want to do?
-home-search-placeholder = What do you want to do? Try “compress”, “merge”…
-home-search-no-results = No tool for that yet. Try “compress”, “convert” or “merge”.
+home-search-placeholder = What do you want to do? Compress, convert, download…
+home-search-no-results = No tool for that yet. Try “compress”, “convert” or “download”.
 home-results-label = Matching tools
 home-common-tasks = Common tasks
 home-shortcut-compress-pdf = Make a PDF smaller
 home-shortcut-convert-images = iPhone photos to JPG
-home-shortcut-compress-video = Video for a message
+home-shortcut-compress-video = A video that’s easy to send
 home-shortcut-download-video = Save a video or a sound from a link
 home-looking-for = Looking for something else?
 home-browse-all = Browse all tools
@@ -369,7 +369,7 @@ palette-title = Command palette
 palette-search-label = Search tools and actions
 palette-tools = Tools
 palette-go-to = Go to
-palette-empty = No tool or action for that yet. Try “compress”, “convert” or “merge”.
+palette-empty = No tool or action for that yet. Try “compress”, “convert” or “download”.
 palette-hint-move = to move
 palette-hint-open = to open
 palette-hint-close = to close
@@ -420,7 +420,10 @@ dropped-kind-audio = { $count ->
    *[other] { $count } audio files
   }
 dropped-summary-formats = { $summary } ({ $formats })
-dropped-for-kind = For the { $kind }
+dropped-for-kind = { $count ->
+    [one] For { $kind }
+   *[other] For the { $kind }
+  }
 dropped-unsupported = These files are not supported yet: { $names }. Socle Tools opens PDFs, images, video and audio.
 dropped-unreadable = Socle Tools could not open { $names }. Drop files rather than folders, and check that each file still opens.
 dropped-notice-added = { $count ->
@@ -437,7 +440,7 @@ dropped-notice-dismiss = Close
 ## START-02
 
 welcome-headline = Everyday files, done on your computer.
-welcome-intro = Compress, convert and merge PDFs, images and videos. Free, open source, and yours to keep.
+welcome-intro = Merge PDFs, compress images, convert videos and download media from a link. Free, open source, and yours to keep.
 welcome-promise-private = Your files never leave this computer
 welcome-promise-originals = Originals are never changed
 welcome-promise-offline = Works offline, no account
@@ -447,7 +450,7 @@ welcome-animation-alt = The Socle mark: the block falls and the pink cornerstone
 language-trigger = Language: { $language }
 language-menu = Language
 settings-language-title = Language
-settings-language-description = Detected from your system.
+settings-language-description = Follows your system unless you choose.
 settings-theme-title = Theme
 settings-theme-description = Follows your system unless you choose.
 theme-system = System
@@ -456,12 +459,12 @@ theme-dark = Dark
 theme-menu = Theme
 theme-trigger = Theme: { $theme }
 about-version = Version { $version }
-about-download-support = Download support: version { $version }
+about-download-support = Download component: version { $version }
 about-licence = Free and open source software under the GPL-3.0. Made by Socle.
 about-third-party-licences = Third-party licences
 about-source-code = Source code
 about-problem-title = Something not working?
-about-problem-description = Your report becomes a ticket on GitHub, so it can be fixed in a next version. It opens in your browser with the app version and your system already filled in. File names and contents are never included, and nothing is sent until you submit it.
+about-problem-description = Your report becomes a ticket on GitHub, so it can be fixed in a future version. It opens in your browser with the app version and your system already filled in. File names and contents are never included, and nothing is sent until you submit it.
 about-report = Report a problem
 report-email-prompt = No GitHub account?
 report-email-link = Send by email
@@ -508,7 +511,7 @@ storage-nothing-to-free = Nothing left to free. Your files and results were not 
 storage-components-name = Downloaded components
 storage-components-description = Extra parts some tools added later. Downloaded again only if you need them.
 storage-temporary-name = Temporary files
-storage-temporary-description = Left by jobs that were cancelled. Also cleaned at every start.
+storage-temporary-description = Left by jobs that were cancelled. Also deleted each time the app starts.
 storage-logs-name = Technical logs
 storage-logs-description = Useful if you report a problem.
 storage-job-history-name = Job history
@@ -613,7 +616,7 @@ error-tool-missing = A part of the app is missing. Reinstall Socle Tools, then t
 error-job-failed = The job stopped before finishing. Try again.
 error-nothing-to-retry = These files no longer need to be tried again. Start a new job if needed.
 error-operation-panicked = The tool stopped unexpectedly while working on the file. The file was not changed. Try again, and report the problem if it keeps happening.
-error-cancelled = The work was cancelled before it finished.
+error-cancelled = The job was cancelled before it finished.
 error-unknown = Something went wrong. Try again, and report the problem if it keeps happening.
 
 ## START-05
@@ -663,7 +666,7 @@ update-checking = Checking…
 update-see = See
 update-latest = You have the latest version.
 update-found = Version { $version } is available.
-error-update-check-failed = The update could not be checked. Check your connection, then try again.
+error-update-check-failed = Could not check for updates. Check your connection, then try again.
 error-update-download-failed = The update could not be downloaded. Check your connection, then try again.
 error-update-signature-invalid = This update did not pass its security check and was refused. Nothing was installed.
 

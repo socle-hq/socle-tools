@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { TOOLS } from './catalog'
 import { createTranslator } from './i18n/messages'
+import { LOCALE_CODES } from './i18n/locales'
 import { ACTIONS, searchActions, searchTools } from './search'
 
 const english = createTranslator('en')
@@ -13,6 +14,29 @@ describe('START-03 criterion 2: the matcher understands everyday words in every 
   it('ignores case and accents', () => {
     expect(toolIds('VIDEO')).toEqual(toolIds('vidéo'))
     expect(toolIds('vidéo')).toEqual(toolIds('video'))
+  })
+
+  it('accepts a straight or a curly apostrophe', () => {
+    const { t } = createTranslator('fr')
+    expect(searchTools("l'audio", t)).toEqual(searchTools('l’audio', t))
+    expect(searchTools("l'audio", t)[0]?.tool.id).toBe('extract-audio')
+  })
+
+  it('finds a tool for each word the Home field and the empty results suggest, in every language', () => {
+    for (const locale of LOCALE_CODES) {
+      const { t } = createTranslator(locale)
+      const placeholderWords = (t('home-search-placeholder').split('?')[1] ?? '').split(',')
+      const quotedWords = ['home-search-no-results', 'palette-empty'].flatMap((key) =>
+        [...t(key).matchAll(/[“„«]([^”“»]+)[”“»]/g)].map((match) => match[1] ?? ''),
+      )
+      expect(placeholderWords.length, locale).toBeGreaterThan(1)
+      expect(quotedWords, locale).toHaveLength(6)
+      for (const word of [...placeholderWords, ...quotedWords]) {
+        const query = word.replace('…', '').trim()
+        expect(query, locale).not.toBe('')
+        expect(searchTools(query, t).length, `${locale}: ${query}`).toBeGreaterThan(0)
+      }
+    }
   })
 
   it('needs every word to match', () => {

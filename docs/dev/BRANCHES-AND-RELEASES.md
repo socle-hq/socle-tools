@@ -7,12 +7,14 @@ How work reaches `main`, how a version is prepared and published, and when the c
 - **`main` holds what is ready to ship.** It always builds and passes CI. Work that is not ready stays on its branch.
 - **A version is a tag** (`v0.1.0`). Pushing it builds and publishes the release (`release.yml`).
 - **A release branch is a line of versions**, named with two numbers: `release/0.1` carries `v0.1.0`, then the fixes `v0.1.1`, `v0.1.2`. It is created when a version is prepared, never for a single patch.
+- **A release branch is never the source of a pull request.** GitHub deletes the source branch of a merged pull request, and the ruleset does not stop it (seen with `release/0.0`, twice). To bring a release branch back into `main`, open the pull request from a copy, `chore/back-<version>`: the copy is deleted, the release branch stays.
 
 | Branch | Role | Lives |
 | --- | --- | --- |
 | `main` | Finished work, ready to ship | Always |
 | `feat/…`, `fix/…`, `docs/…`, `chore/…`, `refactor/…` | One story or fix, merged into `main` by a squashed pull request | Days |
 | `release/x.y` | Prepare version `x.y.0`, then its fixes `x.y.1`… | While the version is maintained |
+| `chore/back-<version>` | Copy of `release/x.y` that brings a published version back into `main` | Hours |
 
 ## The changelog is written as the work is done
 
@@ -51,15 +53,15 @@ Meanwhile `main` goes on with the next version; nothing waits.
 ### 3. Publish
 
 1. Tag the head of `release/0.1` with `v0.1.0` and push the tag. `release.yml` stops at once if the tag differs from the version or `CHANGELOG.md` has no `## 0.1.0`; otherwise it builds, publishes the release page (it opens with that section), the update file the installed apps check, and rebuilds the website.
-2. Pull request from `release/0.1` into `main`, merged with a merge commit (not squashed), so `main` gets the fixes, the version and the reviewed changelog.
+2. Create `chore/back-0.1.0` from `release/0.1` and open its pull request into `main`, merged with a merge commit (not squashed), so `main` gets the fixes, the version and the reviewed changelog.
 
 ### 4. Fix a published version
 
 1. Pull request into `release/0.1` with the fix and a `## 0.1.1` section.
 2. Set the version to `0.1.1`, tag `v0.1.1`, push the tag.
-3. Pull request from `release/0.1` into `main` to bring the fix back.
+3. Create `chore/back-0.1.1` from `release/0.1` and open its pull request into `main`, merged with a merge commit, to bring the fix back.
 
-A fix for an old line with no release branch yet: create `release/0.1` from the tag `v0.1.0` first.
+If the release branch of an old line is missing, create `release/0.1` from its latest tag first.
 
 ## Summary
 
@@ -69,7 +71,7 @@ A fix for an old line with no release branch yet: create `release/0.1` from the 
 | Prepare the version | `release/x.y` from `main` | `## Unreleased` reviewed, renamed `## x.y.0`, translated |
 | Bug before publishing | Pull request → `release/x.y` | Line added to `## x.y.0` |
 | Publish | Tag `vx.y.0` on `release/x.y` | Nothing: the release page uses the section |
-| After publishing | `release/x.y` → `main` (merge commit) | `main` gets the reviewed section |
+| After publishing | `chore/back-x.y.0`, copy of `release/x.y` → `main` (merge commit) | `main` gets the reviewed section |
 | Urgent fix | Pull request → `release/x.y`, tag `vx.y.1` | New `## x.y.1` section |
 
 ## Technical releases

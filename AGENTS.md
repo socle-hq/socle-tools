@@ -73,6 +73,7 @@ Read this before any work on Socle Tools: code, interface, documentation or desi
 - Sidecars are started only through the runner and its guard (`docs/dev/ARCHITECTURE.md` §6.1).
 - CPU-heavy work never runs on the async runtime: use `rayon` or `spawn_blocking`. Long loops check cancellation.
 - No visible text and no colour in code: Fluent keys and design tokens only (`docs/dev/DEVELOPMENT.md` §4).
+- Before writing, changing or reviewing any visible text, in English too, read `.agents/skills/translate/SKILL.md` and follow it. The same file is used in `socle-website`: a change to it goes to both.
 - Logs never contain file contents; secrets are never committed.
 - `.env` files are never opened, read, searched, copied or printed, by any tool or command; `.claude/settings.json` and `opencode.json` deny it.
 - No `unsafe` without a comment explaining why.
@@ -99,6 +100,8 @@ Search with ripgrep and read only the lines you need. graphify is optional: when
 ## Pull requests
 
 Short and written for a person: what changed and why, how it was checked, screenshots for interface changes. Plain words, no marketing tone, no headings for three lines, no empty checklists. Title, branch and the rest of the workflow: `docs/dev/DEVELOPMENT.md` §5.
+
+Never open a pull request from a `release/x.y` branch: GitHub deletes it at the merge. Bring it back into `main` from a copy, `chore/back-<version>` (`docs/dev/BRANCHES-AND-RELEASES.md`).
 
 No "Generated with" footer in pull request descriptions. Commits keep the `Co-Authored-By` line of the assistant that wrote them.
 
