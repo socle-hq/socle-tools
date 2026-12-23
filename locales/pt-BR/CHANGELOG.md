@@ -2,6 +2,16 @@
 
 Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e mesmas partes.
 
+## 0.0.12
+
+### Melhorado
+
+- Os textos do app estão mais claros nos seis idiomas.
+
+### Corrigido
+
+- Em francês e em alemão, a dica do campo de busca do Início não aparece mais cortada.
+
 ## 0.0.11
 
 ### Melhorado
