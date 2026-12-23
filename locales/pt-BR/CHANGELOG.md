@@ -2,6 +2,12 @@
 
 Tradução do `CHANGELOG.md` na raiz, que é a referência: mesmas versões e mesmas partes.
 
+## 0.0.11
+
+### Melhorado
+
+- Um nome ou uma linha cortados aparecem por inteiro quando você passa o mouse sobre eles.
+
 ## 0.0.10
 
 ### Melhorado

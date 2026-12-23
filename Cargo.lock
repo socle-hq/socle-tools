@@ -4614,7 +4614,7 @@ dependencies = [
 
 [[package]]
 name = "socle-engine"
-version = "0.0.10"
+version = "0.0.11"
 dependencies = [
  "base64 0.23.1",
  "fast_image_resize",
@@ -4644,11 +4644,11 @@ dependencies = [
 
 [[package]]
 name = "socle-mcp"
-version = "0.0.10"
+version = "0.0.11"
 
 [[package]]
 name = "socle-net"
-version = "0.0.10"
+version = "0.0.11"
 dependencies = [
  "flate2",
  "minisign",
@@ -4671,7 +4671,7 @@ dependencies = [
 
 [[package]]
 name = "socle-sidecar"
-version = "0.0.10"
+version = "0.0.11"
 dependencies = [
  "process-wrap",
  "serde",
@@ -4686,7 +4686,7 @@ dependencies = [
 
 [[package]]
 name = "socle-store"
-version = "0.0.10"
+version = "0.0.11"
 dependencies = [
  "rusqlite",
  "serde",
@@ -4700,7 +4700,7 @@ dependencies = [
 
 [[package]]
 name = "socle-tools"
-version = "0.0.10"
+version = "0.0.11"
 dependencies = [
  "anyhow",
  "fluent-bundle",
