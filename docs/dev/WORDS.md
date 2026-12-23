@@ -2,6 +2,8 @@
 
 The word list the `write-content` and `translate-content` skills ask for. It is for Socle only; the skills themselves fit any project. The same file is used in socle-website and socle-tools: a change to one goes to both.
 
+This list is a guide, not a rule. The website and the app do not have to use the same words, only words from the same family, so that people feel they are in the same place. A clear, natural sentence comes first. Only names people look for on the screen (tools, buttons, menus) are written exactly as in the app.
+
 Base language: English. Other languages: French, German, Spanish, Portuguese, Indonesian.
 Never translated: Socle, Socle Tools, file names, formats.
 
@@ -13,7 +15,7 @@ Never translated: Socle, Socle Tools, file names, formats.
 | Portuguese | você | Brazil | Fila | Ferramentas | Configurações | Leve, Recomendado, Forte |
 | Indonesian | Anda | standard | Antrean | Alat | Pengaturan | Ringan, Disarankan, Kuat |
 
-- Any other word: the app is the reference, `locales/<lang>/main.ftl` in socle-tools. If the app's word is wrong, tell the maintainer: it changes in the app first.
+- For any other word, see how the app says it, in `locales/<lang>/main.ftl` in socle-tools, and stay close to it. If a name in the app is wrong, tell the maintainer: it changes in the app first.
 - English: "open source", never with a hyphen.
 - Decimals take a comma in all five other languages: "1,5".
 - French: "menu Apple", never "menu Pomme".
@@ -41,7 +43,7 @@ Never translated: Socle, Socle Tools, file names, formats.
 | Lancez la ligne, puis ouvrez-la | Opens the line or the app? | Exécutez la ligne, puis rouvrez l'app |
 | sin subidas | Also means "without increases" | sin subir archivos |
 | vier Verknüpfungen | Desktop icons, not quick access | vier Schnellzugriffe |
-| While a job runs, open another tool: the Queue keeps track of them all | "The Queue" was never mentioned before, and "them all" follows one job | …: a queue shows how each job is going |
+| While a job runs, open another tool: the Queue keeps track of them all | "The Queue" was never mentioned or shown, and "them all" follows one job | You don't have to wait for a job to finish before you use another tool |
 | Choose the tool, then the level | Neither was mentioned before | Choose a tool, then a level |
 | Windows and macOS ask you to confirm | macOS does not ask: it says the app is damaged | Windows and macOS show a warning |
 | If you see Apple M1, M2 or later | Leaves out Apple chips with another name | If the chip's name starts with Apple, like Apple M1 |
