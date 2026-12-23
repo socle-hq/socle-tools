@@ -22,7 +22,7 @@
 
 ### Verbessert
 
-- Das Windows-Installationsprogramm erscheint in Ihrer Sprache.
+- Das Windows-Installationsprogramm ist in sechs Sprachen verfügbar.
 - Die Komponenten, die Videos, Töne, Bilder und PDFs lesen, wurden aktualisiert und enthalten Sicherheitskorrekturen.
 
 ## 0.0.9
@@ -41,12 +41,11 @@
 
 ### Neu
 
-- Die Socle-Website zeigt die Neuigkeiten jeder Version, in Ihrer Sprache.
+- Die Socle-Website zeigt die Neuigkeiten jeder Version, in mehreren Sprachen.
 
 ### Verbessert
 
 - Die Download-Schaltflächen auf der Website liefern direkt die Datei.
-- Testversion: In der App ändert sich nichts.
 
 ### Behoben
 
@@ -56,7 +55,7 @@
 
 ### Neu
 
-- „Neuigkeiten ansehen“ in Einstellungen > Über und im Update-Fenster öffnet die Neuigkeiten jeder Version.
+- Lesen Sie mit „Neuigkeiten ansehen“, was sich in jeder Version ändert: in Einstellungen > Über oder im Update-Fenster.
 
 ## 0.0.5
 

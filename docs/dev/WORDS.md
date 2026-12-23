@@ -15,6 +15,10 @@ Never translated: Socle, Socle Tools, file names, formats.
 
 - Any other word: the app is the reference, `locales/<lang>/main.ftl` in socle-tools. If the app's word is wrong, tell the maintainer: it changes in the app first.
 - English: "open source", never with a hyphen.
+- Decimals take a comma in all five other languages: "1,5".
+- French: "menu Apple", never "menu Pomme".
+- German: "Herunterladen" for downloading, never "Laden" alone.
+- Spanish: the simple past, "se guardó", never "se ha guardado".
 
 ## Where the texts are
 
@@ -29,6 +33,9 @@ Never translated: Socle, Socle Tools, file names, formats.
 | The website's server | "The" makes it one known site | A website's server |
 | Most websites send your files to their servers | Not true: most websites do not | Most online tools send your files to their servers |
 | Nothing goes over the internet | Not true: updates and video links do | Your file never leaves your computer |
+| Works offline, no account | Not true for downloads | No account. Works offline, except for downloads |
+| In your language | Not true when yours is missing | In six languages |
+| Not signed yet | Technical word | Doesn't have an Apple or Microsoft certificate yet |
 | A whole folder at once | Not true: the app takes files, not folders | Several photos at a time |
 | Un projet Socle | "Socle" is a common word: "a base project" | Un projet de Socle |
 | Lancez la ligne, puis ouvrez-la | Opens the line or the app? | Exécutez la ligne, puis rouvrez l'app |

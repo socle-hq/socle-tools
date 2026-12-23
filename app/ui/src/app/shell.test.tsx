@@ -57,7 +57,7 @@ describe('criterion 1: the shell matches the prototype', () => {
       ['/settings', 'Settings'],
       ['/settings/storage', 'Storage'],
       ['/settings/about', 'Something not working?'],
-      ['/welcome', 'Everyday files, done on your computer.'],
+      ['/welcome', 'Your everyday files, handled on your computer.'],
     ]
 
     for (const [path, title] of screens) {
@@ -125,6 +125,16 @@ describe('START-16 criterion 1: the sidebar toggle tooltip shows the shortcut as
     fireEvent.focus(screen.getByRole('button', { name: 'Collapse sidebar' }))
     const tooltip = await screen.findByRole('tooltip')
     expect([...tooltip.querySelectorAll('kbd')].map((kbd) => kbd.textContent)).toEqual(['Ctrl', 'B'])
+  })
+
+  it('shows the German name of the control key in German', async () => {
+    Object.defineProperty(window.navigator, 'platform', { configurable: true, value: 'Win32' })
+    resetStores({ language: 'de' })
+    renderApp('/')
+
+    fireEvent.focus(await screen.findByRole('button', { name: 'Seitenleiste einklappen' }))
+    const tooltip = await screen.findByRole('tooltip')
+    expect([...tooltip.querySelectorAll('kbd')].map((kbd) => kbd.textContent)).toEqual(['Strg', 'B'])
   })
 
   it('shows the command key and B in separate boxes on a Mac', async () => {

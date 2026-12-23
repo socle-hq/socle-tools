@@ -145,7 +145,7 @@ function ActionShortcut({ id }: { id: ActionId }) {
   if (id === 'queue') {
     return (
       <span className="flex shrink-0 items-center gap-0.5">
-        <Kbd>{shortcutModifier()}</Kbd>
+        <Kbd>{shortcutModifier(t)}</Kbd>
         <Kbd>{t('shortcut-key-queue')}</Kbd>
       </span>
     )
@@ -153,7 +153,7 @@ function ActionShortcut({ id }: { id: ActionId }) {
   if (id === 'settings') {
     return (
       <span className="flex shrink-0 items-center gap-0.5">
-        <Kbd>{shortcutModifier()}</Kbd>
+        <Kbd>{shortcutModifier(t)}</Kbd>
         <Kbd>{t('shortcut-key-settings')}</Kbd>
       </span>
     )

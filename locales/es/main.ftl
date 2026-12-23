@@ -6,7 +6,7 @@ nav-home = Inicio
 nav-queue = Cola
 nav-tools = Herramientas
 nav-settings = Ajustes
-nav-main = Principal
+nav-main = Navegación principal
 nav-queue-running = { $count ->
     [one] { $count } tarea en curso
    *[other] { $count } tareas en curso
@@ -22,6 +22,7 @@ palette-key-escape = Esc
 palette-key-up = ↑
 palette-key-down = ↓
 palette-key-enter = ↵
+shortcut-key-control = Ctrl
 shortcut-key-queue = J
 shortcut-key-settings = ,
 shortcut-key-search = K
@@ -170,9 +171,9 @@ download-action-idle = Descargar
 error-link-unsupported = No se puede descargar este enlace. Copia la dirección de la página del video y vuelve a intentarlo.
 error-link-private = Este video es privado o ya no está disponible. Comprueba que se abre en tu navegador.
 error-js-runtime-needed = Este sitio necesita una pequeña parte extra para descargar sus videos.
-error-download-refused = El sitio ha rechazado enviar este video por ahora. Espera un poco y vuelve a intentarlo, o elige otra calidad.
+error-download-refused = El sitio rechazó enviar este video por ahora. Espera un poco y vuelve a intentarlo, o elige otra calidad.
 error-component-download-failed = No se pudo descargar la parte extra. Comprueba tu conexión y vuelve a intentarlo.
-error-component-damaged = La parte extra llegó dañada y se ha borrado. Vuelve a intentarlo, e informa del problema si sigue pasando.
+error-component-damaged = La parte extra llegó dañada y se borró. Vuelve a intentarlo, e informa del problema si sigue pasando.
 quality-4k = 4K
 quality-2k = 2K
 quality-full-hd = Full HD
@@ -206,7 +207,7 @@ move-file-hint = Usa las flechas arriba y abajo para mover este archivo.
 file-moved = { $name } está ahora en la posición { $position } de { $total }.
 output-folder = Se guarda junto a los originales, sin sobrescribir nada
 output-folder-in = Se guarda en { $folder }, sin sobrescribir nada
-job-queued = En espera de empezar
+job-queued = En espera
 job-progress = { $progress }%
 job-cancel = Cancelar
 job-done = { $count ->
@@ -214,17 +215,17 @@ job-done = { $count ->
    *[other] Hecho. { $count } archivos guardados
   }
 job-status-dismiss = Cerrar
-job-cancelled = Cancelado. No se ha escrito nada.
-job-failed-title = Esta tarea se ha detenido
+job-cancelled = Cancelado. Los archivos ya terminados se conservan.
+job-failed-title = Esta tarea se detuvo
 job-announce-progress = { $tool }: { $progress }%
 job-announce-done = { $tool }: { $count ->
     [one] hecho, 1 archivo guardado
    *[other] hecho, { $count } archivos guardados
   }
 job-announce-failed = { $tool }: detenido
-error-not-smaller = { $name } ya está lo más pequeño posible, así que se ha conservado el original.
+error-not-smaller = { $name } ya está lo más pequeño posible, así que se conservó el original.
 file-unsupported-yet = Todavía no es compatible. Este formato llegará en una versión posterior.
-error-image-format-unsupported = { $name } está en un formato de imagen que esta herramienta todavía no puede procesar. Llegará en una versión posterior.
+error-image-format-unsupported = { $name } está en un formato de imagen que esta herramienta todavía no puede procesar. Este formato llegará en una versión posterior.
 error-image-too-large = { $name } tiene demasiados píxeles para procesarse con seguridad. Elige una imagen más pequeña y vuelve a intentarlo.
 error-image-unreadable = Socle Tools no pudo leer { $name }. Comprueba que la imagen todavía se abre y vuelve a intentarlo.
 error-image-invalid-options = Algunos ajustes de esta imagen no son válidos. Cámbialos y vuelve a intentarlo.
@@ -262,7 +263,7 @@ level-strong = Fuerte
 images-level-recommended-hint = Mucho más ligero, mismo aspecto
 images-level-strong-hint = Tamaño mínimo, imágenes menos nítidas
 allow-lossy-png = Permitir PNG con pérdida
-allow-lossy-png-hint = Desactivado, el PNG se mantiene sin pérdida.
+allow-lossy-png-hint = Activado, los PNG pesan mucho menos, pero pierden algunos colores.
 compress-images-cta = { $count ->
     [one] Comprimir { $count } imagen
    *[other] Comprimir { $count } imágenes
@@ -343,12 +344,12 @@ images-pdf-cta-plain = Crear PDF
 ## IMG-02
 
 queue-item-kept-original = Original conservado: ya estaba lo más pequeño posible.
-queue-item-larger-than-original = Un poco más pesado que el original: se han quitado los datos de la foto.
+queue-item-larger-than-original = Un poco más pesado que el original, pero sin los datos de la foto.
 
 ## START-03
 
 home-drop-title = Suelta tus archivos aquí
-home-drop-description = PDF, imágenes, videos o audio. Nada sale de este equipo.
+home-drop-description = PDF, imágenes, videos o audio. Tus archivos nunca salen de este equipo.
 home-choose-files = Elegir archivos
 home-or = o
 home-search-label = ¿Qué quieres hacer?
@@ -424,10 +425,10 @@ dropped-for-kind = Para { $kind }
 dropped-unsupported = Estos archivos todavía no son compatibles: { $names }. Socle Tools abre PDF, imágenes, video y audio.
 dropped-unreadable = Socle Tools no pudo abrir { $names }. Suelta archivos en lugar de carpetas y comprueba que cada archivo todavía se abre.
 dropped-notice-added = { $count ->
-    [one] 1 archivo añadido a { $tool }
-   *[other] { $count } archivos añadidos a { $tool }
+    [one] 1 archivo añadido a “{ $tool }”
+   *[other] { $count } archivos añadidos a “{ $tool }”
   }
-dropped-notice-none = Ningún archivo añadido a { $tool }
+dropped-notice-none = Ningún archivo añadido a “{ $tool }”
 dropped-notice-skipped = { $count ->
     [one] 1 omitido: { $names }
    *[other] { $count } omitidos: { $names }
@@ -440,16 +441,16 @@ welcome-headline = Tus archivos del día a día, procesados en tu equipo.
 welcome-intro = Une PDF, comprime imágenes, convierte videos y descarga multimedia desde un enlace. Gratis, de código abierto y tuyo para siempre.
 welcome-promise-private = Tus archivos nunca salen de este equipo
 welcome-promise-originals = Los originales nunca se modifican
-welcome-promise-offline = Funciona sin conexión, sin cuenta
+welcome-promise-offline = Sin cuenta. Funciona sin conexión, salvo para las descargas
 welcome-get-started = Empezar
 welcome-drop-hint = o suelta archivos en cualquier parte
 welcome-animation-alt = La marca Socle: el bloque cae y la piedra angular rosa sube para sostenerlo
 language-trigger = Idioma: { $language }
 language-menu = Idioma
 settings-language-title = Idioma
-settings-language-description = Sigue a tu sistema, salvo que elijas otro idioma.
+settings-language-description = Usa el idioma de tu sistema, salvo que elijas otro.
 settings-theme-title = Tema
-settings-theme-description = Sigue a tu sistema, salvo que elijas otra cosa.
+settings-theme-description = Usa el tema de tu sistema, salvo que elijas otro.
 theme-system = Sistema
 theme-light = Claro
 theme-dark = Oscuro
@@ -461,7 +462,7 @@ about-licence = Software libre y de código abierto bajo la licencia GPL-3.0. He
 about-third-party-licences = Licencias de terceros
 about-source-code = Código fuente
 about-problem-title = ¿Algo no funciona?
-about-problem-description = Tu informe se convierte en un ticket en GitHub, para corregirlo en una versión posterior. Se abre en tu navegador con la versión de la aplicación y tu sistema ya rellenados. Nunca se incluyen los nombres ni el contenido de los archivos, y no se envía nada hasta que lo confirmes.
+about-problem-description = Tu informe se convierte en un ticket en GitHub, para que el problema se corrija en una versión posterior. Se abre en tu navegador con la versión de la aplicación y tu sistema ya rellenados. Nunca se incluyen los nombres ni el contenido de los archivos, y no se envía nada hasta que lo confirmes.
 about-report = Informar de un problema
 report-email-prompt = ¿No tienes cuenta de GitHub?
 report-email-link = Enviar por correo
@@ -470,13 +471,13 @@ report-email-body =
     Versión: { $version }
     Sistema: { $system }
 
-    Qué ha pasado:
+    Qué pasó:
 report-email-body-error =
     Versión: { $version }
     Sistema: { $system }
     Código de error: { $error }
 
-    Qué ha pasado:
+    Qué pasó:
 
 about-open-logs = Abrir la carpeta de registros
 about-copy-diagnostic-info = Copiar la información de diagnóstico
@@ -498,15 +499,15 @@ storage-can-be-freed = Se puede liberar
 storage-essential = Esencial
 storage-kept = Conservado
 storage-loading = Midiendo lo que la aplicación guarda en este equipo…
-storage-load-error = No se pudo medir el espacio usado. Tus archivos no se han tocado.
+storage-load-error = No se pudo medir el espacio usado. Tus archivos no se tocaron.
 storage-retry = Reintentar
 storage-clear = Borrar
 storage-clear-category = Borrar { $name }
 storage-clearing = Borrando…
-storage-cleared = Se han liberado { $size }. Tus archivos y resultados no se han tocado.
-storage-nothing-to-free = No queda nada que liberar. Tus archivos y resultados no se han tocado.
+storage-cleared = Se liberaron { $size }. Tus archivos y resultados no se tocaron.
+storage-nothing-to-free = No queda nada que liberar. Tus archivos y resultados no se tocaron.
 storage-components-name = Componentes descargados
-storage-components-description = Piezas extra que algunas herramientas añadieron después. Se vuelven a descargar solo si las necesitas.
+storage-components-description = Partes extra que descargaron algunas herramientas. Se vuelven a descargar solo si las necesitas.
 storage-temporary-name = Archivos temporales
 storage-temporary-description = Dejados por tareas canceladas. También se borran cada vez que se inicia la aplicación.
 storage-logs-name = Registros técnicos
@@ -577,7 +578,7 @@ queue-folder-files = { $count ->
 queue-report = Informar de este problema
 queue-details = Detalles
 queue-error-code = Código: { $code }
-queue-waiting = En espera de empezar
+queue-waiting = En espera
 queue-working = En curso
 queue-state-queued = En espera
 queue-state-done = Hecho
@@ -612,7 +613,7 @@ error-download-failed = No se pudo descargar el video. Comprueba el enlace y vue
 error-tool-missing = Falta una parte de la aplicación. Reinstala Socle Tools y vuelve a intentarlo.
 error-job-failed = La tarea se detuvo antes de terminar. Vuelve a intentarlo.
 error-nothing-to-retry = Estos archivos ya no necesitan volver a intentarse. Inicia una nueva tarea si hace falta.
-error-operation-panicked = La herramienta se detuvo de forma inesperada mientras trabajaba con el archivo. El archivo no se ha modificado. Vuelve a intentarlo, e informa del problema si sigue pasando.
+error-operation-panicked = La herramienta se detuvo de forma inesperada mientras trabajaba con el archivo. El archivo no se modificó. Vuelve a intentarlo, e informa del problema si sigue pasando.
 error-cancelled = La tarea se canceló antes de terminar.
 error-unknown = Algo salió mal. Vuelve a intentarlo, e informa del problema si sigue pasando.
 
@@ -633,14 +634,14 @@ startup-failed-message = Socle Tools no pudo abrir sus ajustes ni sus datos en e
 error-options-invalid = Algunos ajustes de esta herramienta no son válidos. Cámbialos y vuelve a intentarlo.
 error-file-kind-not-accepted = { $name } no es un tipo de archivo con el que esta herramienta pueda trabajar. Elige otro archivo.
 error-unknown-tool = Esta herramienta no está disponible en esta versión de la aplicación. Actualiza Socle Tools y vuelve a intentarlo.
-error-too-many-paths = Se han elegido demasiados archivos a la vez. Elige menos archivos y vuelve a intentarlo.
+error-too-many-paths = Se eligieron demasiados archivos a la vez. Elige menos archivos y vuelve a intentarlo.
 error-classify-failed = Socle Tools no pudo comprobar los archivos elegidos. Vuelve a intentarlo.
 error-clipboard-unreadable = Nada que pegar: el portapapeles no contiene texto. Copia el enlace de la página del video y vuelve a intentarlo.
 error-test-wait-failed = Este archivo de prueba falló a propósito, para comprobar cómo muestra la cola un error.
-error-job-no-files = No se ha elegido ningún archivo. Añade al menos uno y vuelve a intentarlo.
+error-job-no-files = No se eligió ningún archivo. Añade al menos uno y vuelve a intentarlo.
 error-job-unknown = Esta tarea ya no está en la cola.
 error-job-not-finished = Esta tarea sigue en curso. Cancélala primero o espera a que termine.
-error-path-not-allowed = Socle Tools solo puede abrir los archivos que añadiste y los resultados que ha creado. Añade de nuevo el archivo e inténtalo otra vez.
+error-path-not-allowed = Socle Tools solo puede abrir los archivos que añadiste y los resultados que creó. Añade de nuevo el archivo e inténtalo otra vez.
 error-output-missing = Este resultado ya no se encuentra. Comprueba que no se haya movido ni borrado.
 
 ## UPD-01 / UPD-07
@@ -659,13 +660,13 @@ update-manual = Abrir la página de descarga
 # Opens the release page of a version, with what is new in it (UPD-09).
 whats-new = Ver las novedades
 update-check = Buscar actualizaciones
-update-checking = Comprobando…
+update-checking = Buscando…
 update-see = Ver
 update-latest = Tienes la última versión.
 update-found = La versión { $version } está disponible.
 error-update-check-failed = No se pudieron buscar actualizaciones. Comprueba tu conexión y vuelve a intentarlo.
 error-update-download-failed = No se pudo descargar la actualización. Comprueba tu conexión y vuelve a intentarlo.
-error-update-signature-invalid = Esta actualización no ha superado su comprobación de seguridad y se ha rechazado. No se ha instalado nada.
+error-update-signature-invalid = Esta actualización no superó su comprobación de seguridad y se rechazó. No se instaló nada.
 
 ## JOB-16
 

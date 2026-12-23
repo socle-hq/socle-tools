@@ -22,6 +22,7 @@ palette-key-escape = Esc
 palette-key-up = ↑
 palette-key-down = ↓
 palette-key-enter = ↵
+shortcut-key-control = Ctrl
 shortcut-key-queue = J
 shortcut-key-settings = ,
 shortcut-key-search = K
@@ -147,7 +148,7 @@ download-quicktime-note = QuickTime Player might not open this quality. Most oth
 download-reminder-title = Respect the platform and the creator
 download-reminder = Download only what you have the right to keep. This reminder is shown only once.
 download-component-title = Some sites need a small extra download the first time
-download-component-body = It is about { $size }. It is saved once and reused for later downloads.
+download-component-body = The download is about { $size }. It is saved once and reused for later downloads.
 download-component-download = Download
 download-component-not-now = Not now
 download-component-cancel = Cancel
@@ -214,7 +215,7 @@ job-done = { $count ->
    *[other] Done. { $count } files saved
   }
 job-status-dismiss = Close
-job-cancelled = Cancelled. Nothing was written.
+job-cancelled = Cancelled. Files already finished are kept.
 job-failed-title = This job stopped
 job-announce-progress = { $tool }: { $progress }%
 job-announce-done = { $tool }: { $count ->
@@ -224,7 +225,7 @@ job-announce-done = { $tool }: { $count ->
 job-announce-failed = { $tool }: stopped
 error-not-smaller = { $name } is already as small as it can be, so the original was kept.
 file-unsupported-yet = Not supported yet. This format comes in a later version.
-error-image-format-unsupported = { $name } is in a picture format this tool cannot work on yet. It comes in a later version.
+error-image-format-unsupported = { $name } is in a picture format this tool cannot work on yet. This format comes in a later version.
 error-image-too-large = { $name } has too many pixels to be processed safely. Choose a smaller picture, then try again.
 error-image-unreadable = Socle Tools could not read { $name }. Check that the picture still opens, then try again.
 error-image-invalid-options = Some settings for this picture are not valid. Change them, then try again.
@@ -262,7 +263,7 @@ level-strong = Strong
 images-level-recommended-hint = Much lighter, same look
 images-level-strong-hint = Smallest size, images less sharp
 allow-lossy-png = Allow lossy PNG
-allow-lossy-png-hint = Off keeps PNG lossless.
+allow-lossy-png-hint = On makes PNG images much lighter, but they lose a few colours.
 compress-images-cta = { $count ->
     [one] Compress { $count } image
    *[other] Compress { $count } images
@@ -343,12 +344,12 @@ images-pdf-cta-plain = Create PDF
 ## IMG-02
 
 queue-item-kept-original = Original kept — it was already as small as it can be.
-queue-item-larger-than-original = Slightly larger than the original — the photo details were removed.
+queue-item-larger-than-original = Slightly larger than the original, but without the photo’s details.
 
 ## START-03
 
 home-drop-title = Drop your files here
-home-drop-description = PDFs, images, videos or audio. Nothing leaves this computer.
+home-drop-description = PDFs, images, videos or audio. Your files never leave this computer.
 home-choose-files = Choose files
 home-or = or
 home-search-label = What do you want to do?
@@ -439,20 +440,20 @@ dropped-notice-dismiss = Close
 
 ## START-02
 
-welcome-headline = Everyday files, done on your computer.
+welcome-headline = Your everyday files, handled on your computer.
 welcome-intro = Merge PDFs, compress images, convert videos and download media from a link. Free, open source, and yours to keep.
 welcome-promise-private = Your files never leave this computer
 welcome-promise-originals = Originals are never changed
-welcome-promise-offline = Works offline, no account
+welcome-promise-offline = No account. Works offline, except for downloads
 welcome-get-started = Get started
 welcome-drop-hint = or drop files anywhere
 welcome-animation-alt = The Socle mark: the block falls and the pink cornerstone rises to hold it
 language-trigger = Language: { $language }
 language-menu = Language
 settings-language-title = Language
-settings-language-description = Follows your system unless you choose.
+settings-language-description = Uses your system’s language unless you choose another.
 settings-theme-title = Theme
-settings-theme-description = Follows your system unless you choose.
+settings-theme-description = Uses your system’s theme unless you choose another.
 theme-system = System
 theme-light = Light
 theme-dark = Dark
@@ -464,7 +465,7 @@ about-licence = Free and open source software under the GPL-3.0. Made by Socle.
 about-third-party-licences = Third-party licences
 about-source-code = Source code
 about-problem-title = Something not working?
-about-problem-description = Your report becomes a ticket on GitHub, so it can be fixed in a future version. It opens in your browser with the app version and your system already filled in. File names and contents are never included, and nothing is sent until you submit it.
+about-problem-description = Your report becomes a ticket on GitHub, so the problem can be fixed in a future version. It opens in your browser with the app version and your system already filled in. File names and contents are never included, and nothing is sent until you submit it.
 about-report = Report a problem
 report-email-prompt = No GitHub account?
 report-email-link = Send by email
@@ -509,7 +510,7 @@ storage-clearing = Clearing…
 storage-cleared = { $size } freed. Your files and results were not touched.
 storage-nothing-to-free = Nothing left to free. Your files and results were not touched.
 storage-components-name = Downloaded components
-storage-components-description = Extra parts some tools added later. Downloaded again only if you need them.
+storage-components-description = Extra parts that some tools downloaded. Downloaded again only if you need them.
 storage-temporary-name = Temporary files
 storage-temporary-description = Left by jobs that were cancelled. Also deleted each time the app starts.
 storage-logs-name = Technical logs

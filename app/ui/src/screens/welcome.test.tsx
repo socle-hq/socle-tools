@@ -10,7 +10,7 @@ import { DEFAULT_SETTINGS, useSettingsStore } from '@/lib/stores/settings'
 import { setSystemTheme } from '@/test/setup'
 import { LANGUAGE_NAMES, renderApp, resetStores } from '@/test/render-app'
 
-const HEADLINE = 'Everyday files, done on your computer.'
+const HEADLINE = 'Your everyday files, handled on your computer.'
 const ANIMATION = 'The Socle mark: the block falls and the pink cornerstone rises to hold it'
 const HOME_HEADING = /^Home$/
 // Vitest stubs CSS modules, so ?raw imports come back empty; read the file as a11y.test.tsx does.
@@ -78,7 +78,7 @@ describe('criterion 1: a first launch plays the Socle animation and shows the lo
     for (const promise of [
       'Your files never leave this computer',
       'Originals are never changed',
-      'Works offline, no account',
+      'No account. Works offline, except for downloads',
     ]) {
       expect(screen.getByText(promise)).toBeTruthy()
     }
