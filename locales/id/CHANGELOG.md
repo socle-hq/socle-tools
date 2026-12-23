@@ -2,6 +2,12 @@
 
 Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian yang sama.
 
+## 0.0.11
+
+### Ditingkatkan
+
+- Nama atau baris yang terpotong tampil utuh saat Anda mengarahkan mouse ke atasnya.
+
 ## 0.0.10
 
 ### Ditingkatkan

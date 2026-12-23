@@ -2,6 +2,12 @@
 
 Übersetzung von `CHANGELOG.md` im Stammverzeichnis, das maßgeblich ist: gleiche Versionen und gleiche Abschnitte.
 
+## 0.0.11
+
+### Verbessert
+
+- Ein abgeschnittener Name oder eine abgeschnittene Zeile erscheint vollständig, wenn Sie mit der Maus darauf zeigen.
+
 ## 0.0.10
 
 ### Verbessert

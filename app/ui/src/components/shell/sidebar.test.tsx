@@ -89,4 +89,15 @@ describe('UPD-09: see what is new in a version', () => {
     expect(open).toHaveBeenCalledWith('https://socle.heyramzy.com/whats-new/#0.2.0')
     open.mockRestore()
   })
+
+  it('the update dialog shows what is new as a plain link, without an arrow', async () => {
+    resetStores()
+    await announceUpdate()
+    renderApp('/')
+
+    fireEvent.click(await screen.findByRole('button', { name: UPDATE_ROW }))
+    const link = await screen.findByRole('button', { name: 'See what’s new' })
+
+    expect(link.querySelector('svg')).toBeNull()
+  })
 })

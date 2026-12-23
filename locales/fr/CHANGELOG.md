@@ -2,6 +2,12 @@
 
 Traduction de `CHANGELOG.md` à la racine, qui fait foi : mêmes versions et mêmes parties.
 
+## 0.0.11
+
+### Amélioré
+
+- Un nom ou une ligne coupés s’affichent en entier quand vous passez la souris dessus.
+
 ## 0.0.10
 
 ### Amélioré

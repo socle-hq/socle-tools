@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { CategoryDefinition, CatalogTool } from '@/lib/catalog'
 import { useFluent } from '@/lib/i18n/context'
+import { TruncatedText } from '@/components/ui/truncated-text'
 
 interface ToolCardProps {
   category: CategoryDefinition
@@ -29,8 +30,12 @@ export function ToolCard({ category, tool, variant = 'grid', onSelect }: ToolCar
         <Icon className="size-4" aria-hidden />
       </span>
       <span className="min-w-0">
-        <b className="block truncate font-semibold">{t(tool.nameKey)}</b>
-        <span className="block truncate text-sm text-muted-foreground">{t(tool.descriptionKey)}</span>
+        <b className="block font-semibold">
+          <TruncatedText className="block">{t(tool.nameKey)}</TruncatedText>
+        </b>
+        <TruncatedText className="block text-sm text-muted-foreground">
+          {t(tool.descriptionKey)}
+        </TruncatedText>
       </span>
     </Link>
   )
