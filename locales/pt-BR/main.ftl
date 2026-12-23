@@ -648,7 +648,7 @@ error-output-missing = Este resultado não pode mais ser encontrado. Verifique s
 
 update-available = Atualização disponível
 update-title = O Socle Tools { $version } está disponível
-update-size = { $size }
+update-size = Tamanho do download: { $size }
 update-action = Atualizar
 update-later = Depois
 update-downloading = Baixando a atualização… { $progress }%

@@ -90,7 +90,7 @@ describe('UPD-09: see what is new in a version', () => {
     open.mockRestore()
   })
 
-  it('the update dialog shows what is new as a plain link, without an arrow', async () => {
+  it('the update dialog shows what is new as an outside link, with an arrow', async () => {
     resetStores()
     await announceUpdate()
     renderApp('/')
@@ -98,6 +98,6 @@ describe('UPD-09: see what is new in a version', () => {
     fireEvent.click(await screen.findByRole('button', { name: UPDATE_ROW }))
     const link = await screen.findByRole('button', { name: 'See what’s new' })
 
-    expect(link.querySelector('svg')).toBeNull()
+    expect(link.querySelector('svg.link-out')).toBeTruthy()
   })
 })
