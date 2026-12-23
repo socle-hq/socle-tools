@@ -440,7 +440,7 @@ describe('criterion IMG-02: a result larger than the original', () => {
 
     expect(screen.getByText('tagged-compressed.jpg')).toBeTruthy()
     expect(
-      screen.getByText('Slightly larger than the original — the photo details were removed.'),
+      screen.getByText('Slightly larger than the original, but without the photo’s details.'),
     ).toBeTruthy()
   })
 })

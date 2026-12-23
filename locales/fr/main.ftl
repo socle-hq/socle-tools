@@ -22,6 +22,7 @@ palette-key-escape = Échap
 palette-key-up = ↑
 palette-key-down = ↓
 palette-key-enter = ↵
+shortcut-key-control = Ctrl
 shortcut-key-queue = J
 shortcut-key-settings = ,
 shortcut-key-search = K
@@ -114,7 +115,7 @@ compress-video-message-detail = Jusqu’à 720p · WhatsApp, Telegram, Signal, M
 compress-video-email = Pour un e-mail
 compress-video-email-detail = 18 Mo maximum · Gmail, Outlook
 compress-video-size = Taille visée
-compress-video-size-detail = Jusqu’à 720p · Discord, la limite d’un formulaire
+compress-video-size-detail = Jusqu’à 720p · Discord, la limite d’envoi d’un formulaire
 compress-video-size-label = Taille en Mo
 compress-video-lighter = Plus léger, même résolution
 compress-video-lighter-detail = Garde la définition
@@ -206,7 +207,7 @@ move-file-hint = Utilisez les flèches haut et bas pour déplacer ce fichier.
 file-moved = { $name } est maintenant en position { $position } sur { $total }.
 output-folder = Enregistré à côté des originaux, sans rien écraser
 output-folder-in = Enregistré dans { $folder }, sans rien écraser
-job-queued = En attente de démarrage
+job-queued = En attente
 job-progress = { $progress } %
 job-cancel = Annuler
 job-done = { $count ->
@@ -214,7 +215,7 @@ job-done = { $count ->
    *[other] Terminé. { $count } fichiers enregistrés
   }
 job-status-dismiss = Fermer
-job-cancelled = Annulé. Rien n’a été écrit.
+job-cancelled = Annulé. Les fichiers déjà terminés sont conservés.
 job-failed-title = Cette tâche s’est arrêtée
 job-announce-progress = { $tool } : { $progress } %
 job-announce-done = { $tool } : { $count ->
@@ -224,7 +225,7 @@ job-announce-done = { $tool } : { $count ->
 job-announce-failed = { $tool } : échec
 error-not-smaller = { $name } est déjà aussi léger que possible, l’original a donc été conservé.
 file-unsupported-yet = Pas encore pris en charge. Ce format arrivera dans une version ultérieure.
-error-image-format-unsupported = { $name } est dans un format d’image que cet outil ne sait pas encore traiter. Il arrivera dans une version ultérieure.
+error-image-format-unsupported = { $name } est dans un format d’image que cet outil ne sait pas encore traiter. Ce format arrivera dans une version ultérieure.
 error-image-too-large = { $name } a trop de pixels pour être traité sans risque. Choisissez une image plus petite, puis réessayez.
 error-image-unreadable = Socle Tools n’a pas pu lire { $name }. Vérifiez que l’image s’ouvre toujours, puis réessayez.
 error-image-invalid-options = Certains réglages pour cette image ne sont pas valides. Modifiez-les, puis réessayez.
@@ -262,7 +263,7 @@ level-strong = Fort
 images-level-recommended-hint = Bien plus léger, même rendu
 images-level-strong-hint = Taille minimale, images moins nettes
 allow-lossy-png = Autoriser un PNG avec perte
-allow-lossy-png-hint = Désactivé, le PNG reste sans perte.
+allow-lossy-png-hint = Activé, les PNG sont bien plus légers mais perdent quelques couleurs.
 compress-images-cta = { $count ->
     [one] Compresser { $count } image
    *[other] Compresser { $count } images
@@ -343,12 +344,12 @@ images-pdf-cta-plain = Créer le PDF
 ## IMG-02
 
 queue-item-kept-original = L’original est conservé — il était déjà aussi léger que possible.
-queue-item-larger-than-original = Légèrement plus lourd que l’original — les informations de la photo ont été retirées.
+queue-item-larger-than-original = Un peu plus lourd que l’original, mais sans les informations de la photo.
 
 ## START-03
 
 home-drop-title = Déposez vos fichiers ici
-home-drop-description = PDF, images, vidéos ou audio. Rien ne quitte cet ordinateur.
+home-drop-description = PDF, images, vidéos ou audio. Vos fichiers ne quittent jamais cet ordinateur.
 home-choose-files = Choisir des fichiers
 home-or = ou
 home-search-label = Que voulez-vous faire ?
@@ -443,16 +444,16 @@ welcome-headline = Vos fichiers du quotidien, traités sur votre ordinateur.
 welcome-intro = Fusionnez des PDF, compressez des images, convertissez des vidéos et téléchargez des médias depuis un lien. Gratuit, open source, et à vous pour toujours.
 welcome-promise-private = Vos fichiers ne quittent jamais cet ordinateur
 welcome-promise-originals = Les originaux ne sont jamais modifiés
-welcome-promise-offline = Fonctionne hors ligne, sans compte
+welcome-promise-offline = Sans compte. Fonctionne hors ligne, sauf pour les téléchargements
 welcome-get-started = Commencer
 welcome-drop-hint = ou déposez des fichiers n’importe où
 welcome-animation-alt = La marque Socle : le bloc tombe et la pierre angulaire rose monte pour le soutenir
 language-trigger = Langue : { $language }
 language-menu = Langue
 settings-language-title = Langue
-settings-language-description = Suit votre système, sauf si vous choisissez une autre langue.
+settings-language-description = Utilise la langue de votre système, sauf si vous en choisissez une autre.
 settings-theme-title = Thème
-settings-theme-description = Suit votre système, sauf si vous choisissez un autre thème.
+settings-theme-description = Utilise le thème de votre système, sauf si vous en choisissez un autre.
 theme-system = Système
 theme-light = Clair
 theme-dark = Sombre
@@ -464,7 +465,7 @@ about-licence = Logiciel libre et open source sous licence GPL-3.0. Réalisé pa
 about-third-party-licences = Licences tierces
 about-source-code = Code source
 about-problem-title = Quelque chose ne fonctionne pas ?
-about-problem-description = Votre signalement devient un ticket sur GitHub, pour être corrigé dans une prochaine version. Il s’ouvre dans votre navigateur avec la version de l’application et votre système déjà remplis. Les noms et le contenu des fichiers ne sont jamais inclus, et rien n’est envoyé avant que vous ne validiez.
+about-problem-description = Votre signalement devient un ticket sur GitHub, pour que le problème soit corrigé dans une prochaine version. Il s’ouvre dans votre navigateur avec la version de l’application et votre système déjà remplis. Les noms et le contenu des fichiers ne sont jamais inclus, et rien n’est envoyé avant que vous ne validiez.
 about-report = Signaler un problème
 report-email-prompt = Pas de compte GitHub ?
 report-email-link = Envoyer par e-mail
@@ -509,14 +510,14 @@ storage-clearing = Suppression…
 storage-cleared = { $size } libérés. Vos fichiers et résultats n’ont pas été touchés.
 storage-nothing-to-free = Plus rien à libérer. Vos fichiers et résultats n’ont pas été touchés.
 storage-components-name = Composants téléchargés
-storage-components-description = Des éléments ajoutés plus tard par certains outils. Téléchargés à nouveau seulement si vous en avez besoin.
+storage-components-description = Des compléments téléchargés par certains outils. Téléchargés à nouveau seulement si vous en avez besoin.
 storage-temporary-name = Fichiers temporaires
 storage-temporary-description = Laissés par des tâches annulées. Supprimés aussi à chaque démarrage de l’application.
 storage-logs-name = Journaux techniques
 storage-logs-description = Utiles si vous signalez un problème.
 storage-job-history-name = Historique des tâches
-storage-job-history-description = Les 30 derniers jours de tâches.
-storage-essential-name = Socle Tools, ses outils et vos réglages
+storage-job-history-description = Les tâches des 30 derniers jours.
+storage-essential-name = Socle Tools, ses outils et vos paramètres
 storage-essential-description = Tout ce dont l’application a besoin pour fonctionner. Supprimé seulement à la désinstallation.
 storage-legend-essential = Essentiel
 storage-legend-components = Composants
@@ -568,8 +569,8 @@ queue-rest-files = { $count ->
 queue-cancel = Annuler
 queue-retry = Réessayer
 queue-retry-skipped = { $count ->
-    [one] Réessayer 1 fichier ignoré
-   *[other] Réessayer { $count } fichiers ignorés
+    [one] Réessayer avec 1 fichier ignoré
+   *[other] Réessayer avec { $count } fichiers ignorés
   }
 queue-show-in-folder = Afficher dans le dossier
 queue-show-folders = Afficher les dossiers
@@ -580,7 +581,7 @@ queue-folder-files = { $count ->
 queue-report = Signaler ce problème
 queue-details = Détails
 queue-error-code = Code : { $code }
-queue-waiting = En attente de démarrage
+queue-waiting = En attente
 queue-working = En cours
 queue-state-queued = En attente
 queue-state-done = Terminé
@@ -674,8 +675,8 @@ error-update-signature-invalid = Cette mise à jour n’a pas passé son contrô
 
 quit-title = Quitter Socle Tools ?
 quit-body = { $count ->
-    [one] { $count } tâche est encore en cours ou en attente. Quitter l’arrête ; les fichiers déjà terminés sont conservés.
-   *[other] { $count } tâches sont encore en cours ou en attente. Quitter les arrête ; les fichiers déjà terminés sont conservés.
+    [one] { $count } tâche est encore en cours ou en attente. Si vous quittez, elle s’arrêtera ; les fichiers déjà terminés seront conservés.
+   *[other] { $count } tâches sont encore en cours ou en attente. Si vous quittez, elles s’arrêteront ; les fichiers déjà terminés seront conservés.
   }
 quit-keep-working = Continuer à travailler
 quit-anyway = Quitter quand même

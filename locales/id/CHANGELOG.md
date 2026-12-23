@@ -22,7 +22,7 @@ Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian 
 
 ### Ditingkatkan
 
-- Pemasang Windows tampil dalam bahasa Anda.
+- Pemasang Windows tersedia dalam enam bahasa.
 - Komponen yang membaca video, suara, gambar, dan PDF telah diperbarui, dengan perbaikan keamanan.
 
 ## 0.0.9
@@ -41,22 +41,21 @@ Terjemahan `CHANGELOG.md` di folder utama, yang menjadi acuan: versi dan bagian 
 
 ### Baru
 
-- Situs Socle menampilkan yang baru di setiap versi, dalam bahasa Anda.
+- Situs Socle menampilkan yang baru di setiap versi, dalam beberapa bahasa.
 
 ### Ditingkatkan
 
 - Tombol unduh di situs langsung memberi Anda filenya.
-- Versi uji: tidak ada yang berubah di aplikasi.
 
 ### Diperbaiki
 
-- “Lihat yang baru” membuka halamannya di peramban Anda.
+- “Lihat yang baru” kini membuka halamannya di peramban Anda.
 
 ## 0.0.6
 
 ### Baru
 
-- “Lihat yang baru”, di Pengaturan > Tentang dan di jendela pembaruan, membuka apa yang berubah di setiap versi.
+- Baca apa yang berubah di setiap versi dengan “Lihat yang baru”, di Pengaturan > Tentang atau di jendela pembaruan.
 
 ## 0.0.5
 

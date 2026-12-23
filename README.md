@@ -35,7 +35,7 @@ The first version, 0.1, is about to be released. Take the file for your computer
 
 **Which Mac do I have?** Open the Apple menu, then **About This Mac**. If the line **Chip** says Apple M1, M2, M3 or later, take the Apple Silicon file. If the line **Processor** says Intel, take the Intel file.
 
-**First launch.** Version 0.1 is not signed yet, so Windows and macOS ask for confirmation the first time you open it. [Open Socle Tools the first time](docs/INSTALL.md) explains what to do on each system.
+**First launch.** Socle Tools doesn't have an Apple or Microsoft certificate yet, so Windows and macOS show a warning the first time you open it. [Open Socle Tools the first time](docs/INSTALL.md) explains what to do on each system.
 
 ## Run from source
 

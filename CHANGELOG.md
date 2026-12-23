@@ -8,7 +8,7 @@ plain lines each. This file is the reference; each language has its translation 
 
 ### Improved
 
-- The texts of the app are clearer in the six languages.
+- The app’s texts are clearer in all six languages.
 
 ### Fixed
 
@@ -24,7 +24,7 @@ plain lines each. This file is the reference; each language has its translation 
 
 ### Improved
 
-- The Windows installer speaks your language.
+- The Windows installer is available in six languages.
 - The parts of the app that read videos, sounds, pictures and PDFs are updated, with security fixes.
 
 ## 0.0.9
@@ -43,22 +43,21 @@ plain lines each. This file is the reference; each language has its translation 
 
 ### New
 
-- The Socle website shows what is new in each version, in your language.
+- The Socle website shows what is new in each version, in several languages.
 
 ### Improved
 
 - The download buttons on the website give you the file directly.
-- Test version: nothing changes in the app.
 
 ### Fixed
 
-- “See what’s new” opens the page in your browser.
+- “See what’s new” now opens the page in your browser.
 
 ## 0.0.6
 
 ### New
 
-- “See what’s new” in Settings > About and in the update window opens what is new in each version.
+- Read what changed in each version with “See what’s new”, in Settings > About or in the update window.
 
 ## 0.0.5
 

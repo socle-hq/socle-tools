@@ -22,7 +22,7 @@ Traducción de `CHANGELOG.md` en la raíz, que es la referencia: mismas versione
 
 ### Mejorado
 
-- El instalador de Windows aparece en tu idioma.
+- El instalador de Windows está disponible en seis idiomas.
 - Se actualizaron los componentes que leen videos, sonidos, imágenes y PDF, con correcciones de seguridad.
 
 ## 0.0.9
@@ -41,22 +41,21 @@ Traducción de `CHANGELOG.md` en la raíz, que es la referencia: mismas versione
 
 ### Nuevo
 
-- El sitio de Socle muestra las novedades de cada versión, en tu idioma.
+- El sitio de Socle muestra las novedades de cada versión, en varios idiomas.
 
 ### Mejorado
 
 - Los botones de descarga del sitio te dan el archivo directamente.
-- Versión de prueba: nada cambia en la aplicación.
 
 ### Corregido
 
-- “Ver las novedades” abre la página en tu navegador.
+- “Ver las novedades” ahora abre la página en tu navegador.
 
 ## 0.0.6
 
 ### Nuevo
 
-- “Ver las novedades”, en Ajustes > Acerca de y en la ventana de actualización, abre lo que cambia en cada versión.
+- Lee lo que cambia en cada versión con “Ver las novedades”, en Ajustes > Acerca de o en la ventana de actualización.
 
 ## 0.0.5
 

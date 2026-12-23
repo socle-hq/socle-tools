@@ -120,7 +120,7 @@ describe('IMG-01 convert images', () => {
 
     expect(
       await screen.findByText(
-        'photo.heic is in a picture format this tool cannot work on yet. It comes in a later version.',
+        'photo.heic is in a picture format this tool cannot work on yet. This format comes in a later version.',
       ),
     ).toBeTruthy()
   })
@@ -134,6 +134,6 @@ describe('IMG-01 convert images', () => {
     expect(await screen.findByText(/\d+%/)).toBeTruthy()
     fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }))
 
-    expect(await screen.findByText('Cancelled. Nothing was written.')).toBeTruthy()
+    expect(await screen.findByText('Cancelled. Files already finished are kept.')).toBeTruthy()
   })
 })

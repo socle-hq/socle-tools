@@ -153,7 +153,7 @@ export function Sidebar({ inert = false }: { inert?: boolean }) {
           <TooltipContent side={collapsed ? 'right' : 'bottom'}>
             <span className="flex items-center gap-1.5">
               <span>{collapsed ? t('sidebar-expand') : t('sidebar-collapse')}</span>
-              <Kbd>{shortcutModifier()}</Kbd>
+              <Kbd>{shortcutModifier(t)}</Kbd>
               <Kbd>{t('shortcut-key-sidebar')}</Kbd>
             </span>
           </TooltipContent>
