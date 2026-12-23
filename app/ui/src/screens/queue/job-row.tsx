@@ -31,6 +31,7 @@ import { useFluent } from '@/lib/i18n/context'
 import type { Translator } from '@/lib/i18n/messages'
 import { openReport } from '@/lib/report'
 import { fileName, middleName, outputFolders, remainingMinutes, rowTitle, type OutputFolder } from './format'
+import { TruncatedText } from '@/components/ui/truncated-text'
 
 interface JobRowProps {
   job: Job
@@ -94,7 +95,11 @@ export function JobRow({ job, busy, rowError, onCancel, onRetry, onReveal, onRem
   const heading = (
     <>
       <span className="flex max-w-full min-w-0 items-center gap-1.5">
-        <b className="truncate text-[length:var(--text-md)] leading-snug font-semibold">{title}</b>
+        <b className="min-w-0">
+          <TruncatedText className="block text-[length:var(--text-md)] leading-snug font-semibold">
+            {title}
+          </TruncatedText>
+        </b>
         {expandable ? (
           <ChevronRight
             className={cn(
@@ -210,7 +215,7 @@ export function JobRow({ job, busy, rowError, onCancel, onRetry, onReveal, onRem
           className="col-span-3 col-start-3 flex items-center gap-2 text-sm text-destructive-text"
         >
           <X className="size-4 shrink-0" aria-hidden />
-          <span className="min-w-0 truncate">{describeError(rowError, t)}</span>
+          <TruncatedText className="min-w-0">{describeError(rowError, t)}</TruncatedText>
         </div>
       ) : null}
 
@@ -350,9 +355,7 @@ function FoldersMenu({
               className="flex cursor-default select-none items-center gap-2.5 rounded-sm px-2.5 py-2 text-sm font-medium outline-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
             >
               <FolderOpen className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-              <span className="min-w-0 flex-1 truncate" title={folder.path}>
-                {folder.path}
-              </span>
+              <TruncatedText className="min-w-0 flex-1">{folder.path}</TruncatedText>
               <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                 {t('queue-folder-files', { count: folder.count })}
               </span>
@@ -385,15 +388,9 @@ function FileList({ items, skippedJob }: { items: readonly JobItem[]; skippedJob
               <span className="flex min-w-0 items-center gap-2">
                 <KindIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                 <span className="sr-only">{t(KIND_LABEL_KEYS[kind])}</span>
-                <span className="min-w-0 truncate" title={fileName(item.path)}>
-                  {fileName(item.path)}
-                </span>
+                <TruncatedText className="min-w-0">{fileName(item.path)}</TruncatedText>
               </span>
-              {reason ? (
-                <span className="truncate text-xs text-warning-text" title={reason}>
-                  {reason}
-                </span>
-              ) : null}
+              {reason ? <TruncatedText className="text-xs text-warning-text">{reason}</TruncatedText> : null}
             </span>
             <span className="text-right text-xs whitespace-nowrap text-muted-foreground tabular-nums">
               {item.inputSize === null ? '' : formatBytes(item.inputSize, translator)}
@@ -434,9 +431,7 @@ function OutputList({ items }: { items: (JobItem & { output: string })[] }) {
           <li key={output.path} className="flex flex-col gap-0.5 py-1">
             <div className="flex items-center gap-2.5">
               <KindIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-              <span className="min-w-0 flex-1 truncate font-medium" title={fileName(output.path)}>
-                {fileName(output.path)}
-              </span>
+              <TruncatedText className="min-w-0 flex-1 font-medium">{fileName(output.path)}</TruncatedText>
               <span className="shrink-0 text-muted-foreground tabular-nums">
                 {output.size === null ? '' : formatBytes(output.size, translator)}
               </span>

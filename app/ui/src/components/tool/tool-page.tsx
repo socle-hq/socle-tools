@@ -5,6 +5,7 @@ import { api } from '@/lib/api/api'
 import { useFluent } from '@/lib/i18n/context'
 import { useSettingsStore } from '@/lib/stores/settings'
 import { cn } from '@/lib/cn'
+import { TruncatedText } from '@/components/ui/truncated-text'
 
 export function ToolLayout({ children }: { children: ReactNode }) {
   return (
@@ -80,9 +81,9 @@ export function OutputRow({ outputFolder, onChoose, emptyLabel }: OutputRowProps
     <>
       <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
         <FolderOpen className="size-4 flex-none" aria-hidden />
-        <span id={destinationId} className="min-w-0 truncate" title={folder ?? undefined}>
+        <TruncatedText id={destinationId} className="min-w-0">
           {folder ? t('output-folder-in', { folder }) : (emptyLabel ?? t('output-folder'))}
-        </span>
+        </TruncatedText>
         <span className="flex-1" />
         <Button
           variant="ghost"

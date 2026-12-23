@@ -1,4 +1,4 @@
-import { ArrowUpRight, CircleAlert } from 'lucide-react'
+import { CircleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { api } from '@/lib/api/api'
@@ -49,11 +49,10 @@ export function UpdateDialog() {
               ) : null}
               <button
                 type="button"
-                className="link mt-3 inline-flex items-center gap-1 rounded-sm text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="mt-3 inline-flex rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 onClick={() => void api.open_external(whatsNewUrl(update.version, translator.locale))}
               >
                 {t('whats-new')}
-                <ArrowUpRight className="link-out size-3.5" aria-hidden />
               </button>
             </>
           ) : null}

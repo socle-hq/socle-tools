@@ -5,6 +5,7 @@ import { Segmented } from '@/components/ui/segmented'
 import { api } from '@/lib/api/api'
 import { useFluent } from '@/lib/i18n/context'
 import { useSettingsStore } from '@/lib/stores/settings'
+import { TruncatedText } from '@/components/ui/truncated-text'
 
 export function OutputFolderSetting() {
   const { t } = useFluent()
@@ -68,9 +69,7 @@ export function OutputFolderSetting() {
       {outputFolder ? (
         <div className="swap-in flex w-full min-w-0 items-center gap-2 rounded-md bg-surface-sunken px-3 py-1.5">
           <Folder className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span className="min-w-0 flex-1 truncate font-mono text-xs" title={outputFolder}>
-            {outputFolder}
-          </span>
+          <TruncatedText className="min-w-0 flex-1 font-mono text-xs">{outputFolder}</TruncatedText>
           <Button variant="ghost" size="sm" disabled={picking} onClick={() => void chooseFolder()}>
             {picking ? t('output-folder-choosing') : t('output-folder-change')}
           </Button>
