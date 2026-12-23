@@ -4,6 +4,7 @@ import type { FileKind } from '@/lib/api/api'
 import { useFluent } from '@/lib/i18n/context'
 import { cn } from '@/lib/cn'
 import { fileMeta, fileName, type ToolFile } from './file-meta'
+import { TruncatedText } from '@/components/ui/truncated-text'
 
 const ICONS: Partial<Record<FileKind, typeof File>> = {
   pdf: FileText,
@@ -153,7 +154,9 @@ export function FileList({
                   <Icon className="size-4" aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <b className="block truncate font-medium">{fileName(file.path)}</b>
+                  <b className="block font-medium">
+                    <TruncatedText className="block">{fileName(file.path)}</TruncatedText>
+                  </b>
                   {unsupported ? (
                     <span className="text-sm text-muted-foreground">{unsupported}</span>
                   ) : meta ? (
