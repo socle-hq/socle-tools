@@ -75,7 +75,7 @@ settings-general-title = Général
 settings-general-description = Langue, thème et destination de vos résultats.
 
 storage-title = Stockage
-storage-description = Ce que l’application garde sur cet ordinateur, et ce qui peut être libéré.
+storage-description = Ce que l’application garde sur cet ordinateur, et ce que vous pouvez supprimer.
 
 about-title = À propos
 about-description = Version, licences et comment signaler un problème.
@@ -89,8 +89,8 @@ not-found-description = Cette page n’existe pas. Revenez à l’accueil.
 ## MEDIA-01
 
 files-empty-video = Aucune vidéo pour l’instant. Ajoutez-en une pour commencer.
-files-empty-media = Aucune vidéo ni audio pour l’instant. Ajoutez-en un pour commencer.
-files-empty-audio = Aucun audio pour l’instant. Ajoutez-en un pour commencer.
+files-empty-media = Aucun fichier pour l’instant. Ajoutez une vidéo ou un son pour commencer.
+files-empty-audio = Aucun son pour l’instant. Ajoutez un fichier pour commencer.
 add-videos = Ajouter des vidéos
 add-media = Ajouter des fichiers
 add-audio = Ajouter des fichiers audio
@@ -109,16 +109,16 @@ format-ogg = OGG
 
 convert-video-action = Convertir la vidéo
 
-compress-video-preset = Préréglage
+compress-video-preset = À quoi servira la vidéo ?
 compress-video-message = Pour un message
 compress-video-message-detail = Jusqu’à 720p · WhatsApp, Telegram, Signal, Messenger
 compress-video-email = Pour un e-mail
 compress-video-email-detail = 18 Mo maximum · Gmail, Outlook
-compress-video-size = Taille visée
-compress-video-size-detail = Jusqu’à 720p · Discord, la limite d’envoi d’un formulaire
+compress-video-size = Taille précise
+compress-video-size-detail = Jusqu’à 720p · Discord, formulaire à taille limitée
 compress-video-size-label = Taille en Mo
-compress-video-lighter = Plus léger, même résolution
-compress-video-lighter-detail = Garde la définition
+compress-video-lighter = Fichier plus léger
+compress-video-lighter-detail = L’image garde ses dimensions
 compress-video-action = Compresser la vidéo
 
 extract-audio-format = Format
@@ -126,7 +126,7 @@ extract-audio-action = Extraire l’audio
 
 convert-audio-format = Format
 convert-audio-action = Convertir le son
-convert-audio-lossless-note = Un format sans perte garde le son tel qu’il est et ne peut pas restaurer ce qui a été perdu.
+convert-audio-lossless-note = Le WAV et le FLAC n’améliorent pas le son : ce que le fichier d’origine a perdu ne revient pas.
 file-same-format = Déjà dans ce format
 
 download-video-subtitle = Depuis YouTube, TikTok, Instagram, Facebook, X, Vimeo…
@@ -142,13 +142,13 @@ download-kind-audio = Audio
 download-quality-audio-detail = MP3 · 192 kb/s
 download-quality-resolution = { $height }p · { $format }
 download-recommended = Recommandé
-download-smallest = Plus petite vidéo
-download-sizes-note = Les tailles sont estimées. Seules les qualités proposées par cette vidéo sont listées.
-download-quicktime-note = QuickTime Player pourrait ne pas ouvrir cette qualité. La plupart des autres lecteurs vidéo le peuvent.
+download-smallest = Fichier le plus léger
+download-sizes-note = Les tailles sont approximatives.
+download-quicktime-note = QuickTime Player ne pourra peut-être pas lire cette qualité. La plupart des autres lecteurs vidéo le peuvent.
 download-reminder-title = Respectez la plateforme et le créateur
-download-reminder = Ne téléchargez que ce que vous avez le droit de conserver. Ce rappel ne s’affiche qu’une fois.
+download-reminder = Ne téléchargez que ce que vous avez le droit de conserver.
 download-component-title = Certains sites demandent un petit téléchargement supplémentaire la première fois
-download-component-body = Il fait environ { $size }. Il est enregistré une fois, puis réutilisé pour les téléchargements suivants.
+download-component-body = Il pèse environ { $size }. Il est enregistré une fois, puis réutilisé pour les téléchargements suivants.
 download-component-download = Télécharger
 download-component-not-now = Pas maintenant
 download-component-cancel = Annuler
@@ -173,7 +173,7 @@ error-link-private = Cette vidéo est privée ou n’est plus disponible. Vérif
 error-js-runtime-needed = Ce site a besoin d’un petit complément pour télécharger ses vidéos.
 error-download-refused = Le site a refusé d’envoyer cette vidéo pour le moment. Patientez un peu puis réessayez, ou choisissez une autre qualité.
 error-component-download-failed = Le complément n’a pas pu être téléchargé. Vérifiez votre connexion, puis réessayez.
-error-component-damaged = Le complément est arrivé endommagé et a été supprimé. Réessayez, et signalez le problème s’il se reproduit.
+error-component-damaged = Le complément a été abîmé pendant le téléchargement, puis supprimé. Réessayez, et signalez le problème s’il se reproduit.
 quality-4k = 4K
 quality-2k = 2K
 quality-full-hd = Full HD
@@ -185,7 +185,7 @@ duration-minutes-seconds = { $minutes } min { $seconds } s
 
 ## MEDIA-02
 
-error-video-too-long-for-preset = { $name } est trop longue pour atteindre cette taille avec une qualité suffisante. Raccourcissez-la d’abord, ou choisissez « Plus léger, même résolution ».
+error-video-too-long-for-preset = { $name } est trop longue pour rester belle à cette taille. Raccourcissez-la d’abord, ou choisissez « Fichier plus léger ».
 
 ## IMG-01
 
@@ -226,11 +226,11 @@ job-announce-failed = { $tool } : échec
 error-not-smaller = { $name } est déjà aussi léger que possible, l’original a donc été conservé.
 file-unsupported-yet = Pas encore pris en charge. Ce format arrivera dans une version ultérieure.
 error-image-format-unsupported = { $name } est dans un format d’image que cet outil ne sait pas encore traiter. Ce format arrivera dans une version ultérieure.
-error-image-too-large = { $name } a trop de pixels pour être traité sans risque. Choisissez une image plus petite, puis réessayez.
+error-image-too-large = { $name } est une image trop grande pour cet outil. Choisissez une image aux dimensions plus petites, puis réessayez.
 error-image-unreadable = Socle Tools n’a pas pu lire { $name }. Vérifiez que l’image s’ouvre toujours, puis réessayez.
 error-image-invalid-options = Certains réglages pour cette image ne sont pas valides. Modifiez-les, puis réessayez.
-error-image-encode-failed = La nouvelle image n’a pas pu être préparée. Réessayez, et signalez le problème s’il persiste.
-error-image-write-failed = La nouvelle image n’a pas pu être enregistrée. Vérifiez que le dossier est accessible en écriture, puis réessayez.
+error-image-encode-failed = La nouvelle image n’a pas pu être créée. Réessayez, et signalez le problème s’il persiste.
+error-image-write-failed = La nouvelle image n’a pas pu être enregistrée. Vérifiez que vous avez le droit d’enregistrer dans ce dossier, puis réessayez.
 error-image-resize-failed = { $name } n’a pas pu être redimensionné. Réessayez, et signalez le problème s’il persiste.
 
 format-pdf = PDF
@@ -245,11 +245,11 @@ format-bmp = BMP
 
 convert-to = Convertir en
 quality = Qualité
-quality-webp-lossless = Le WEBP est sans perte dans cette version : la qualité ne s’applique pas.
+quality-webp-lossless = Les images WEBP gardent toute leur qualité : il n’y a rien à régler.
 background = Fond
 background-hint = Les zones transparentes prennent cette couleur.
-keep-metadata = Conserver les métadonnées
-keep-metadata-hint = Désactivé, la date de prise de vue est conservée et la position GPS est retirée. Activé, toutes les informations de l’image sont conservées, GPS compris.
+keep-metadata = Garder les informations de la photo
+keep-metadata-hint = Désactivé : la date de la photo est gardée, pas le lieu. Activé : tout est gardé, même le lieu.
 convert-cta = { $count ->
     [one] Convertir { $count } image
    *[other] Convertir { $count } images
@@ -260,17 +260,17 @@ compress-level = Niveau
 level-light = Léger
 level-recommended = Recommandé
 level-strong = Fort
-images-level-recommended-hint = Bien plus léger, même rendu
+images-level-recommended-hint = Bien plus léger, même aspect
 images-level-strong-hint = Taille minimale, images moins nettes
-allow-lossy-png = Autoriser un PNG avec perte
-allow-lossy-png-hint = Activé, les PNG sont bien plus légers mais perdent quelques couleurs.
+allow-lossy-png = Alléger encore plus les PNG
+allow-lossy-png-hint = Les fichiers sont bien plus légers, mais les images perdent quelques couleurs.
 compress-images-cta = { $count ->
     [one] Compresser { $count } image
    *[other] Compresser { $count } images
   }
 compress-images-cta-plain = Compresser des images
 
-pdf-level-light-hint = Meilleure qualité, gain plus faible
+pdf-level-light-hint = Meilleure qualité, fichier un peu plus léger
 pdf-level-recommended-hint = Bien plus petit, pages nettes
 pdf-level-strong-hint = Taille minimale, images moins nettes
 compress-pdf-cta = { $count ->
@@ -279,7 +279,7 @@ compress-pdf-cta = { $count ->
   }
 compress-pdf-cta-plain = Compresser des PDF
 
-resize-by = Redimensionner par
+resize-by = Redimensionner selon
 resize-longest = Côté le plus long
 resize-width = Largeur
 resize-height = Hauteur
@@ -287,7 +287,7 @@ resize-percent = Pourcentage
 field-error-size = Saisissez un nombre entier entre 1 et 30000.
 field-error-percent = Saisissez un pourcentage entier entre 1 et 1000.
 do-not-enlarge = Ne pas agrandir
-do-not-enlarge-hint = Les images déjà plus petites que la cible restent telles quelles.
+do-not-enlarge-hint = Les images déjà plus petites que la taille choisie ne changent pas.
 unit-px = px
 unit-percent = %
 resize-cta = { $count ->
@@ -305,7 +305,7 @@ merge-cta = { $count ->
 merge-cta-plain = Fusionner des PDF
 
 split-mode = Comment découper
-split-every = Chaque page
+split-every = Page par page
 split-pages = Choisir des pages
 pages-to-extract = Pages à extraire
 pages-hint = Par exemple 1-3, 7, 10-12.
@@ -313,7 +313,7 @@ pages-error-missing = { $pages ->
     [one] Ce PDF a { $pages } page. La page { $page } n’existe pas.
    *[other] Ce PDF a { $pages } pages. La page { $page } n’existe pas.
   }
-pages-error-format = Utilisez des numéros et des plages, comme 1-3, 7, 10-12.
+pages-error-format = Écrivez les pages comme ceci : 1-3, 7, 10-12.
 split-cta-every = Découper en pages
 split-cta-pages = Extraire les pages
 
@@ -343,7 +343,7 @@ images-pdf-cta-plain = Créer le PDF
 
 ## IMG-02
 
-queue-item-kept-original = L’original est conservé — il était déjà aussi léger que possible.
+queue-item-kept-original = Original conservé : il était déjà aussi léger que possible.
 queue-item-larger-than-original = Un peu plus lourd que l’original, mais sans les informations de la photo.
 
 ## START-03
@@ -398,7 +398,7 @@ tool-download-video-keywords = lien youtube tiktok instagram soundcloud enregist
 
 dropped-title = Que voulez-vous faire ?
 dropped-cancel = Annuler
-dropped-empty = Déposez des fichiers n’importe où dans la fenêtre pour voir les outils adaptés.
+dropped-empty = Déposez des fichiers n’importe où dans la fenêtre pour voir ce que vous pouvez en faire.
 dropped-supported = Socle Tools ouvre les PDF, les images, les vidéos et l’audio.
 dropped-files-ready = { $count ->
     [one] 1 fichier prêt
@@ -441,7 +441,7 @@ dropped-notice-dismiss = Fermer
 ## START-02
 
 welcome-headline = Vos fichiers du quotidien, traités sur votre ordinateur.
-welcome-intro = Fusionnez des PDF, compressez des images, convertissez des vidéos et téléchargez des médias depuis un lien. Gratuit, open source, et à vous pour toujours.
+welcome-intro = Fusionnez des PDF, compressez des images, convertissez des vidéos et téléchargez des médias depuis un lien. Gratuit et open source.
 welcome-promise-private = Vos fichiers ne quittent jamais cet ordinateur
 welcome-promise-originals = Les originaux ne sont jamais modifiés
 welcome-promise-offline = Sans compte. Fonctionne hors ligne, sauf pour les téléchargements
@@ -462,10 +462,10 @@ theme-trigger = Thème : { $theme }
 about-version = Version { $version }
 about-download-support = Composant de téléchargement : version { $version }
 about-licence = Logiciel libre et open source sous licence GPL-3.0. Réalisé par Socle.
-about-third-party-licences = Licences tierces
+about-third-party-licences = Licences des logiciels tiers
 about-source-code = Code source
 about-problem-title = Quelque chose ne fonctionne pas ?
-about-problem-description = Votre signalement devient un ticket sur GitHub, pour que le problème soit corrigé dans une prochaine version. Il s’ouvre dans votre navigateur avec la version de l’application et votre système déjà remplis. Les noms et le contenu des fichiers ne sont jamais inclus, et rien n’est envoyé avant que vous ne validiez.
+about-problem-description = Signalez-le sur GitHub. Une page s’ouvre dans votre navigateur, avec la version de l’application et votre système déjà remplis. Elle ne dit rien de vos fichiers, et rien ne part sans votre validation.
 about-report = Signaler un problème
 report-email-prompt = Pas de compte GitHub ?
 report-email-link = Envoyer par e-mail
@@ -482,10 +482,10 @@ report-email-body-error =
 
     Ce qui s’est passé :
 
-about-open-logs = Ouvrir le dossier des journaux
+about-open-logs = Ouvrir leur dossier
 about-copy-diagnostic-info = Copier les informations de diagnostic
 about-copied = Copié
-about-copy-failed = Impossible de copier. Ouvrez plutôt le dossier des journaux.
+about-copy-failed = Impossible de copier. Ouvrez plutôt le dossier.
 about-diagnostic-info = Socle Tools { $version }
     Système : { $system }
 
@@ -494,38 +494,38 @@ about-diagnostic-info = Socle Tools { $version }
 ## JOB-09
 
 storage-total = Socle Tools utilise { $size }
-storage-reclaimable = { $size } peuvent être libérés. Vos fichiers et résultats ne sont pas comptés et ne sont jamais touchés.
+storage-reclaimable = Vous pouvez libérer { $size }. Vos fichiers et vos résultats ne sont jamais supprimés.
 storage-free-up = Libérer { $size }
 storage-free-up-none = Rien à libérer
 storage-freeing = Libération…
 storage-can-be-freed = Peut être libéré
 storage-essential = Essentiel
 storage-kept = Conservé
-storage-loading = Mesure de ce que l’application garde sur cet ordinateur…
-storage-load-error = Impossible de mesurer l’espace utilisé. Vos fichiers n’ont pas été touchés.
+storage-loading = Calcul de l’espace utilisé…
+storage-load-error = Impossible de calculer l’espace utilisé.
 storage-retry = Réessayer
 storage-clear = Vider
 storage-clear-category = Vider { $name }
 storage-clearing = Suppression…
-storage-cleared = { $size } libérés. Vos fichiers et résultats n’ont pas été touchés.
-storage-nothing-to-free = Plus rien à libérer. Vos fichiers et résultats n’ont pas été touchés.
-storage-components-name = Composants téléchargés
-storage-components-description = Des compléments téléchargés par certains outils. Téléchargés à nouveau seulement si vous en avez besoin.
+storage-cleared = { $size } libérés.
+storage-nothing-to-free = Plus rien à libérer.
+storage-components-name = Compléments téléchargés
+storage-components-description = Certains outils en ont besoin. Ils seront téléchargés à nouveau si nécessaire.
 storage-temporary-name = Fichiers temporaires
 storage-temporary-description = Laissés par des tâches annulées. Supprimés aussi à chaque démarrage de l’application.
-storage-logs-name = Journaux techniques
+storage-logs-name = Fichiers de diagnostic
 storage-logs-description = Utiles si vous signalez un problème.
 storage-job-history-name = Historique des tâches
 storage-job-history-description = Les tâches des 30 derniers jours.
 storage-essential-name = Socle Tools, ses outils et vos paramètres
 storage-essential-description = Tout ce dont l’application a besoin pour fonctionner. Supprimé seulement à la désinstallation.
 storage-legend-essential = Essentiel
-storage-legend-components = Composants
+storage-legend-components = Compléments
 storage-legend-temporary = Fichiers temporaires
-storage-legend-logs = Journaux
+storage-legend-logs = Diagnostic
 storage-legend-job-history = Historique
 storage-confirm-title = Libérer { $size } ?
-storage-confirm-body = Les fichiers temporaires, les journaux, l’historique des tâches et les composants téléchargés seront supprimés. Vos fichiers et résultats ne sont jamais touchés. Les composants seront téléchargés à nouveau seulement si un outil en a besoin.
+storage-confirm-body = Les fichiers temporaires, les fichiers de diagnostic, l’historique des tâches et les compléments seront supprimés, mais pas vos fichiers ni vos résultats. Les compléments seront téléchargés à nouveau si un outil en a besoin.
 storage-confirm-cancel = Annuler
 storage-confirm-action = Libérer
 error-storage-not-removable = L’application elle-même ne peut pas être supprimée.
@@ -535,10 +535,10 @@ dialog-close = Fermer
 output-folder-title = Destination des résultats
 output-folder-description = Les originaux ne sont jamais modifiés ni écrasés.
 output-folder-originals = Dossier des originaux
-output-folder-one = Un seul dossier
+output-folder-one = Autre dossier
 output-folder-change = Changer
 output-folder-choosing = Choix…
-output-folder-error = Impossible d’ouvrir le sélecteur de dossier. Réessayez.
+output-folder-error = La fenêtre de choix du dossier ne s’est pas ouverte. Réessayez.
 
 ## JOB-01
 
@@ -599,13 +599,13 @@ error-file-unreadable = Socle Tools n’a pas pu lire { $name }. Vérifiez que l
 error-path-not-local = { $name } désigne un périphérique, pas un fichier dans un dossier. Choisissez un fichier dans un dossier, puis réessayez.
 error-file-not-regular = { $name } n’est pas un fichier que Socle Tools peut traiter. Choisissez un fichier plutôt qu’un dossier ou un périphérique.
 error-operation-duplicate = L’application a trouvé deux fois le même outil et ne peut pas démarrer. Réinstallez Socle Tools, puis réessayez.
-error-output-create-failed = Le fichier de résultat n’a pas pu être créé. Vérifiez que le dossier de destination est accessible en écriture, puis réessayez.
+error-output-create-failed = Le fichier de résultat n’a pas pu être créé. Vérifiez que vous avez le droit d’enregistrer dans ce dossier, puis réessayez.
 error-output-name-invalid = Le nom de { $name } ne permet pas de créer le résultat. Renommez le fichier, puis réessayez.
 error-folder-unavailable = Le dossier de destination est inaccessible. Vérifiez qu’il existe et qu’il est disponible, puis réessayez.
 error-page-not-opened = La page n’a pas pu s’ouvrir dans votre navigateur.
 error-pdf-encrypted = { $name } est protégé par un mot de passe. Retirez d’abord le mot de passe, puis réessayez.
 error-file-damaged = { $name } semble endommagé. Essayez une autre copie du fichier.
-error-no-audio-track = { $name } n’a pas de son à extraire. Choisissez une vidéo qui contient une piste audio.
+error-no-audio-track = { $name } n’a pas de son à extraire. Choisissez une vidéo avec du son.
 error-same-format = { $name } est déjà dans ce format.
 error-file-missing = { $name } est introuvable. Vérifiez qu’il n’a pas été déplacé ou supprimé.
 error-permission-denied = Socle Tools n’a pas l’autorisation de lire { $name }. Vérifiez les permissions du fichier.
@@ -624,7 +624,7 @@ error-unknown = Un problème est survenu. Réessayez, et signalez-le s’il pers
 
 error-settings-language-unknown = Cette langue n’est pas disponible dans cette version. Choisissez-en une autre.
 error-settings-output-folder-invalid = Ce dossier ne peut pas être utilisé. Choisissez un dossier sur cet ordinateur.
-error-settings-newer-version = Ce fichier de paramètres a été écrit par une version plus récente de Socle Tools. Mettez l’application à jour pour modifier vos paramètres.
+error-settings-newer-version = Vos paramètres viennent d’une version plus récente de Socle Tools. Mettez l’application à jour pour les modifier.
 error-settings-save-failed = Vos paramètres n’ont pas pu être enregistrés. Vérifiez qu’il reste de la place sur le disque, puis réessayez.
 
 ## FND-07
@@ -639,7 +639,7 @@ error-file-kind-not-accepted = { $name } n’est pas un type de fichier que cet 
 error-unknown-tool = Cet outil n’est pas disponible dans cette version de l’application. Mettez Socle Tools à jour, puis réessayez.
 error-too-many-paths = Trop de fichiers ont été choisis en même temps. Choisissez moins de fichiers, puis réessayez.
 error-classify-failed = Socle Tools n’a pas pu vérifier les fichiers choisis. Réessayez.
-error-clipboard-unreadable = Rien à coller : le presse-papiers ne contient pas de texte. Copiez le lien de la page de la vidéo, puis réessayez.
+error-clipboard-unreadable = Rien à coller pour l’instant. Copiez le lien de la page de la vidéo, puis réessayez.
 error-test-wait-failed = Ce fichier de test a échoué exprès, pour vérifier comment la file d’attente affiche un échec.
 error-job-no-files = Aucun fichier n’a été choisi. Ajoutez au moins un fichier, puis réessayez.
 error-job-unknown = Cette tâche n’est plus dans la file d’attente.

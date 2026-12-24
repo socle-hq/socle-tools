@@ -88,7 +88,7 @@ describe('About', () => {
     resetStores()
     renderApp('/settings/about')
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Open logs folder' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Open their folder' }))
 
     expect(openLogs).toHaveBeenCalledOnce()
     openLogs.mockRestore()

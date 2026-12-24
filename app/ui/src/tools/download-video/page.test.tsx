@@ -103,9 +103,7 @@ describe('criterion DL-01: download a video from a link', () => {
     submitLink(LINK)
 
     expect(await screen.findByText('Respect the platform and the creator')).toBeTruthy()
-    expect(
-      screen.getByText('Download only what you have the right to keep. This reminder is shown only once.'),
-    ).toBeTruthy()
+    expect(screen.getByText('Download only what you have the right to keep.')).toBeTruthy()
     await waitFor(async () => {
       expect((await api.get_settings()).downloadReminderSeen).toBe(true)
     })
@@ -386,9 +384,7 @@ describe('criterion DL-05: choose quality and format', () => {
     expect(audio.getByText('MP3 audio')).toBeTruthy()
     expect(audio.getByText('MP3 · 192 kbps')).toBeTruthy()
     expect(audio.getByText('5 MB')).toBeTruthy()
-    expect(
-      screen.getByText('Sizes are estimates. Only the qualities this video offers are listed.'),
-    ).toBeTruthy()
+    expect(screen.getByText('Sizes are approximate.')).toBeTruthy()
   })
 
   it('DL-05 criterion 2: the best up to 1080p is selected and Recommended, the lowest is Smallest video', async () => {
@@ -399,7 +395,7 @@ describe('criterion DL-05: choose quality and format', () => {
     await screen.findByText('How to build a stone wall that lasts')
     expect(radio('1080').checked).toBe(true)
     expect(within(radio('1080').closest('label') as HTMLElement).getByText('Recommended')).toBeTruthy()
-    expect(within(radio('480').closest('label') as HTMLElement).getByText('Smallest video')).toBeTruthy()
+    expect(within(radio('480').closest('label') as HTMLElement).getByText('Smallest file')).toBeTruthy()
     expect(within(radio('2160').closest('label') as HTMLElement).queryByText('Recommended')).toBeNull()
   })
 
@@ -446,17 +442,17 @@ describe('criterion DL-05: choose quality and format', () => {
     await screen.findByText('How to build a stone wall that lasts')
 
     expect(
-      screen.queryByText('QuickTime Player might not open this quality. Most other video players can.'),
+      screen.queryByText('QuickTime Player might not play this quality. Most other video players can.'),
     ).toBeNull()
 
     fireEvent.click(radio('2160'))
     expect(
-      await screen.findByText('QuickTime Player might not open this quality. Most other video players can.'),
+      await screen.findByText('QuickTime Player might not play this quality. Most other video players can.'),
     ).toBeTruthy()
 
     fireEvent.click(radio('1080'))
     expect(
-      screen.queryByText('QuickTime Player might not open this quality. Most other video players can.'),
+      screen.queryByText('QuickTime Player might not play this quality. Most other video players can.'),
     ).toBeNull()
   })
 
@@ -469,7 +465,7 @@ describe('criterion DL-05: choose quality and format', () => {
 
     fireEvent.click(radio('2160'))
     expect(
-      screen.queryByText('QuickTime Player might not open this quality. Most other video players can.'),
+      screen.queryByText('QuickTime Player might not play this quality. Most other video players can.'),
     ).toBeNull()
   })
 })
@@ -663,7 +659,7 @@ describe('criterion DL-03: get the extra part only when a site needs it', () => 
 
     expect(
       await screen.findByText(
-        'The extra part arrived damaged and was deleted. Try again, and report the problem if it keeps happening.',
+        'The extra part was damaged during the download and was deleted. Try again, and report the problem if it keeps happening.',
       ),
     ).toBeTruthy()
     expect(startJob).not.toHaveBeenCalled()
@@ -745,9 +741,7 @@ describe('Paste reads the clipboard through the app, not the web view', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Paste' }))
 
     expect(
-      await screen.findByText(
-        'Nothing to paste: the clipboard holds no text. Copy the link of the video page, then try again.',
-      ),
+      await screen.findByText('Nothing to paste yet. Copy the link of the video page, then try again.'),
     ).toBeTruthy()
     expect(analyze).not.toHaveBeenCalled()
   })

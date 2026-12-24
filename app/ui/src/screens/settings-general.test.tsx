@@ -55,7 +55,7 @@ describe('criterion 4: a settings file from a newer version is refused with a cl
 
       const alert = await screen.findByRole('alert')
       expect(alert.textContent).toBe(
-        'This settings file was written by a newer version of Socle Tools. Update the app to change your settings.',
+        'Your settings come from a newer version of Socle Tools. Update the app to change them.',
       )
       expect(save).toHaveBeenCalledWith({ theme: 'dark' })
       expect(useSettingsStore.getState().settings.theme).toBe('dark')

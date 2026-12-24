@@ -16,7 +16,7 @@ describe('criterion 1: results go next to their originals by default', () => {
     expect(await screen.findByText('Where results go')).toBeTruthy()
 
     const originals = screen.getByRole('radio', { name: 'Same folder as the originals' })
-    const oneFolder = screen.getByRole('radio', { name: 'One folder' })
+    const oneFolder = screen.getByRole('radio', { name: 'Another folder' })
     expect(originals.getAttribute('aria-checked')).toBe('true')
     expect(oneFolder.getAttribute('aria-checked')).toBe('false')
     expect(useSettingsStore.getState().settings.outputFolder).toBeNull()
@@ -30,11 +30,11 @@ describe('criterion 2: a folder chosen in Settings receives the results', () => 
     renderApp('/settings')
 
     await screen.findByText('Where results go')
-    fireEvent.click(screen.getByRole('radio', { name: 'One folder' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'Another folder' }))
 
     expect(await screen.findByText('/Users/amina/Results')).toBeTruthy()
     expect(useSettingsStore.getState().settings.outputFolder).toBe('/Users/amina/Results')
-    expect(screen.getByRole('radio', { name: 'One folder' }).getAttribute('aria-checked')).toBe('true')
+    expect(screen.getByRole('radio', { name: 'Another folder' }).getAttribute('aria-checked')).toBe('true')
     expect(api.pick_folder).toHaveBeenCalledTimes(1)
 
     fireEvent.click(screen.getByRole('radio', { name: 'Same folder as the originals' }))
@@ -54,7 +54,7 @@ describe('criterion 2: a folder chosen in Settings receives the results', () => 
     renderApp('/settings')
 
     await screen.findByText('Where results go')
-    fireEvent.click(screen.getByRole('radio', { name: 'One folder' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'Another folder' }))
 
     await waitFor(() => {
       expect(api.pick_folder).toHaveBeenCalledTimes(1)

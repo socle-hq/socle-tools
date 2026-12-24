@@ -71,7 +71,7 @@ describe('criterion 1: a first launch plays the Socle animation and shows the lo
     expect(within(screen.getByRole('main')).getByRole('img', { name: 'Socle Tools' })).toBeTruthy()
     expect(
       screen.getByText(
-        'Merge PDFs, compress images, convert videos and download media from a link. Free, open source, and yours to keep.',
+        'Merge PDFs, compress images, convert videos and download media from a link. Free and open source.',
       ),
     ).toBeTruthy()
 

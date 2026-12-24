@@ -73,6 +73,6 @@ describe('JOB-04 criterion 2: a folder chosen on the tool screen is used for tha
 
     fireEvent.click(await screen.findByRole('button', { name: 'Change' }))
 
-    expect(await screen.findByText('Could not open the folder picker. Try again.')).toBeTruthy()
+    expect(await screen.findByText('The window to choose a folder did not open. Try again.')).toBeTruthy()
   })
 })

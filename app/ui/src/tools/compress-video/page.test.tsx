@@ -13,14 +13,14 @@ describe('criterion MEDIA-02: compress a video by intention', () => {
     openTool('video', 'compress-video')
     await screen.findByRole('heading', { name: 'Compress video' })
 
-    expect(screen.getByRole('radiogroup', { name: 'Preset' })).toBeTruthy()
-    for (const label of ['For a message', 'For an email', 'Target size', 'Lighter, same resolution']) {
+    expect(screen.getByRole('radiogroup', { name: 'What is the video for?' })).toBeTruthy()
+    for (const label of ['For a message', 'For an email', 'Specific size', 'Smaller file']) {
       expect(screen.getByRole('radio', { name: new RegExp(`^${label}`) })).toBeTruthy()
     }
     expect(screen.getByRole('radio', { name: /^For a message/ }).getAttribute('aria-checked')).toBe('true')
   })
 
-  it('MEDIA-02 criterion 3: Target size shows the MB field and sends the typed size', async () => {
+  it('MEDIA-02 criterion 3: Specific size shows the MB field and sends the typed size', async () => {
     const startJob = mockStartJob('done')
     openTool('video', 'compress-video')
     await screen.findByRole('heading', { name: 'Compress video' })
@@ -30,7 +30,7 @@ describe('criterion MEDIA-02: compress a video by intention', () => {
 
     expect(screen.queryByLabelText('Size in MB')).toBeNull()
 
-    fireEvent.click(screen.getByRole('radio', { name: /^Target size/ }))
+    fireEvent.click(screen.getByRole('radio', { name: /^Specific size/ }))
     const sizeField = screen.getByLabelText('Size in MB') as HTMLInputElement
     expect(sizeField.value).toBe('10')
     fireEvent.change(sizeField, { target: { value: '25' } })
@@ -49,7 +49,7 @@ describe('criterion MEDIA-02: compress a video by intention', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add videos' }))
     expect(await screen.findByText('clip.mov')).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('radio', { name: /^Target size/ }))
+    fireEvent.click(screen.getByRole('radio', { name: /^Specific size/ }))
     const button = screen.getByRole('button', { name: 'Compress video' }) as HTMLButtonElement
     const sizeField = screen.getByLabelText('Size in MB') as HTMLInputElement
 
@@ -62,7 +62,7 @@ describe('criterion MEDIA-02: compress a video by intention', () => {
     expect(button.disabled).toBe(false)
   })
 
-  it('MEDIA-02 criterion 4: a video too long for an email suggests trimming or Lighter, same resolution', async () => {
+  it('MEDIA-02 criterion 4: a video too long for an email suggests shortening it or Smaller file', async () => {
     openTool('video', 'compress-video')
     await screen.findByRole('heading', { name: 'Compress video' })
 
@@ -75,7 +75,7 @@ describe('criterion MEDIA-02: compress a video by intention', () => {
 
     expect(
       await screen.findByText(
-        'clip.mov is too long to reach this size at watchable quality. Trim it first, or choose Lighter, same resolution.',
+        'clip.mov is too long to look good at this size. Shorten the video first, or choose Smaller file.',
       ),
     ).toBeTruthy()
   })

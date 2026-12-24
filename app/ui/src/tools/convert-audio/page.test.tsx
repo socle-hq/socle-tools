@@ -96,12 +96,16 @@ describe('criterion MEDIA-06: convert audio between MP3, WAV, FLAC, AAC, OGG and
 
     fireEvent.click(screen.getByRole('radio', { name: 'FLAC' }))
     expect(
-      screen.getByText('A lossless format keeps the sound as it is and cannot restore what was lost.'),
+      screen.getByText(
+        'WAV and FLAC do not make the sound better: what the original file lost does not come back.',
+      ),
     ).toBeTruthy()
 
     fireEvent.click(screen.getByRole('radio', { name: 'WAV' }))
     expect(
-      screen.getByText('A lossless format keeps the sound as it is and cannot restore what was lost.'),
+      screen.getByText(
+        'WAV and FLAC do not make the sound better: what the original file lost does not come back.',
+      ),
     ).toBeTruthy()
   })
 })

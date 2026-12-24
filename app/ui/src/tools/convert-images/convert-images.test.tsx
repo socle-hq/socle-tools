@@ -61,11 +61,11 @@ describe('IMG-01 convert images', () => {
     openTool('images', 'convert-images')
     await addImages()
 
-    const keep = screen.getByRole('switch', { name: 'Keep metadata' })
+    const keep = screen.getByRole('switch', { name: 'Keep photo details' })
     expect(keep.getAttribute('aria-checked')).toBe('false')
     expect(
       screen.getByText(
-        'Off keeps the date taken and removes the GPS position. On keeps all the details the picture carries, GPS included.',
+        'Off: the date taken is kept, not the location. On: everything is kept, location included.',
       ),
     ).toBeTruthy()
 
@@ -105,7 +105,7 @@ describe('IMG-01 convert images', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: 'WEBP' }))
     expect(screen.queryByRole('slider', { name: /Quality/ })).toBeNull()
-    expect(screen.getByText('WEBP is lossless in this version, so quality does not apply.')).toBeTruthy()
+    expect(screen.getByText('WEBP images keep their full quality, so there is nothing to set.')).toBeTruthy()
 
     fireEvent.click(screen.getByRole('radio', { name: 'AVIF' }))
     expect(screen.getByRole('slider', { name: /Quality/ })).toBeTruthy()
