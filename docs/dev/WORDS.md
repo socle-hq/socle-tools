@@ -47,3 +47,4 @@ Never translated: Socle, Socle Tools, file names, formats.
 | Choose the tool, then the level | Neither was mentioned before | Choose a tool, then a level |
 | Windows and macOS ask you to confirm | macOS does not ask: it says the app is damaged | Windows and macOS show a warning |
 | If you see Apple M1, M2 or later | Leaves out Apple chips with another name | If the chip's name starts with Apple, like Apple M1 |
+| The new files appear next to the originals | Next to them where? Translated word for word, it made no sense | Your new files are ready, in the same folder as the originals |

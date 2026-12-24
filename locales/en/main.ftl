@@ -37,11 +37,11 @@ category-video-name = Video and audio
 ## Tools of 0.1
 
 tool-merge-pdf-name = Merge PDF
-tool-merge-pdf-description = Combine PDFs in order
+tool-merge-pdf-description = In the order you want
 tool-split-pdf-name = Split PDF
 tool-split-pdf-description = Extract pages
 tool-compress-pdf-name = Compress PDF
-tool-compress-pdf-description = Smaller for email
+tool-compress-pdf-description = Easier to send by email
 tool-pdf-images-name = PDF to images
 tool-pdf-images-description = PNG, JPG or WEBP
 tool-images-pdf-name = Images to PDF
@@ -49,13 +49,13 @@ tool-images-pdf-description = One page per image
 tool-convert-images-name = Convert images
 tool-convert-images-description = HEIC, WEBP, AVIF, PNG, JPG…
 tool-compress-images-name = Compress images
-tool-compress-images-description = Lighter, same look
+tool-compress-images-description = Smaller files, same look
 tool-resize-images-name = Resize images
-tool-resize-images-description = By width, height or percent
+tool-resize-images-description = By width, height or percentage
 tool-convert-video-name = Convert video
 tool-convert-video-description = MP4, MOV, MKV, AVI, WEBM
 tool-compress-video-name = Compress video
-tool-compress-video-description = For a message, an email or a target size
+tool-compress-video-description = For messages, emails or a specific size
 tool-extract-audio-name = Extract audio
 tool-extract-audio-description = MP3, M4A or WAV
 tool-convert-audio-name = Convert audio
@@ -75,7 +75,7 @@ settings-general-title = General
 settings-general-description = Language, theme and where your results go.
 
 storage-title = Storage
-storage-description = What the app keeps on this computer, and what can be freed.
+storage-description = What the app keeps on this computer, and what you can delete.
 
 about-title = About
 about-description = Version, licences and how to report a problem.
@@ -84,13 +84,13 @@ welcome-title = Welcome
 welcome-description = What the app does, in a few words.
 
 not-found-title = Page not found
-not-found-description = This page does not exist. Head back home.
+not-found-description = This page does not exist. Go back to Home.
 
 ## MEDIA-01
 
 files-empty-video = No video yet. Add one to start.
-files-empty-media = No video or audio yet. Add one to start.
-files-empty-audio = No audio yet. Add one to start.
+files-empty-media = No video or audio yet. Add a file to start.
+files-empty-audio = No audio yet. Add a file to start.
 add-videos = Add videos
 add-media = Add files
 add-audio = Add audio files
@@ -109,16 +109,16 @@ format-ogg = OGG
 
 convert-video-action = Convert video
 
-compress-video-preset = Preset
+compress-video-preset = What is the video for?
 compress-video-message = For a message
 compress-video-message-detail = Up to 720p · WhatsApp, Telegram, Signal, Messenger
 compress-video-email = For an email
 compress-video-email-detail = 18 MB or less · Gmail, Outlook
-compress-video-size = Target size
-compress-video-size-detail = Up to 720p · Discord, a form's upload limit
+compress-video-size = Specific size
+compress-video-size-detail = Up to 720p · Discord, a form with a size limit
 compress-video-size-label = Size in MB
-compress-video-lighter = Lighter, same resolution
-compress-video-lighter-detail = Keeps the picture size
+compress-video-lighter = Smaller file
+compress-video-lighter-detail = The picture keeps its dimensions
 compress-video-action = Compress video
 
 extract-audio-format = Format
@@ -126,7 +126,7 @@ extract-audio-action = Extract audio
 
 convert-audio-format = Format
 convert-audio-action = Convert audio
-convert-audio-lossless-note = A lossless format keeps the sound as it is and cannot restore what was lost.
+convert-audio-lossless-note = WAV and FLAC do not make the sound better: what the original file lost does not come back.
 file-same-format = Already in this format
 
 download-video-subtitle = From YouTube, TikTok, Instagram, Facebook, X, Vimeo…
@@ -142,11 +142,11 @@ download-kind-audio = Audio
 download-quality-audio-detail = MP3 · 192 kbps
 download-quality-resolution = { $height }p · { $format }
 download-recommended = Recommended
-download-smallest = Smallest video
-download-sizes-note = Sizes are estimates. Only the qualities this video offers are listed.
-download-quicktime-note = QuickTime Player might not open this quality. Most other video players can.
+download-smallest = Smallest file
+download-sizes-note = Sizes are approximate.
+download-quicktime-note = QuickTime Player might not play this quality. Most other video players can.
 download-reminder-title = Respect the platform and the creator
-download-reminder = Download only what you have the right to keep. This reminder is shown only once.
+download-reminder = Download only what you have the right to keep.
 download-component-title = Some sites need a small extra download the first time
 download-component-body = The download is about { $size }. It is saved once and reused for later downloads.
 download-component-download = Download
@@ -173,7 +173,7 @@ error-link-private = This video is private or no longer available. Check that it
 error-js-runtime-needed = This site needs a small extra part to download its videos.
 error-download-refused = The site refused to send this video for now. Wait a little and try again, or choose another quality.
 error-component-download-failed = The extra part could not be downloaded. Check your connection, then try again.
-error-component-damaged = The extra part arrived damaged and was deleted. Try again, and report the problem if it keeps happening.
+error-component-damaged = The extra part was damaged during the download and was deleted. Try again, and report the problem if it keeps happening.
 quality-4k = 4K
 quality-2k = 2K
 quality-full-hd = Full HD
@@ -185,7 +185,7 @@ duration-minutes-seconds = { $minutes } min { $seconds } s
 
 ## MEDIA-02
 
-error-video-too-long-for-preset = { $name } is too long to reach this size at watchable quality. Trim it first, or choose Lighter, same resolution.
+error-video-too-long-for-preset = { $name } is too long to look good at this size. Shorten the video first, or choose Smaller file.
 
 ## IMG-01
 
@@ -205,7 +205,7 @@ remove-file = Remove { $name }
 move-file = Move { $name }
 move-file-hint = Use the up and down arrow keys to move this file.
 file-moved = { $name } is now at position { $position } of { $total }.
-output-folder = Saved next to the originals, nothing is overwritten
+output-folder = Saved in the same folder as the originals, nothing is overwritten
 output-folder-in = Saved in { $folder }, nothing is overwritten
 job-queued = Waiting to start
 job-progress = { $progress }%
@@ -226,11 +226,11 @@ job-announce-failed = { $tool }: stopped
 error-not-smaller = { $name } is already as small as it can be, so the original was kept.
 file-unsupported-yet = Not supported yet. This format comes in a later version.
 error-image-format-unsupported = { $name } is in a picture format this tool cannot work on yet. This format comes in a later version.
-error-image-too-large = { $name } has too many pixels to be processed safely. Choose a smaller picture, then try again.
+error-image-too-large = { $name } is too large for this tool. Choose an image with smaller dimensions, then try again.
 error-image-unreadable = Socle Tools could not read { $name }. Check that the picture still opens, then try again.
 error-image-invalid-options = Some settings for this picture are not valid. Change them, then try again.
-error-image-encode-failed = The new picture could not be prepared. Try again, and report the problem if it keeps happening.
-error-image-write-failed = The new picture could not be saved. Check that the folder can be written to, then try again.
+error-image-encode-failed = The new picture could not be created. Try again, and report the problem if it keeps happening.
+error-image-write-failed = The new picture could not be saved. Check that you are allowed to save files in this folder, then try again.
 error-image-resize-failed = { $name } could not be resized. Try again, and report the problem if it keeps happening.
 
 format-pdf = PDF
@@ -245,11 +245,11 @@ format-bmp = BMP
 
 convert-to = Convert to
 quality = Quality
-quality-webp-lossless = WEBP is lossless in this version, so quality does not apply.
+quality-webp-lossless = WEBP images keep their full quality, so there is nothing to set.
 background = Background
 background-hint = Transparent areas use this colour.
-keep-metadata = Keep metadata
-keep-metadata-hint = Off keeps the date taken and removes the GPS position. On keeps all the details the picture carries, GPS included.
+keep-metadata = Keep photo details
+keep-metadata-hint = Off: the date taken is kept, not the location. On: everything is kept, location included.
 convert-cta = { $count ->
     [one] Convert { $count } image
    *[other] Convert { $count } images
@@ -262,15 +262,15 @@ level-recommended = Recommended
 level-strong = Strong
 images-level-recommended-hint = Much lighter, same look
 images-level-strong-hint = Smallest size, images less sharp
-allow-lossy-png = Allow lossy PNG
-allow-lossy-png-hint = On makes PNG images much lighter, but they lose a few colours.
+allow-lossy-png = Make PNG images even smaller
+allow-lossy-png-hint = The files are much smaller, but the images lose a few colours.
 compress-images-cta = { $count ->
     [one] Compress { $count } image
    *[other] Compress { $count } images
   }
 compress-images-cta-plain = Compress images
 
-pdf-level-light-hint = Best quality, smaller saving
+pdf-level-light-hint = Best quality, file a little smaller
 pdf-level-recommended-hint = Much smaller, pages stay sharp
 pdf-level-strong-hint = Smallest size, images less sharp
 compress-pdf-cta = { $count ->
@@ -287,7 +287,7 @@ resize-percent = Percent
 field-error-size = Enter a whole number between 1 and 30000.
 field-error-percent = Enter a whole percentage between 1 and 1000.
 do-not-enlarge = Do not enlarge
-do-not-enlarge-hint = Images already smaller than the target stay as they are.
+do-not-enlarge-hint = Images already smaller than the size you choose stay as they are.
 unit-px = px
 unit-percent = %
 resize-cta = { $count ->
@@ -305,7 +305,7 @@ merge-cta = { $count ->
 merge-cta-plain = Merge PDFs
 
 split-mode = How to split
-split-every = Every page
+split-every = Page by page
 split-pages = Choose pages
 pages-to-extract = Pages to extract
 pages-hint = For example 1-3, 7, 10-12.
@@ -313,7 +313,7 @@ pages-error-missing = { $pages ->
     [one] This PDF has { $pages } page. Page { $page } does not exist.
    *[other] This PDF has { $pages } pages. Page { $page } does not exist.
   }
-pages-error-format = Use page numbers and ranges, like 1-3, 7, 10-12.
+pages-error-format = Write the pages like this: 1-3, 7, 10-12.
 split-cta-every = Split into pages
 split-cta-pages = Extract pages
 
@@ -343,7 +343,7 @@ images-pdf-cta-plain = Create PDF
 
 ## IMG-02
 
-queue-item-kept-original = Original kept — it was already as small as it can be.
+queue-item-kept-original = Original kept: it was already as small as it can be.
 queue-item-larger-than-original = Slightly larger than the original, but without the photo’s details.
 
 ## START-03
@@ -441,7 +441,7 @@ dropped-notice-dismiss = Close
 ## START-02
 
 welcome-headline = Your everyday files, handled on your computer.
-welcome-intro = Merge PDFs, compress images, convert videos and download media from a link. Free, open source, and yours to keep.
+welcome-intro = Merge PDFs, compress images, convert videos and download media from a link. Free and open source.
 welcome-promise-private = Your files never leave this computer
 welcome-promise-originals = Originals are never changed
 welcome-promise-offline = No account. Works offline, except for downloads
@@ -465,7 +465,7 @@ about-licence = Free and open source software under the GPL-3.0. Made by Socle.
 about-third-party-licences = Third-party licences
 about-source-code = Source code
 about-problem-title = Something not working?
-about-problem-description = Your report becomes a ticket on GitHub, so the problem can be fixed in a future version. It opens in your browser with the app version and your system already filled in. File names and contents are never included, and nothing is sent until you submit it.
+about-problem-description = Tell us on GitHub. A page opens in your browser with the app version and your system already filled in. It says nothing about your files, and nothing is sent until you submit it.
 about-report = Report a problem
 report-email-prompt = No GitHub account?
 report-email-link = Send by email
@@ -482,10 +482,10 @@ report-email-body-error =
 
     What happened:
 
-about-open-logs = Open logs folder
+about-open-logs = Open their folder
 about-copy-diagnostic-info = Copy diagnostic info
 about-copied = Copied
-about-copy-failed = Could not copy. Open the logs folder instead.
+about-copy-failed = Could not copy. Open the folder instead.
 about-diagnostic-info = Socle Tools { $version }
     System: { $system }
 
@@ -494,38 +494,38 @@ about-diagnostic-info = Socle Tools { $version }
 ## JOB-09
 
 storage-total = Socle Tools uses { $size }
-storage-reclaimable = { $size } can be freed. Your files and results are not counted and are never touched.
+storage-reclaimable = You can free { $size }. Your files and results are never deleted.
 storage-free-up = Free up { $size }
 storage-free-up-none = Nothing to free
 storage-freeing = Freeing up…
 storage-can-be-freed = Can be freed
 storage-essential = Essential
 storage-kept = Kept
-storage-loading = Measuring what the app keeps on this computer…
-storage-load-error = Could not measure the space used. Your files are untouched.
+storage-loading = Measuring the space used…
+storage-load-error = Could not measure the space used.
 storage-retry = Try again
 storage-clear = Clear
 storage-clear-category = Clear { $name }
 storage-clearing = Clearing…
-storage-cleared = { $size } freed. Your files and results were not touched.
-storage-nothing-to-free = Nothing left to free. Your files and results were not touched.
-storage-components-name = Downloaded components
-storage-components-description = Extra parts that some tools downloaded. Downloaded again only if you need them.
+storage-cleared = { $size } freed.
+storage-nothing-to-free = Nothing left to free.
+storage-components-name = Extra parts
+storage-components-description = Some tools downloaded them. They download again only if you need them.
 storage-temporary-name = Temporary files
 storage-temporary-description = Left by jobs that were cancelled. Also deleted each time the app starts.
-storage-logs-name = Technical logs
+storage-logs-name = Diagnostic files
 storage-logs-description = Useful if you report a problem.
 storage-job-history-name = Job history
 storage-job-history-description = The last 30 days of jobs.
 storage-essential-name = Socle Tools, its tools and your settings
 storage-essential-description = Everything the app needs to work. Removed only when you uninstall it.
 storage-legend-essential = Essential
-storage-legend-components = Components
+storage-legend-components = Extra parts
 storage-legend-temporary = Temporary files
-storage-legend-logs = Logs
+storage-legend-logs = Diagnostic files
 storage-legend-job-history = Job history
 storage-confirm-title = Free up { $size }?
-storage-confirm-body = Temporary files, logs, job history and downloaded components will be deleted. Your files and results are never touched. Components download again only if a tool needs them.
+storage-confirm-body = Temporary files, diagnostic files, job history and extra parts will be deleted, but not your files or results. Extra parts download again if a tool needs them.
 storage-confirm-cancel = Cancel
 storage-confirm-action = Free up
 error-storage-not-removable = The app itself cannot be removed.
@@ -534,11 +534,11 @@ dialog-close = Close
 
 output-folder-title = Where results go
 output-folder-description = Originals are never changed or overwritten.
-output-folder-originals = Next to originals
-output-folder-one = One folder
+output-folder-originals = Same folder as the originals
+output-folder-one = Another folder
 output-folder-change = Change
 output-folder-choosing = Choosing…
-output-folder-error = Could not open the folder picker. Try again.
+output-folder-error = The window to choose a folder did not open. Try again.
 
 ## JOB-01
 
@@ -599,13 +599,13 @@ error-file-unreadable = Socle Tools could not read { $name }. Check that the fil
 error-path-not-local = { $name } points to a device, not to a file in a folder. Choose a file from a folder, then try again.
 error-file-not-regular = { $name } is not a file Socle Tools can work on. Choose a file rather than a folder or a device.
 error-operation-duplicate = The app found the same tool twice and cannot start. Reinstall Socle Tools, then try again.
-error-output-create-failed = The result file could not be created. Check that the destination folder can be written to, then try again.
+error-output-create-failed = The result file could not be created. Check that you are allowed to save files in this folder, then try again.
 error-output-name-invalid = The name of { $name } cannot be used for the result. Rename the file, then try again.
 error-folder-unavailable = The destination folder cannot be reached. Check that it exists and is available, then try again.
 error-page-not-opened = The page could not be opened in your browser.
 error-pdf-encrypted = { $name } is protected by a password. Remove the password first, then try again.
 error-file-damaged = { $name } seems damaged. Try another copy of the file.
-error-no-audio-track = { $name } has no sound to extract. Choose a video that has an audio track.
+error-no-audio-track = { $name } has no sound to extract. Choose a video with sound.
 error-same-format = { $name } is already in this format.
 error-file-missing = { $name } cannot be found any more. Check that it has not been moved or deleted.
 error-permission-denied = Socle Tools is not allowed to read { $name }. Check the file's permissions.
@@ -624,7 +624,7 @@ error-unknown = Something went wrong. Try again, and report the problem if it ke
 
 error-settings-language-unknown = This language is not available in this version. Choose another one.
 error-settings-output-folder-invalid = This folder cannot be used. Choose a folder on this computer.
-error-settings-newer-version = This settings file was written by a newer version of Socle Tools. Update the app to change your settings.
+error-settings-newer-version = Your settings come from a newer version of Socle Tools. Update the app to change them.
 error-settings-save-failed = Your settings could not be saved. Check that there is free space on the disk, then try again.
 
 ## FND-07
@@ -639,7 +639,7 @@ error-file-kind-not-accepted = { $name } is not a kind of file this tool can wor
 error-unknown-tool = This tool is not available in this version of the app. Update Socle Tools, then try again.
 error-too-many-paths = Too many files were chosen at once. Choose fewer files, then try again.
 error-classify-failed = Socle Tools could not check the chosen files. Try again.
-error-clipboard-unreadable = Nothing to paste: the clipboard holds no text. Copy the link of the video page, then try again.
+error-clipboard-unreadable = Nothing to paste yet. Copy the link of the video page, then try again.
 error-test-wait-failed = This test file failed on purpose, to check how the queue shows a failure.
 error-job-no-files = No file was chosen. Add at least one file, then try again.
 error-job-unknown = This job is no longer in the queue.

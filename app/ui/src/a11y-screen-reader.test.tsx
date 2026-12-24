@@ -321,7 +321,7 @@ describe('criterion 2: every control has a meaningful label and progress is anno
     expect(describedBy).toBeTruthy()
 
     const destination = describedBy ? document.getElementById(describedBy) : null
-    expect(destination?.textContent).toBe('Saved next to the originals, nothing is overwritten')
+    expect(destination?.textContent).toBe('Saved in the same folder as the originals, nothing is overwritten')
   })
 
   it('announces the new position after a keyboard move in Merge PDF and Images to PDF', async () => {

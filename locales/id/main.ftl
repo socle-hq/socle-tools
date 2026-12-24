@@ -37,13 +37,13 @@ category-video-name = Video dan audio
 ## Tools of 0.1
 
 tool-merge-pdf-name = Gabungkan PDF
-tool-merge-pdf-description = Gabungkan PDF sesuai urutan
+tool-merge-pdf-description = Sesuai urutan yang Anda mau
 tool-split-pdf-name = Pisahkan PDF
-tool-split-pdf-description = Ambil halaman
+tool-split-pdf-description = Ambil halaman yang Anda perlukan
 tool-compress-pdf-name = Kompres PDF
-tool-compress-pdf-description = Lebih kecil untuk email
+tool-compress-pdf-description = Lebih mudah dikirim lewat email
 tool-pdf-images-name = PDF ke gambar
-tool-pdf-images-description = PNG, JPG atau WEBP
+tool-pdf-images-description = PNG, JPG, atau WEBP
 tool-images-pdf-name = Gambar ke PDF
 tool-images-pdf-description = Satu halaman per gambar
 tool-convert-images-name = Konversi gambar
@@ -51,15 +51,15 @@ tool-convert-images-description = HEIC, WEBP, AVIF, PNG, JPG…
 tool-compress-images-name = Kompres gambar
 tool-compress-images-description = Lebih ringan, tampilan sama
 tool-resize-images-name = Ubah ukuran gambar
-tool-resize-images-description = Berdasarkan lebar, tinggi atau persen
+tool-resize-images-description = Menurut lebar, tinggi, atau persentase
 tool-convert-video-name = Konversi video
 tool-convert-video-description = MP4, MOV, MKV, AVI, WEBM
 tool-compress-video-name = Kompres video
-tool-compress-video-description = Untuk pesan, email atau ukuran target
+tool-compress-video-description = Pesan, email, atau ukuran tertentu
 tool-extract-audio-name = Ekstrak audio
-tool-extract-audio-description = MP3, M4A atau WAV
+tool-extract-audio-description = MP3, M4A, atau WAV
 tool-convert-audio-name = Konversi audio
-tool-convert-audio-description = MP3, WAV, FLAC, AAC, OGG atau M4A
+tool-convert-audio-description = MP3, WAV, FLAC, AAC, OGG, atau M4A
 tool-download-video-name = Unduh media
 tool-download-video-description = Dari tautan video atau audio
 
@@ -72,13 +72,13 @@ queue-title = Antrean
 settings-title = Pengaturan
 settings-nav-general = Umum
 settings-general-title = Umum
-settings-general-description = Bahasa, tema dan tempat hasil Anda disimpan.
+settings-general-description = Bahasa, tema, dan tempat hasil Anda disimpan.
 
 storage-title = Penyimpanan
-storage-description = Yang disimpan aplikasi di komputer ini, dan yang bisa dibebaskan.
+storage-description = Yang disimpan aplikasi di komputer ini, dan yang bisa Anda hapus.
 
 about-title = Tentang
-about-description = Versi, lisensi dan cara melaporkan masalah.
+about-description = Versi, lisensi, dan cara melaporkan masalah.
 
 welcome-title = Selamat datang
 welcome-description = Apa yang dilakukan aplikasi, dalam beberapa kata.
@@ -89,8 +89,8 @@ not-found-description = Halaman ini tidak ada. Kembali ke beranda.
 ## MEDIA-01
 
 files-empty-video = Belum ada video. Tambahkan satu untuk memulai.
-files-empty-media = Belum ada video atau audio. Tambahkan satu untuk memulai.
-files-empty-audio = Belum ada audio. Tambahkan satu untuk memulai.
+files-empty-media = Belum ada video atau audio. Tambahkan file untuk memulai.
+files-empty-audio = Belum ada audio. Tambahkan file untuk memulai.
 add-videos = Tambahkan video
 add-media = Tambahkan file
 add-audio = Tambahkan file audio
@@ -109,16 +109,16 @@ format-ogg = OGG
 
 convert-video-action = Konversi video
 
-compress-video-preset = Preset
+compress-video-preset = Untuk apa videonya?
 compress-video-message = Untuk pesan
 compress-video-message-detail = Hingga 720p · WhatsApp, Telegram, Signal, Messenger
 compress-video-email = Untuk email
 compress-video-email-detail = 18 MB atau kurang · Gmail, Outlook
-compress-video-size = Ukuran target
-compress-video-size-detail = Hingga 720p · Discord, batas unggah formulir
+compress-video-size = Ukuran tertentu
+compress-video-size-detail = Hingga 720p · Discord, formulir dengan batas ukuran
 compress-video-size-label = Ukuran dalam MB
-compress-video-lighter = Lebih ringan, resolusi sama
-compress-video-lighter-detail = Ukuran gambar tetap
+compress-video-lighter = File lebih kecil
+compress-video-lighter-detail = Dimensi gambar tidak berubah
 compress-video-action = Kompres video
 
 extract-audio-format = Format
@@ -126,7 +126,7 @@ extract-audio-action = Ekstrak audio
 
 convert-audio-format = Format
 convert-audio-action = Konversi audio
-convert-audio-lossless-note = Format tanpa kehilangan kualitas menjaga suara apa adanya dan tidak bisa mengembalikan yang sudah hilang.
+convert-audio-lossless-note = WAV dan FLAC tidak membuat suara lebih baik: bagian suara yang sudah hilang di file asli tidak bisa kembali.
 file-same-format = Sudah dalam format ini
 
 download-video-subtitle = Dari YouTube, TikTok, Instagram, Facebook, X, Vimeo…
@@ -142,20 +142,20 @@ download-kind-audio = Audio
 download-quality-audio-detail = MP3 · 192 kbps
 download-quality-resolution = { $height }p · { $format }
 download-recommended = Disarankan
-download-smallest = Video terkecil
-download-sizes-note = Ukuran hanya perkiraan. Hanya kualitas yang tersedia untuk video ini yang ditampilkan.
-download-quicktime-note = QuickTime Player mungkin tidak bisa membuka kualitas ini. Sebagian besar pemutar video lain bisa.
+download-smallest = File terkecil
+download-sizes-note = Ukuran hanya perkiraan.
+download-quicktime-note = QuickTime Player mungkin tidak bisa memutar kualitas ini. Sebagian besar pemutar video lain bisa.
 download-reminder-title = Hormati platform dan kreatornya
-download-reminder = Unduh hanya konten yang berhak Anda simpan. Pengingat ini hanya ditampilkan sekali.
-download-component-title = Beberapa situs memerlukan unduhan tambahan kecil saat pertama kali
+download-reminder = Unduh hanya konten yang berhak Anda simpan.
+download-component-title = Beberapa situs memerlukan komponen kecil saat pertama kali
 download-component-body = Ukurannya sekitar { $size }. Disimpan sekali dan dipakai ulang untuk unduhan berikutnya.
 download-component-download = Unduh
 download-component-not-now = Nanti saja
 download-component-cancel = Batal
 download-component-retry = Coba lagi
-download-component-installing = Mengunduh bagian tambahan… { $progress }%
-download-component-progress-label = Mengunduh bagian tambahan
-download-component-offer = Unduh bagian tambahan
+download-component-installing = Mengunduh komponen… { $progress }%
+download-component-progress-label = Mengunduh komponen
+download-component-offer = Unduh komponen
 download-saved = Disimpan di Unduhan
 download-duration-unknown = Durasi tidak diketahui
 download-finishing = Menyelesaikan…
@@ -170,10 +170,10 @@ download-action-audio-no-size = Unduh audio
 download-action-idle = Unduh
 error-link-unsupported = Tautan ini tidak bisa diunduh. Salin alamat halaman video, lalu coba lagi.
 error-link-private = Video ini bersifat privat atau sudah tidak tersedia. Pastikan video itu bisa dibuka di peramban Anda.
-error-js-runtime-needed = Situs ini memerlukan bagian tambahan kecil untuk mengunduh videonya.
+error-js-runtime-needed = Situs ini memerlukan komponen kecil agar videonya bisa diunduh.
 error-download-refused = Situs menolak mengirim video ini untuk saat ini. Tunggu sebentar lalu coba lagi, atau pilih kualitas lain.
-error-component-download-failed = Bagian tambahan tidak bisa diunduh. Periksa koneksi Anda, lalu coba lagi.
-error-component-damaged = Bagian tambahan tiba dalam keadaan rusak dan telah dihapus. Coba lagi, dan laporkan masalahnya jika terus terjadi.
+error-component-download-failed = Komponen tidak bisa diunduh. Periksa koneksi Anda, lalu coba lagi.
+error-component-damaged = Komponen rusak saat diunduh dan telah dihapus. Coba lagi, dan laporkan masalahnya jika terus terjadi.
 quality-4k = 4K
 quality-2k = 2K
 quality-full-hd = Full HD
@@ -185,7 +185,7 @@ duration-minutes-seconds = { $minutes } mnt { $seconds } dtk
 
 ## MEDIA-02
 
-error-video-too-long-for-preset = { $name } terlalu panjang untuk mencapai ukuran ini dengan kualitas yang layak ditonton. Potong dulu, atau pilih “Lebih ringan, resolusi sama”.
+error-video-too-long-for-preset = { $name } terlalu panjang untuk tetap bagus dengan ukuran ini. Potong videonya dulu, atau pilih “File lebih kecil”.
 
 ## IMG-01
 
@@ -226,11 +226,11 @@ job-announce-failed = { $tool }: berhenti
 error-not-smaller = { $name } sudah sekecil mungkin, jadi file asli dipertahankan.
 file-unsupported-yet = Belum didukung. Format ini hadir di versi mendatang.
 error-image-format-unsupported = { $name } ada dalam format gambar yang belum bisa diproses alat ini. Dukungannya hadir di versi mendatang.
-error-image-too-large = { $name } memiliki terlalu banyak piksel untuk diproses dengan aman. Pilih gambar yang lebih kecil, lalu coba lagi.
+error-image-too-large = { $name } terlalu besar untuk alat ini. Pilih gambar dengan dimensi lebih kecil, lalu coba lagi.
 error-image-unreadable = Socle Tools tidak dapat membaca { $name }. Pastikan gambar itu masih bisa dibuka, lalu coba lagi.
 error-image-invalid-options = Beberapa pengaturan untuk gambar ini tidak valid. Ubah pengaturannya, lalu coba lagi.
-error-image-encode-failed = Gambar baru tidak bisa disiapkan. Coba lagi, dan laporkan masalahnya jika terus terjadi.
-error-image-write-failed = Gambar baru tidak bisa disimpan. Pastikan folder bisa ditulisi, lalu coba lagi.
+error-image-encode-failed = Gambar baru tidak bisa dibuat. Coba lagi, dan laporkan masalahnya jika terus terjadi.
+error-image-write-failed = Gambar baru tidak bisa disimpan. Pastikan Anda boleh menyimpan file di folder ini, lalu coba lagi.
 error-image-resize-failed = { $name } tidak bisa diubah ukurannya. Coba lagi, dan laporkan masalahnya jika terus terjadi.
 
 format-pdf = PDF
@@ -245,11 +245,11 @@ format-bmp = BMP
 
 convert-to = Konversi ke
 quality = Kualitas
-quality-webp-lossless = WEBP tanpa kehilangan kualitas pada versi ini, jadi kualitas tidak berlaku.
+quality-webp-lossless = Gambar WEBP tetap berkualitas penuh, jadi tidak ada yang perlu diatur.
 background = Latar belakang
-background-hint = Area transparan memakai warna ini.
-keep-metadata = Pertahankan metadata
-keep-metadata-hint = Mati: tanggal pengambilan dipertahankan dan posisi GPS dihapus. Nyala: semua detail yang ada pada gambar dipertahankan, termasuk GPS.
+background-hint = Area transparan akan diberi warna ini.
+keep-metadata = Simpan info foto
+keep-metadata-hint = Mati: tanggal foto disimpan, lokasinya tidak. Nyala: semuanya disimpan, termasuk lokasi.
 convert-cta = { $count ->
     [one] Konversi { $count } gambar
    *[other] Konversi { $count } gambar
@@ -262,15 +262,15 @@ level-recommended = Disarankan
 level-strong = Kuat
 images-level-recommended-hint = Jauh lebih ringan, tampilan sama
 images-level-strong-hint = Ukuran terkecil, gambar kurang tajam
-allow-lossy-png = Izinkan PNG dengan kehilangan kualitas
-allow-lossy-png-hint = Nyala: PNG jauh lebih ringan, tetapi kehilangan beberapa warna.
+allow-lossy-png = Perkecil lagi gambar PNG
+allow-lossy-png-hint = File jauh lebih kecil, tetapi gambar kehilangan beberapa warna.
 compress-images-cta = { $count ->
     [one] Kompres { $count } gambar
    *[other] Kompres { $count } gambar
   }
 compress-images-cta-plain = Kompres gambar
 
-pdf-level-light-hint = Kualitas terbaik, penghematan lebih kecil
+pdf-level-light-hint = Kualitas terbaik, file sedikit lebih kecil
 pdf-level-recommended-hint = Jauh lebih kecil, halaman tetap tajam
 pdf-level-strong-hint = Ukuran terkecil, gambar kurang tajam
 compress-pdf-cta = { $count ->
@@ -285,9 +285,9 @@ resize-width = Lebar
 resize-height = Tinggi
 resize-percent = Persen
 field-error-size = Masukkan bilangan bulat antara 1 dan 30000.
-field-error-percent = Masukkan persentase bilangan bulat antara 1 dan 1000.
+field-error-percent = Masukkan persentase antara 1 dan 1000, tanpa desimal.
 do-not-enlarge = Jangan perbesar
-do-not-enlarge-hint = Gambar yang sudah lebih kecil dari target dibiarkan apa adanya.
+do-not-enlarge-hint = Gambar yang sudah lebih kecil dari ukuran pilihan Anda tidak berubah.
 unit-px = px
 unit-percent = %
 resize-cta = { $count ->
@@ -305,7 +305,7 @@ merge-cta = { $count ->
 merge-cta-plain = Gabungkan PDF
 
 split-mode = Cara memisahkan
-split-every = Setiap halaman
+split-every = Per halaman
 split-pages = Pilih halaman
 pages-to-extract = Halaman yang akan diambil
 pages-hint = Misalnya 1-3, 7, 10-12.
@@ -313,7 +313,7 @@ pages-error-missing = { $pages ->
     [one] PDF ini memiliki { $pages } halaman. Halaman { $page } tidak ada.
    *[other] PDF ini memiliki { $pages } halaman. Halaman { $page } tidak ada.
   }
-pages-error-format = Gunakan nomor halaman dan rentang, seperti 1-3, 7, 10-12.
+pages-error-format = Tulis halaman seperti ini: 1-3, 7, 10-12.
 split-cta-every = Pisahkan menjadi halaman
 split-cta-pages = Ambil halaman
 
@@ -343,7 +343,7 @@ images-pdf-cta-plain = Buat PDF
 
 ## IMG-02
 
-queue-item-kept-original = File asli dipertahankan, karena file itu memang sudah sekecil mungkin.
+queue-item-kept-original = File asli dipertahankan karena sudah sekecil mungkin.
 queue-item-larger-than-original = Sedikit lebih besar dari file asli, tetapi tanpa detail foto.
 
 ## START-03
@@ -399,7 +399,7 @@ tool-download-video-keywords = tautan youtube tiktok instagram soundcloud simpan
 dropped-title = Apa yang ingin Anda lakukan?
 dropped-cancel = Batal
 dropped-empty = Letakkan file di mana saja di jendela untuk melihat alat yang sesuai.
-dropped-supported = Socle Tools membuka PDF, gambar, video dan audio.
+dropped-supported = Socle Tools membuka PDF, gambar, video, dan audio.
 dropped-files-ready = { $count ->
     [one] 1 file siap
    *[other] { $count } file siap
@@ -422,7 +422,7 @@ dropped-kind-audio = { $count ->
   }
 dropped-summary-formats = { $summary } ({ $formats })
 dropped-for-kind = Untuk { $kind }
-dropped-unsupported = File ini belum didukung: { $names }. Socle Tools membuka PDF, gambar, video dan audio.
+dropped-unsupported = File ini belum didukung: { $names }. Socle Tools membuka PDF, gambar, video, dan audio.
 dropped-unreadable = Socle Tools tidak dapat membuka { $names }. Letakkan file, bukan folder, dan pastikan setiap file masih bisa dibuka.
 dropped-notice-added = { $count ->
     [one] 1 file ditambahkan ke “{ $tool }”
@@ -438,7 +438,7 @@ dropped-notice-dismiss = Tutup
 ## START-02
 
 welcome-headline = File sehari-hari, diproses di komputer Anda.
-welcome-intro = Gabungkan PDF, kompres gambar, konversi video, dan unduh media dari tautan. Gratis, open source, dan milik Anda selamanya.
+welcome-intro = Gabungkan PDF, kompres gambar, konversi video, dan unduh media dari tautan. Gratis dan open source.
 welcome-promise-private = File Anda tidak pernah meninggalkan komputer ini
 welcome-promise-originals = File asli tidak pernah diubah
 welcome-promise-offline = Tanpa akun. Berfungsi offline, kecuali untuk mengunduh
@@ -462,7 +462,7 @@ about-licence = Perangkat lunak bebas dan open source di bawah GPL-3.0. Dibuat o
 about-third-party-licences = Lisensi pihak ketiga
 about-source-code = Kode sumber
 about-problem-title = Ada yang tidak berfungsi?
-about-problem-description = Laporan Anda menjadi tiket di GitHub, agar masalahnya bisa diperbaiki di versi mendatang. Laporan akan terbuka di peramban Anda dengan versi aplikasi dan sistem Anda sudah terisi. Nama dan isi file tidak pernah disertakan, dan tidak ada yang dikirim sebelum Anda mengirimkannya.
+about-problem-description = Laporkan di GitHub. Sebuah halaman terbuka di peramban Anda dengan versi aplikasi dan sistem yang sudah terisi. Tidak ada info tentang file Anda di sana, dan tidak ada yang terkirim sebelum Anda mengirimkannya.
 about-report = Laporkan masalah
 report-email-prompt = Tidak punya akun GitHub?
 report-email-link = Kirim lewat email
@@ -479,10 +479,10 @@ report-email-body-error =
 
     Yang terjadi:
 
-about-open-logs = Buka folder log
+about-open-logs = Buka foldernya
 about-copy-diagnostic-info = Salin info diagnostik
 about-copied = Disalin
-about-copy-failed = Tidak dapat menyalin. Buka folder log sebagai gantinya.
+about-copy-failed = Tidak dapat menyalin. Buka foldernya saja.
 about-diagnostic-info = Socle Tools { $version }
     Sistem: { $system }
 
@@ -491,38 +491,38 @@ about-diagnostic-info = Socle Tools { $version }
 ## JOB-09
 
 storage-total = Socle Tools memakai { $size }
-storage-reclaimable = { $size } bisa dibebaskan. File dan hasil Anda tidak dihitung dan tidak pernah disentuh.
+storage-reclaimable = Anda bisa membebaskan { $size }. File dan hasil Anda tidak pernah dihapus.
 storage-free-up = Bebaskan { $size }
 storage-free-up-none = Tidak ada yang bisa dibebaskan
 storage-freeing = Membebaskan…
 storage-can-be-freed = Bisa dibebaskan
 storage-essential = Diperlukan
 storage-kept = Dipertahankan
-storage-loading = Mengukur apa yang disimpan aplikasi di komputer ini…
-storage-load-error = Ruang yang dipakai tidak dapat diukur. File Anda tidak tersentuh.
+storage-loading = Menghitung ruang yang dipakai…
+storage-load-error = Ruang yang dipakai tidak dapat dihitung.
 storage-retry = Coba lagi
 storage-clear = Kosongkan
 storage-clear-category = Kosongkan { $name }
 storage-clearing = Mengosongkan…
-storage-cleared = { $size } dibebaskan. File dan hasil Anda tidak tersentuh.
-storage-nothing-to-free = Tidak ada lagi yang bisa dibebaskan. File dan hasil Anda tidak tersentuh.
+storage-cleared = { $size } dibebaskan.
+storage-nothing-to-free = Tidak ada lagi yang bisa dibebaskan.
 storage-components-name = Komponen yang diunduh
-storage-components-description = Bagian tambahan yang kemudian diunduh oleh beberapa alat. Diunduh lagi hanya jika Anda membutuhkannya.
+storage-components-description = Diperlukan oleh beberapa alat. Diunduh lagi jika dibutuhkan.
 storage-temporary-name = File sementara
-storage-temporary-description = Ditinggalkan oleh tugas yang dibatalkan. Juga dihapus setiap kali aplikasi dimulai.
-storage-logs-name = Log teknis
+storage-temporary-description = Sisa tugas yang dibatalkan. Juga dihapus setiap kali aplikasi dibuka.
+storage-logs-name = File diagnostik
 storage-logs-description = Berguna jika Anda melaporkan masalah.
 storage-job-history-name = Riwayat tugas
 storage-job-history-description = Tugas dalam 30 hari terakhir.
-storage-essential-name = Socle Tools, alatnya dan pengaturan Anda
+storage-essential-name = Socle Tools, alatnya, dan pengaturan Anda
 storage-essential-description = Semua yang dibutuhkan aplikasi untuk bekerja. Hanya dihapus saat Anda mencopotnya.
 storage-legend-essential = Diperlukan
 storage-legend-components = Komponen
 storage-legend-temporary = File sementara
-storage-legend-logs = Log
+storage-legend-logs = Diagnostik
 storage-legend-job-history = Riwayat tugas
 storage-confirm-title = Bebaskan { $size }?
-storage-confirm-body = File sementara, log, riwayat tugas dan komponen yang diunduh akan dihapus. File dan hasil Anda tidak pernah disentuh. Komponen hanya diunduh lagi jika sebuah alat membutuhkannya.
+storage-confirm-body = File sementara, file diagnostik, riwayat tugas, dan komponen yang diunduh akan dihapus, tetapi file dan hasil Anda tidak. Komponen diunduh lagi jika sebuah alat membutuhkannya.
 storage-confirm-cancel = Batal
 storage-confirm-action = Bebaskan
 error-storage-not-removable = Aplikasinya sendiri tidak bisa dihapus.
@@ -532,10 +532,10 @@ dialog-close = Tutup
 output-folder-title = Tempat hasil disimpan
 output-folder-description = File asli tidak pernah diubah atau ditimpa.
 output-folder-originals = Di folder file asli
-output-folder-one = Satu folder
+output-folder-one = Folder lain
 output-folder-change = Ubah
 output-folder-choosing = Memilih…
-output-folder-error = Pemilih folder tidak dapat dibuka. Coba lagi.
+output-folder-error = Jendela untuk memilih folder tidak terbuka. Coba lagi.
 
 ## JOB-01
 
@@ -596,13 +596,13 @@ error-file-unreadable = Socle Tools tidak dapat membaca { $name }. Pastikan file
 error-path-not-local = { $name } menunjuk ke perangkat, bukan file dalam sebuah folder. Pilih file dari sebuah folder, lalu coba lagi.
 error-file-not-regular = { $name } bukan file yang bisa diproses Socle Tools. Pilih file, bukan folder atau perangkat.
 error-operation-duplicate = Aplikasi menemukan alat yang sama dua kali dan tidak dapat dimulai. Pasang ulang Socle Tools, lalu coba lagi.
-error-output-create-failed = File hasil tidak dapat dibuat. Pastikan folder tujuan bisa ditulisi, lalu coba lagi.
+error-output-create-failed = File hasil tidak dapat dibuat. Pastikan Anda boleh menyimpan file di folder ini, lalu coba lagi.
 error-output-name-invalid = Nama { $name } tidak dapat dipakai untuk hasil. Ganti nama file, lalu coba lagi.
 error-folder-unavailable = Folder tujuan tidak dapat dijangkau. Pastikan folder itu ada dan tersedia, lalu coba lagi.
 error-page-not-opened = Halaman tidak dapat dibuka di peramban Anda.
 error-pdf-encrypted = { $name } dilindungi kata sandi. Hapus kata sandinya dulu, lalu coba lagi.
 error-file-damaged = { $name } tampaknya rusak. Coba salinan file yang lain.
-error-no-audio-track = { $name } tidak punya suara untuk diambil. Pilih video yang memiliki trek audio.
+error-no-audio-track = { $name } tidak punya suara. Pilih video yang ada suaranya.
 error-same-format = { $name } sudah dalam format ini.
 error-file-missing = { $name } tidak ditemukan lagi. Pastikan file itu belum dipindahkan atau dihapus.
 error-permission-denied = Socle Tools tidak diizinkan membaca { $name }. Periksa izin file.
@@ -621,7 +621,7 @@ error-unknown = Terjadi kesalahan. Coba lagi, dan laporkan masalahnya jika terus
 
 error-settings-language-unknown = Bahasa ini tidak tersedia di versi ini. Pilih bahasa lain.
 error-settings-output-folder-invalid = Folder ini tidak dapat dipakai. Pilih folder di komputer ini.
-error-settings-newer-version = File pengaturan ini ditulis oleh versi Socle Tools yang lebih baru. Perbarui aplikasi untuk mengubah pengaturan Anda.
+error-settings-newer-version = Pengaturan Anda berasal dari versi Socle Tools yang lebih baru. Perbarui aplikasi untuk mengubahnya.
 error-settings-save-failed = Pengaturan Anda tidak dapat disimpan. Pastikan ada ruang kosong di disk, lalu coba lagi.
 
 ## FND-07
@@ -636,12 +636,12 @@ error-file-kind-not-accepted = { $name } bukan jenis file yang bisa diproses ala
 error-unknown-tool = Alat ini tidak tersedia di versi aplikasi ini. Perbarui Socle Tools, lalu coba lagi.
 error-too-many-paths = Terlalu banyak file dipilih sekaligus. Pilih lebih sedikit file, lalu coba lagi.
 error-classify-failed = Socle Tools tidak dapat memeriksa file yang dipilih. Coba lagi.
-error-clipboard-unreadable = Tidak ada yang bisa ditempel: papan klip tidak berisi teks. Salin tautan halaman video, lalu coba lagi.
+error-clipboard-unreadable = Belum ada yang bisa ditempel. Salin tautan halaman video, lalu coba lagi.
 error-test-wait-failed = File uji ini sengaja dibuat gagal, untuk memeriksa bagaimana antrean menampilkan kegagalan.
 error-job-no-files = Tidak ada file yang dipilih. Tambahkan setidaknya satu file, lalu coba lagi.
 error-job-unknown = Tugas ini tidak ada lagi di antrean.
 error-job-not-finished = Tugas ini masih berjalan. Batalkan dulu, atau tunggu sampai selesai.
-error-path-not-allowed = Socle Tools hanya bisa membuka file yang Anda tambahkan dan hasil yang dibuatnya. Tambahkan file itu lagi, lalu coba lagi.
+error-path-not-allowed = Socle Tools hanya bisa membuka file yang Anda tambahkan dan hasil yang dibuatnya. Tambahkan lagi file itu, lalu coba lagi.
 error-output-missing = Hasil ini tidak dapat ditemukan lagi. Pastikan hasil itu belum dipindahkan atau dihapus.
 
 ## UPD-01 / UPD-07
@@ -675,5 +675,5 @@ quit-body = { $count ->
     [one] { $count } tugas masih berjalan atau menunggu. Keluar akan menghentikannya; file yang sudah selesai tetap disimpan.
    *[other] { $count } tugas masih berjalan atau menunggu. Keluar akan menghentikannya; file yang sudah selesai tetap disimpan.
   }
-quit-keep-working = Tetap bekerja
+quit-keep-working = Jangan keluar
 quit-anyway = Tetap keluar

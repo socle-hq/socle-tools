@@ -76,7 +76,7 @@ describe('START-12 criterion 2: no filler line under the title of sidebar pages'
     resetStores()
     renderApp('/tools/pdf/compress-pdf')
     await screen.findByRole('heading', { name: 'Compress PDF' })
-    expect(screen.getByText('Smaller for email')).toBeTruthy()
+    expect(screen.getByText('Easier to send by email')).toBeTruthy()
   })
 })
 

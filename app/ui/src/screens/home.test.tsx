@@ -85,7 +85,7 @@ describe('START-03 criterion 2: typing everyday words finds the right tool', () 
     fireEvent.change(input, { target: { value: 'smaller' } })
 
     const first = await screen.findByRole('option', { name: /Compress PDF/ })
-    expect(first.textContent).toContain('Smaller for email')
+    expect(first.textContent).toContain('Easier to send by email')
     expect(screen.getAllByRole('option').length).toBeGreaterThan(1)
 
     fireEvent.keyDown(input, { key: 'ArrowDown' })

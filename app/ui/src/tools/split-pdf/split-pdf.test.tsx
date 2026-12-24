@@ -22,7 +22,7 @@ describe('PDF-02 split a PDF or extract pages', () => {
     openTool('pdf', 'split-pdf')
     await addPdfs('Add a PDF')
 
-    expect(screen.getByRole('radio', { name: 'Every page' }).getAttribute('aria-checked')).toBe('true')
+    expect(screen.getByRole('radio', { name: 'Page by page' }).getAttribute('aria-checked')).toBe('true')
 
     const start = mockStartJob('done')
     fireEvent.click(screen.getByRole('button', { name: 'Split into pages' }))

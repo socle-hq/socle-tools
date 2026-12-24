@@ -72,9 +72,7 @@ describe('criterion MEDIA-03: extract the audio of a video', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Extract audio' }))
 
     expect(
-      await screen.findByText(
-        'interview.mp4 has no sound to extract. Choose a video that has an audio track.',
-      ),
+      await screen.findByText('interview.mp4 has no sound to extract. Choose a video with sound.'),
     ).toBeTruthy()
   })
 })

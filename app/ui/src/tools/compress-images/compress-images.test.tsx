@@ -53,7 +53,7 @@ describe('IMG-02 compress images', () => {
     openTool('images', 'compress-images')
     await addImages()
 
-    const lossy = screen.getByRole('switch', { name: 'Allow lossy PNG' })
+    const lossy = screen.getByRole('switch', { name: 'Make PNG images even smaller' })
     expect(lossy.getAttribute('aria-checked')).toBe('false')
 
     fireEvent.click(lossy)
@@ -97,7 +97,7 @@ describe('IMG-02 compress images', () => {
 
     expect(
       await screen.findByText(
-        'beach.jpg has too many pixels to be processed safely. Choose a smaller picture, then try again.',
+        'beach.jpg is too large for this tool. Choose an image with smaller dimensions, then try again.',
       ),
     ).toBeTruthy()
   })

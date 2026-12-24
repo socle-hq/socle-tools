@@ -51,7 +51,7 @@ describe('JOB-09 criterion 1: Storage lists each category with its size and the 
     renderApp('/settings/storage')
 
     expect(await screen.findByText('Socle Tools uses 307 MB')).toBeTruthy()
-    expect(screen.getByText(/138 MB can be freed/)).toBeTruthy()
+    expect(screen.getByText(/You can free 138 MB/)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Free up 138 MB' })).toBeTruthy()
 
     const sizes = ['74 MB', '41 MB', '16 MB', '7 MB', '169 MB']
@@ -59,9 +59,9 @@ describe('JOB-09 criterion 1: Storage lists each category with its size and the 
       expect(screen.getByText(new RegExp(`^${size}$`))).toBeTruthy()
     }
     for (const name of [
-      'Downloaded components',
+      'Extra parts',
       'Temporary files',
-      'Technical logs',
+      'Diagnostic files',
       'Job history',
       'Socle Tools, its tools and your settings',
     ]) {
@@ -93,8 +93,8 @@ describe('JOB-09 criterion 2: Clear deletes only that category and updates its s
       expect(within(rowOf('Clear Temporary files')).getByText(/^0 B$/)).toBeTruthy()
     })
     expect(api.clear_storage).toHaveBeenCalledWith('temporary')
-    expect(within(rowOf('Clear Downloaded components')).getByText(/^74 MB$/)).toBeTruthy()
-    expect(within(rowOf('Clear Technical logs')).getByText(/^16 MB$/)).toBeTruthy()
+    expect(within(rowOf('Clear Extra parts')).getByText(/^74 MB$/)).toBeTruthy()
+    expect(within(rowOf('Clear Diagnostic files')).getByText(/^16 MB$/)).toBeTruthy()
     expect(screen.getByText(/^169 MB$/)).toBeTruthy()
   })
 
@@ -104,10 +104,10 @@ describe('JOB-09 criterion 2: Clear deletes only that category and updates its s
     renderApp('/settings/storage')
 
     await screen.findByText('Socle Tools uses 307 MB')
-    fireEvent.click(screen.getByRole('button', { name: 'Clear Downloaded components' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear Extra parts' }))
 
     await waitFor(() => {
-      expect(within(rowOf('Clear Downloaded components')).getByText(/^0 B$/)).toBeTruthy()
+      expect(within(rowOf('Clear Extra parts')).getByText(/^0 B$/)).toBeTruthy()
     })
     expect(api.clear_storage).toHaveBeenCalledWith('components')
     expect(within(rowOf('Clear Temporary files')).getByText(/^41 MB$/)).toBeTruthy()
@@ -125,16 +125,16 @@ describe('JOB-09 criterion 3: Free up space clears everything removable and show
     fireEvent.click(screen.getByRole('button', { name: 'Free up 138 MB' }))
 
     const dialog = screen.getByRole('dialog', { name: 'Free up 138 MB?' })
-    expect(within(dialog).getByText(/Temporary files, logs, job history/)).toBeTruthy()
+    expect(within(dialog).getByText(/Temporary files, diagnostic files, job history/)).toBeTruthy()
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Free up' }))
 
-    expect(await screen.findByText(/138 MB freed. Your files and results were not touched./)).toBeTruthy()
+    expect(await screen.findByText(/138 MB freed./)).toBeTruthy()
     expect(api.free_up_space).toHaveBeenCalledTimes(1)
-    for (const button of ['Clear Temporary files', 'Clear Technical logs', 'Clear Job history']) {
+    for (const button of ['Clear Temporary files', 'Clear Diagnostic files', 'Clear Job history']) {
       expect(within(rowOf(button)).getByText(/^0 B$/)).toBeTruthy()
     }
-    expect(within(rowOf('Clear Downloaded components')).getByText(/^0 B$/)).toBeTruthy()
+    expect(within(rowOf('Clear Extra parts')).getByText(/^0 B$/)).toBeTruthy()
     expect(screen.getByText('Socle Tools uses 169 MB')).toBeTruthy()
     expect(screen.queryByRole('dialog')).toBeNull()
   })
@@ -148,11 +148,11 @@ describe('a refused clear shows its message', () => {
     renderApp('/settings/storage')
 
     await screen.findByText('Socle Tools uses 307 MB')
-    fireEvent.click(screen.getByRole('button', { name: 'Clear Technical logs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear Diagnostic files' }))
 
     const alert = await screen.findByRole('alert')
     expect(alert.textContent).toBe('Some files could not be removed. Try again, or restart the app.')
-    expect(within(rowOf('Clear Technical logs')).getByText(/^16 MB$/)).toBeTruthy()
+    expect(within(rowOf('Clear Diagnostic files')).getByText(/^16 MB$/)).toBeTruthy()
   })
 })
 
@@ -176,14 +176,14 @@ describe('DL-03 criterion 3: the downloaded component is listed in Storage and c
     renderApp('/settings/storage')
 
     await screen.findByText('Socle Tools uses 307 MB')
-    const row = rowOf('Clear Downloaded components')
-    expect(within(row).getByText('Downloaded components')).toBeTruthy()
+    const row = rowOf('Clear Extra parts')
+    expect(within(row).getByText('Extra parts')).toBeTruthy()
     expect(within(row).getByText(/^74 MB$/)).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Clear Downloaded components' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear Extra parts' }))
 
     await waitFor(() => {
-      expect(within(rowOf('Clear Downloaded components')).getByText(/^0 B$/)).toBeTruthy()
+      expect(within(rowOf('Clear Extra parts')).getByText(/^0 B$/)).toBeTruthy()
     })
     expect(api.clear_storage).toHaveBeenCalledWith('components')
   })
@@ -197,13 +197,11 @@ describe('JOB-09 criterion 4: files and results are never deleted', () => {
     resetStores()
     renderApp('/settings/storage')
 
-    expect(
-      await screen.findByText(/Your files and results are not counted and are never touched/),
-    ).toBeTruthy()
+    expect(await screen.findByText(/Your files and results are never deleted/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Free up 138 MB' }))
     fireEvent.click(screen.getByRole('button', { name: 'Free up' }))
 
-    expect(await screen.findByText(/138 MB freed\. Your files and results were not touched\./)).toBeTruthy()
+    expect(await screen.findByText(/138 MB freed\./)).toBeTruthy()
     expect(pickFiles).not.toHaveBeenCalled()
     expect(reveal).not.toHaveBeenCalled()
   })
@@ -245,7 +243,7 @@ describe('START-16 criterion 3: clearing shows a toast that closes on its own or
     await act(async () => {})
 
     const toast = screen.getByRole('status')
-    expect(within(toast).getByText(/41 MB freed\. Your files and results were not touched\./)).toBeTruthy()
+    expect(within(toast).getByText(/41 MB freed\./)).toBeTruthy()
     expect(within(toast).getByRole('button', { name: 'Close' })).toBeTruthy()
 
     // The close button dismisses it at once.
@@ -253,7 +251,7 @@ describe('START-16 criterion 3: clearing shows a toast that closes on its own or
     expect(screen.queryByRole('status')).toBeNull()
 
     // A second clear dismisses itself after five seconds.
-    fireEvent.click(screen.getByRole('button', { name: 'Clear Downloaded components' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear Extra parts' }))
     await act(async () => {})
     expect(screen.getByRole('status')).toBeTruthy()
 

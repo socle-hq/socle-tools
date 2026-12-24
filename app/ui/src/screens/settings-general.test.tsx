@@ -55,7 +55,7 @@ describe('criterion 4: a settings file from a newer version is refused with a cl
 
       const alert = await screen.findByRole('alert')
       expect(alert.textContent).toBe(
-        'This settings file was written by a newer version of Socle Tools. Update the app to change your settings.',
+        'Your settings come from a newer version of Socle Tools. Update the app to change them.',
       )
       expect(save).toHaveBeenCalledWith({ theme: 'dark' })
       expect(useSettingsStore.getState().settings.theme).toBe('dark')
@@ -78,7 +78,7 @@ describe('criterion 5: Settings matches the prototype where a review noted a gap
     expect(general.getByText('Where results go')).toBeTruthy()
 
     const group = general.getByRole('radiogroup', { name: 'Where results go' })
-    const selected = within(group).getByRole('radio', { name: 'Next to originals' })
+    const selected = within(group).getByRole('radio', { name: 'Same folder as the originals' })
     expect(selected.className).toContain('focus-visible:ring-2')
     expect(selected.getAttribute('aria-checked')).toBe('true')
   })
