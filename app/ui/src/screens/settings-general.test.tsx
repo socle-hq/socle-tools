@@ -78,7 +78,7 @@ describe('criterion 5: Settings matches the prototype where a review noted a gap
     expect(general.getByText('Where results go')).toBeTruthy()
 
     const group = general.getByRole('radiogroup', { name: 'Where results go' })
-    const selected = within(group).getByRole('radio', { name: 'Next to originals' })
+    const selected = within(group).getByRole('radio', { name: 'Same folder as the originals' })
     expect(selected.className).toContain('focus-visible:ring-2')
     expect(selected.getAttribute('aria-checked')).toBe('true')
   })

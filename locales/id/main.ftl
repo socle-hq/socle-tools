@@ -37,13 +37,13 @@ category-video-name = Video dan audio
 ## Tools of 0.1
 
 tool-merge-pdf-name = Gabungkan PDF
-tool-merge-pdf-description = Gabungkan PDF sesuai urutan
+tool-merge-pdf-description = Sesuai urutan yang Anda mau
 tool-split-pdf-name = Pisahkan PDF
-tool-split-pdf-description = Ambil halaman
+tool-split-pdf-description = Ambil halaman yang Anda perlukan
 tool-compress-pdf-name = Kompres PDF
-tool-compress-pdf-description = Lebih kecil untuk email
+tool-compress-pdf-description = Lebih mudah dikirim lewat email
 tool-pdf-images-name = PDF ke gambar
-tool-pdf-images-description = PNG, JPG atau WEBP
+tool-pdf-images-description = PNG, JPG, atau WEBP
 tool-images-pdf-name = Gambar ke PDF
 tool-images-pdf-description = Satu halaman per gambar
 tool-convert-images-name = Konversi gambar
@@ -51,15 +51,15 @@ tool-convert-images-description = HEIC, WEBP, AVIF, PNG, JPG…
 tool-compress-images-name = Kompres gambar
 tool-compress-images-description = Lebih ringan, tampilan sama
 tool-resize-images-name = Ubah ukuran gambar
-tool-resize-images-description = Berdasarkan lebar, tinggi atau persen
+tool-resize-images-description = Menurut lebar, tinggi, atau persentase
 tool-convert-video-name = Konversi video
 tool-convert-video-description = MP4, MOV, MKV, AVI, WEBM
 tool-compress-video-name = Kompres video
-tool-compress-video-description = Untuk pesan, email atau ukuran target
+tool-compress-video-description = Pesan, email, atau ukuran tertentu
 tool-extract-audio-name = Ekstrak audio
-tool-extract-audio-description = MP3, M4A atau WAV
+tool-extract-audio-description = MP3, M4A, atau WAV
 tool-convert-audio-name = Konversi audio
-tool-convert-audio-description = MP3, WAV, FLAC, AAC, OGG atau M4A
+tool-convert-audio-description = MP3, WAV, FLAC, AAC, OGG, atau M4A
 tool-download-video-name = Unduh media
 tool-download-video-description = Dari tautan video atau audio
 

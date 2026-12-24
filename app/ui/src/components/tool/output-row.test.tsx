@@ -16,7 +16,7 @@ describe('JOB-04 criterion 1: by default results are saved next to the originals
     openTool('pdf', 'compress-pdf')
     await addPdfs()
 
-    expect(screen.getByText('Saved next to the originals, nothing is overwritten')).toBeTruthy()
+    expect(screen.getByText('Saved in the same folder as the originals, nothing is overwritten')).toBeTruthy()
 
     const start = mockStartJob('done')
     fireEvent.click(screen.getByRole('button', { name: 'Compress 3 PDFs' }))
@@ -64,7 +64,7 @@ describe('JOB-04 criterion 2: a folder chosen on the tool screen is used for tha
     await waitFor(() => {
       expect(api.pick_folder).toHaveBeenCalledTimes(1)
     })
-    expect(screen.getByText('Saved next to the originals, nothing is overwritten')).toBeTruthy()
+    expect(screen.getByText('Saved in the same folder as the originals, nothing is overwritten')).toBeTruthy()
   })
 
   it('says so when the folder picker cannot open', async () => {

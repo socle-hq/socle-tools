@@ -9,13 +9,13 @@ afterEach(() => {
 })
 
 describe('criterion 1: results go next to their originals by default', () => {
-  it('selects Next to originals and stores no folder', async () => {
+  it('selects Same folder as the originals and stores no folder', async () => {
     resetStores()
     renderApp('/settings')
 
     expect(await screen.findByText('Where results go')).toBeTruthy()
 
-    const originals = screen.getByRole('radio', { name: 'Next to originals' })
+    const originals = screen.getByRole('radio', { name: 'Same folder as the originals' })
     const oneFolder = screen.getByRole('radio', { name: 'One folder' })
     expect(originals.getAttribute('aria-checked')).toBe('true')
     expect(oneFolder.getAttribute('aria-checked')).toBe('false')
@@ -37,13 +37,15 @@ describe('criterion 2: a folder chosen in Settings receives the results', () => 
     expect(screen.getByRole('radio', { name: 'One folder' }).getAttribute('aria-checked')).toBe('true')
     expect(api.pick_folder).toHaveBeenCalledTimes(1)
 
-    fireEvent.click(screen.getByRole('radio', { name: 'Next to originals' }))
+    fireEvent.click(screen.getByRole('radio', { name: 'Same folder as the originals' }))
 
     await waitFor(() => {
       expect(useSettingsStore.getState().settings.outputFolder).toBeNull()
     })
     expect(screen.queryByText('/Users/amina/Results')).toBeNull()
-    expect(screen.getByRole('radio', { name: 'Next to originals' }).getAttribute('aria-checked')).toBe('true')
+    expect(
+      screen.getByRole('radio', { name: 'Same folder as the originals' }).getAttribute('aria-checked'),
+    ).toBe('true')
   })
 
   it('keeps next to originals when the folder picker is cancelled', async () => {
@@ -58,6 +60,8 @@ describe('criterion 2: a folder chosen in Settings receives the results', () => 
       expect(api.pick_folder).toHaveBeenCalledTimes(1)
     })
     expect(useSettingsStore.getState().settings.outputFolder).toBeNull()
-    expect(screen.getByRole('radio', { name: 'Next to originals' }).getAttribute('aria-checked')).toBe('true')
+    expect(
+      screen.getByRole('radio', { name: 'Same folder as the originals' }).getAttribute('aria-checked'),
+    ).toBe('true')
   })
 })
