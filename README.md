@@ -75,4 +75,4 @@ Bug reports and ideas are welcome; pull requests are not open yet. Without a Git
 
 ## Licence
 
-The code is under the [GNU General Public License v3.0](LICENSE). The names Socle and Socle Tools and their logos are trademarks, not covered by this licence: see [TRADEMARKS.md](TRADEMARKS.md).
+The code is under the [GNU General Public License v3.0 only](LICENSE). The names Socle and Socle Tools and their logos are trademarks, not covered by this licence: see [TRADEMARKS.md](TRADEMARKS.md).
