@@ -8,7 +8,7 @@ La première version de Socle Tools.
 
 ### Nouveau
 
-- **PDF** : fusionner, diviser, compresser, transformer des pages en images et des images en PDF.
+- **PDF** : fusionner, découper, compresser, transformer des pages en images et des images en PDF.
 - **Images** : convertir (photos d’iPhone comprises), compresser, redimensionner.
 - **Vidéo et audio** : convertir, compresser une vidéo, extraire le son.
 - **Téléchargement** : enregistrer une vidéo ou son audio depuis un lien.
