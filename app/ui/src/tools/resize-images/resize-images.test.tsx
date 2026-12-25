@@ -83,6 +83,22 @@ describe('IMG-03 resize images', () => {
     expect(startInput(start).options).toMatchObject({ do_not_enlarge: true })
   })
 
+  it('a percentage enlarges when asked, without the Do not enlarge option', async () => {
+    openTool('images', 'resize-images')
+    await addImages()
+    fireEvent.click(screen.getByRole('radio', { name: 'Percent' }))
+    expect(screen.queryByRole('switch', { name: 'Do not enlarge' })).toBeNull()
+
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: '150' } })
+    const start = mockStartJob('done')
+    fireEvent.click(resizeButton())
+
+    await waitFor(() => {
+      expect(start).toHaveBeenCalled()
+    })
+    expect(startInput(start).options).toMatchObject({ value: 150, do_not_enlarge: false })
+  })
+
   it('refuses a size the engine would reject', async () => {
     openTool('images', 'resize-images')
     await addImages()
