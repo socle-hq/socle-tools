@@ -19,7 +19,7 @@ describe('JOB-04 criterion 1: by default results are saved next to the originals
     expect(screen.getByText('Saved in the same folder as the originals, nothing is overwritten')).toBeTruthy()
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: 'Compress 3 PDFs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -39,7 +39,7 @@ describe('JOB-04 criterion 2: a folder chosen on the tool screen is used for tha
     expect(await screen.findByText(`Saved in ${RESULTS}, nothing is overwritten`)).toBeTruthy()
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: 'Compress 3 PDFs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()

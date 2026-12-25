@@ -49,7 +49,7 @@ export function ConvertVideoPage() {
             }}
           >
             <ArrowLeftRight className="size-4" aria-hidden />
-            {t('convert-video-action')}
+            {t('action-convert')}
           </Button>
         </Panel>
       </ToolLayout>

@@ -108,7 +108,7 @@ export function SplitPdfPage() {
               void tool.start(options)
             }}
           >
-            {t(mode === 'every' ? 'split-cta-every' : 'split-cta-pages')}
+            {t(mode === 'every' ? 'action-split' : 'action-extract-pages')}
           </Button>
         </Panel>
       </ToolLayout>

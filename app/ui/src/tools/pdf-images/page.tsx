@@ -22,7 +22,6 @@ export function PdfImagesPage() {
   const [resolution, setResolution] = useState<Resolution>('150')
   const [quality, setQuality] = useState(85)
 
-  const pageCount = tool.files[0]?.pages ?? null
   const options: PdfToImagesOptions =
     format === 'jpg' ? { format, dpi: Number(resolution), quality } : { format, dpi: Number(resolution) }
 
@@ -76,7 +75,7 @@ export function PdfImagesPage() {
               void tool.start(options)
             }}
           >
-            {pageCount ? t('pdf-images-cta', { count: pageCount }) : t('pdf-images-cta-plain')}
+            {t('action-create-images')}
           </Button>
         </Panel>
       </ToolLayout>

@@ -52,9 +52,7 @@ export function CompressPdfPage() {
               void tool.start(options)
             }}
           >
-            {tool.files.length > 0
-              ? t('compress-pdf-cta', { count: tool.files.length })
-              : t('compress-pdf-cta-plain')}
+            {t('action-compress')}
           </Button>
         </Panel>
       </ToolLayout>

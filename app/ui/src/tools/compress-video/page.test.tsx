@@ -35,7 +35,7 @@ describe('criterion MEDIA-02: compress a video by intention', () => {
     expect(sizeField.value).toBe('10')
     fireEvent.change(sizeField, { target: { value: '25' } })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Compress video' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
     await waitFor(() => {
       expect(startJob).toHaveBeenCalled()
     })
@@ -50,7 +50,7 @@ describe('criterion MEDIA-02: compress a video by intention', () => {
     expect(await screen.findByText('clip.mov')).toBeTruthy()
 
     fireEvent.click(screen.getByRole('radio', { name: /^Specific size/ }))
-    const button = screen.getByRole('button', { name: 'Compress video' }) as HTMLButtonElement
+    const button = screen.getByRole('button', { name: 'Compress' }) as HTMLButtonElement
     const sizeField = screen.getByLabelText('Size in MB') as HTMLInputElement
 
     expect(button.disabled).toBe(false)
@@ -71,7 +71,7 @@ describe('criterion MEDIA-02: compress a video by intention', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: /^For an email/ }))
     mockStartJob('failed', { code: 'video-too-long-for-preset', args: { name: 'clip.mov' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Compress video' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     expect(
       await screen.findByText(

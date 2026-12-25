@@ -71,7 +71,7 @@ export function CompressVideoPage() {
             }}
           >
             <Film className="size-4" aria-hidden />
-            {t('compress-video-action')}
+            {t('action-compress')}
           </Button>
         </Panel>
       </ToolLayout>

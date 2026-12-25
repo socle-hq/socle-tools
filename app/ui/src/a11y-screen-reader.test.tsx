@@ -151,7 +151,7 @@ describe('criterion 2: every control has a meaningful label and progress is anno
     await addPdfs()
     mockStartJob('running')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Compress 3 PDFs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     const bar = await screen.findByRole('progressbar')
     expect(bar.getAttribute('aria-label')).toMatch(/progress$/)

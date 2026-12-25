@@ -25,7 +25,7 @@ describe('PDF-02 split a PDF or extract pages', () => {
     expect(screen.getByRole('radio', { name: 'Page by page' }).getAttribute('aria-checked')).toBe('true')
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: 'Split into pages' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Split' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()

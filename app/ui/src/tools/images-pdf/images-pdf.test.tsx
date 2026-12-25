@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { operationOf } from '@/lib/catalog'
 import { addImages, dragRow, fileNames, mockStartJob, openTool, startInput } from '@/test/tool-helpers'
 
-const CREATE_PDF = /^Create a PDF from \d+ images$/
+const CREATE_PDF = 'Create PDF'
 
 afterEach(() => {
   vi.restoreAllMocks()

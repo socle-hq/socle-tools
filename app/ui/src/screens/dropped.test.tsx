@@ -68,7 +68,8 @@ describe('START-04: choosing a tool for dropped files shows no notice', () => {
     await screen.findByRole('heading', { name: HOME_HEADING })
 
     dropFiles('scan.pdf', 'photo.png')
-    fireEvent.click(await screen.findByRole('link', { name: /Compress PDF/ }))
+    await screen.findByRole('heading', { name: 'What do you want to do?' })
+    fireEvent.click(screen.getByRole('link', { name: /Compress PDF/ }))
 
     expect(await screen.findByRole('heading', { name: 'Compress PDF' })).toBeTruthy()
     expect(fileNames()).toEqual(['scan.pdf'])

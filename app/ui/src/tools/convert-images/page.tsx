@@ -125,7 +125,7 @@ export function ConvertImagesPage() {
               void tool.start(options)
             }}
           >
-            {supported > 0 ? t('convert-cta', { count: supported }) : t('convert-cta-plain')}
+            {t('action-convert')}
           </Button>
         </Panel>
       </ToolLayout>

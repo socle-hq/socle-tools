@@ -101,7 +101,7 @@ export function ResizeImagesPage() {
               void tool.start(options)
             }}
           >
-            {supported > 0 ? t('resize-cta', { count: supported }) : t('resize-cta-plain')}
+            {t('action-resize')}
           </Button>
         </Panel>
       </ToolLayout>
