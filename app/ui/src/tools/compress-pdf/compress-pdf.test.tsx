@@ -17,7 +17,7 @@ describe('PDF-03 compress a PDF', () => {
     expect(screen.getByRole('radio', { name: /^Recommended/ }).getAttribute('aria-checked')).toBe('true')
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: 'Compress 3 PDFs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -44,7 +44,7 @@ describe('PDF-03 compress a PDF', () => {
       }
       expect(screen.getByRole('radio', { name: new RegExp(`^${label}`) })).toBeTruthy()
       fireEvent.click(screen.getByRole('radio', { name: new RegExp(`^${label}`) }))
-      fireEvent.click(screen.getByRole('button', { name: 'Compress 3 PDFs' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
       await waitFor(() => {
         expect(start).toHaveBeenCalledTimes(index + 1)
@@ -89,7 +89,7 @@ describe('PDF-03 compress a PDF', () => {
         }
       })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Compress 3 PDFs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalledTimes(1)
@@ -102,7 +102,7 @@ describe('PDF-03 compress a PDF', () => {
 
     // Adding files again and Compress starts a second job; both stay in the queue.
     await addPdfs()
-    fireEvent.click(screen.getByRole('button', { name: 'Compress 3 PDFs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalledTimes(2)

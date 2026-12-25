@@ -87,7 +87,7 @@ describe('criterion DL-01: download a video from a link', () => {
     expect((radios[2] as HTMLInputElement).checked).toBe(true)
     expect(screen.getByRole('radio', { name: 'Video' }).getAttribute('aria-checked')).toBe('true')
 
-    fireEvent.click(screen.getByRole('button', { name: /^Download Full HD/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Download' }))
 
     await waitFor(() => {
       expect(startJob).toHaveBeenCalled()
@@ -199,7 +199,7 @@ describe('criterion DL-09: keep Downloads clean and show honest progress', () =>
     await openDownload()
     submitLink(LINK)
     await screen.findByText('How to build a stone wall that lasts')
-    fireEvent.click(screen.getByRole('button', { name: /Download Full HD/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Download' }))
 
     expect(await screen.findByText('42%')).toBeTruthy()
     expect(screen.getByText('2.1 MB/s · 1 min left')).toBeTruthy()
@@ -231,7 +231,7 @@ describe('criterion DL-04: download the audio only', () => {
     fireEvent.click(audio)
     expect(audio.checked).toBe(true)
 
-    fireEvent.click(screen.getByRole('button', { name: 'Download audio · 5 MB' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Download' }))
 
     await waitFor(() => {
       expect(startJob).toHaveBeenCalled()
@@ -251,7 +251,7 @@ describe('criterion DL-04: download the audio only', () => {
     submitLink(LINK)
     await screen.findByText('How to build a stone wall that lasts')
     chooseAudio()
-    fireEvent.click(screen.getByRole('button', { name: 'Download audio · 5 MB' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Download' }))
     await screen.findByRole('progressbar', { name: 'Download media progress' })
 
     // The field is empty and ready while the first download keeps running.
@@ -259,7 +259,7 @@ describe('criterion DL-04: download the audio only', () => {
 
     submitLink('https://vimeo.com/123456')
     await screen.findByText('How to build a stone wall that lasts')
-    fireEvent.click(screen.getByRole('button', { name: /^Download Full HD/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Download' }))
 
     await waitFor(() => {
       expect(startJob).toHaveBeenCalledTimes(2)
@@ -279,7 +279,7 @@ describe('criterion DL-04: download the audio only', () => {
     expect(radios).toHaveLength(1)
     expect((radios[0] as HTMLInputElement).value).toBe('audio-only')
     expect((radios[0] as HTMLInputElement).checked).toBe(true)
-    expect(screen.getByRole('button', { name: 'Download audio · 5 MB' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Download' })).toBeTruthy()
   })
 })
 
@@ -293,7 +293,7 @@ describe('criterion DL-08: one tool for a video or a sound', () => {
     chooseAudio()
     expect(qualityRadios().map((entry) => entry.value)).toEqual(['audio-only'])
     expect(radio('audio-only').checked).toBe(true)
-    expect(screen.getByRole('button', { name: 'Download audio · 5 MB' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Download' })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('radio', { name: 'Video' }))
     expect(radio('1080').checked).toBe(true)
@@ -319,7 +319,7 @@ describe('criterion DL-08: one tool for a video or a sound', () => {
     const { router } = await openDownload()
     submitLink(LINK)
     await screen.findByText('How to build a stone wall that lasts')
-    fireEvent.click(screen.getByRole('button', { name: /^Download Full HD/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Download' }))
     await screen.findByRole('progressbar', { name: 'Download media progress' })
 
     await act(async () => {
@@ -399,7 +399,7 @@ describe('criterion DL-05: choose quality and format', () => {
     expect(within(radio('2160').closest('label') as HTMLElement).queryByText('Recommended')).toBeNull()
   })
 
-  it('DL-05 criterion 3: choosing another quality changes the button to its name and size and sends its id', async () => {
+  it('DL-05 criterion 3: choosing another quality sends its id', async () => {
     const startJob = mockStartJob()
     mockAnalysis(ALL_QUALITIES)
     await openDownload()
@@ -408,7 +408,7 @@ describe('criterion DL-05: choose quality and format', () => {
     await screen.findByText('How to build a stone wall that lasts')
     fireEvent.click(radio('2160'))
 
-    const button = screen.getByRole('button', { name: 'Download 4K · 1.9 GB' })
+    const button = screen.getByRole('button', { name: 'Download' })
     fireEvent.click(button)
 
     await waitFor(() => {
@@ -431,7 +431,7 @@ describe('criterion DL-05: choose quality and format', () => {
     expect(screen.queryByRole('radio', { name: /^4K/ })).toBeNull()
     expect(screen.queryByRole('radio', { name: /^2K/ })).toBeNull()
     expect(screen.queryByRole('radio', { name: /^Full HD/ })).toBeNull()
-    expect(screen.getByRole('button', { name: 'Download HD · 150 MB' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Download' })).toBeTruthy()
   })
 
   it('DL-05 criterion: on a Mac and above 1080p a muted line says QuickTime cannot open it', async () => {
@@ -540,7 +540,7 @@ describe('criterion DL-03: get the extra part only when a site needs it', () => 
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(screen.queryByRole('button', { name: 'Download the extra part' })).toBeNull()
 
-    const button = screen.getByRole('button', { name: /^Download Full HD/ }) as HTMLButtonElement
+    const button = screen.getByRole('button', { name: 'Download' }) as HTMLButtonElement
     expect(button.disabled).toBe(false)
     fireEvent.click(button)
     await waitFor(() => {
@@ -610,7 +610,7 @@ describe('criterion DL-03: get the extra part only when a site needs it', () => 
     await screen.findByText('How to build a stone wall that lasts')
 
     fireEvent.click(radio('2160'))
-    fireEvent.click(screen.getByRole('button', { name: /^Download 4K/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Download' }))
     await waitFor(() => {
       expect(startJob).toHaveBeenCalledTimes(1)
     })
@@ -710,7 +710,7 @@ describe('criterion DL-FOLDER: Change picks the folder of this download', () => 
     expect(router.state.location.pathname).toBe('/tools/video/download-video')
 
     const startJob = mockStartJob()
-    fireEvent.click(screen.getByRole('button', { name: /^Download Full HD/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Download' }))
 
     await waitFor(() => {
       expect(startJob).toHaveBeenCalled()
@@ -873,7 +873,7 @@ describe('a new link starts over', () => {
     await openDownload()
     submitLink(LINK)
     await screen.findByText('How to build a stone wall that lasts')
-    fireEvent.click(screen.getByRole('button', { name: /^Download Full HD/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Download' }))
     expect(await screen.findByText(/^Done\./)).toBeTruthy()
 
     const input = screen.getByRole('textbox', { name: 'Link' })

@@ -76,7 +76,7 @@ export function CompressImagesPage() {
               void tool.start(options)
             }}
           >
-            {supported > 0 ? t('compress-images-cta', { count: supported }) : t('compress-images-cta-plain')}
+            {t('action-compress')}
           </Button>
         </Panel>
       </ToolLayout>

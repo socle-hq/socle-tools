@@ -63,6 +63,18 @@ tool-convert-audio-description = MP3, WAV, FLAC, AAC, OGG, atau M4A
 tool-download-video-name = Unduh media
 tool-download-video-description = Dari tautan video atau audio
 
+## The button that starts each tool
+
+action-merge = Gabungkan
+action-split = Pisahkan
+action-extract-pages = Ambil halaman
+action-compress = Kompres
+action-create-images = Buat gambar
+action-create-pdf = Buat PDF
+action-convert = Konversi
+action-resize = Ubah ukuran
+action-extract = Ekstrak
+
 ## Screens
 
 home-title = Beranda
@@ -107,8 +119,6 @@ format-flac = FLAC
 format-aac = AAC
 format-ogg = OGG
 
-convert-video-action = Konversi video
-
 compress-video-preset = Untuk apa videonya?
 compress-video-message = Untuk pesan
 compress-video-message-detail = Hingga 720p · WhatsApp, Telegram, Signal, Messenger
@@ -119,13 +129,10 @@ compress-video-size-detail = Hingga 720p · Discord, formulir dengan batas ukura
 compress-video-size-label = Ukuran dalam MB
 compress-video-lighter = File lebih kecil
 compress-video-lighter-detail = Dimensi gambar tidak berubah
-compress-video-action = Kompres video
 
 extract-audio-format = Format
-extract-audio-action = Ekstrak audio
 
 convert-audio-format = Format
-convert-audio-action = Konversi audio
 convert-audio-lossless-note = WAV dan FLAC tidak membuat suara lebih baik: bagian suara yang sudah hilang di file asli tidak bisa kembali.
 file-same-format = Sudah dalam format ini
 
@@ -163,10 +170,6 @@ download-speed = { $speed }/dtk
 download-time-left = { $time } lagi
 download-meta = { $site } · { $duration } · hingga { $quality }
 download-meta-audio = { $site } · { $duration } · hanya audio
-download-action = Unduh { $quality } · { $size }
-download-action-no-size = Unduh { $quality }
-download-action-audio = Unduh audio · { $size }
-download-action-audio-no-size = Unduh audio
 download-action-idle = Unduh
 error-link-unsupported = Tautan ini tidak bisa diunduh. Salin alamat halaman video, lalu coba lagi.
 error-link-private = Video ini bersifat privat atau sudah tidak tersedia. Pastikan video itu bisa dibuka di peramban Anda.
@@ -250,11 +253,6 @@ background = Latar belakang
 background-hint = Area transparan akan diberi warna ini.
 keep-metadata = Simpan info foto
 keep-metadata-hint = Mati: tanggal foto disimpan, lokasinya tidak. Nyala: semuanya disimpan, termasuk lokasi.
-convert-cta = { $count ->
-    [one] Konversi { $count } gambar
-   *[other] Konversi { $count } gambar
-  }
-convert-cta-plain = Konversi gambar
 
 compress-level = Tingkat
 level-light = Ringan
@@ -264,20 +262,10 @@ images-level-recommended-hint = Jauh lebih ringan, tampilan sama
 images-level-strong-hint = Ukuran terkecil, gambar kurang tajam
 allow-lossy-png = Perkecil lagi gambar PNG
 allow-lossy-png-hint = File jauh lebih kecil, tetapi gambar kehilangan beberapa warna.
-compress-images-cta = { $count ->
-    [one] Kompres { $count } gambar
-   *[other] Kompres { $count } gambar
-  }
-compress-images-cta-plain = Kompres gambar
 
 pdf-level-light-hint = Kualitas terbaik, file sedikit lebih kecil
 pdf-level-recommended-hint = Jauh lebih kecil, halaman tetap tajam
 pdf-level-strong-hint = Ukuran terkecil, gambar kurang tajam
-compress-pdf-cta = { $count ->
-    [one] Kompres { $count } PDF
-   *[other] Kompres { $count } PDF
-  }
-compress-pdf-cta-plain = Kompres PDF
 
 resize-by = Ubah ukuran berdasarkan
 resize-longest = Sisi terpanjang
@@ -290,19 +278,9 @@ do-not-enlarge = Jangan perbesar
 do-not-enlarge-hint = Gambar yang sudah lebih kecil dari ukuran pilihan Anda tidak berubah.
 unit-px = px
 unit-percent = %
-resize-cta = { $count ->
-    [one] Ubah ukuran { $count } gambar
-   *[other] Ubah ukuran { $count } gambar
-  }
-resize-cta-plain = Ubah ukuran gambar
 
 merge-options = Opsi
 merge-bookmarks = Tambahkan penanda untuk setiap file
-merge-cta = { $count ->
-    [one] Gabungkan { $count } PDF
-   *[other] Gabungkan { $count } PDF
-  }
-merge-cta-plain = Gabungkan PDF
 
 split-mode = Cara memisahkan
 split-every = Per halaman
@@ -314,19 +292,12 @@ pages-error-missing = { $pages ->
    *[other] PDF ini memiliki { $pages } halaman. Halaman { $page } tidak ada.
   }
 pages-error-format = Tulis halaman seperti ini: 1-3, 7, 10-12.
-split-cta-every = Pisahkan menjadi halaman
-split-cta-pages = Ambil halaman
 
 pdf-images-format = Format
 pdf-images-resolution = Resolusi
 dpi-72 = 72 dpi
 dpi-150 = 150 dpi
 dpi-300 = 300 dpi
-pdf-images-cta = { $count ->
-    [one] Buat { $count } gambar
-   *[other] Buat { $count } gambar
-  }
-pdf-images-cta-plain = Buat gambar
 
 page-size = Ukuran halaman
 page-size-a4 = A4
@@ -335,11 +306,6 @@ page-size-fit = Sesuaikan dengan gambar
 margins = Margin
 unit-mm = mm
 field-error-margin = Masukkan margin antara 0 dan 50 mm.
-images-pdf-cta = { $count ->
-    [one] Buat PDF dari { $count } gambar
-   *[other] Buat PDF dari { $count } gambar
-  }
-images-pdf-cta-plain = Buat PDF
 
 ## IMG-02
 
@@ -357,10 +323,6 @@ home-search-placeholder = Apa yang ingin Anda lakukan? Kompres, konversi, unduh�
 home-search-no-results = Belum ada alat untuk itu. Coba “kompres”, “konversi”, atau “unduh”.
 home-results-label = Alat yang sesuai
 home-common-tasks = Tugas umum
-home-shortcut-compress-pdf = Perkecil PDF
-home-shortcut-convert-images = Foto iPhone ke JPG
-home-shortcut-compress-video = Video yang mudah dikirim
-home-shortcut-download-video = Simpan video atau suara dari tautan
 home-looking-for = Mencari yang lain?
 home-browse-all = Telusuri semua alat
 

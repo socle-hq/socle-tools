@@ -16,7 +16,7 @@ describe('IMG-02 compress images', () => {
     expect(screen.getByRole('radio', { name: /Strong/ }).getAttribute('aria-checked')).toBe('false')
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: /^Compress \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -41,7 +41,7 @@ describe('IMG-02 compress images', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: /Strong/ }))
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: /^Compress \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -58,7 +58,7 @@ describe('IMG-02 compress images', () => {
 
     fireEvent.click(lossy)
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: /^Compress \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -103,7 +103,7 @@ describe('IMG-02 compress images', () => {
 
     expect(screen.getAllByText('Not supported yet. This format comes in a later version.')).toHaveLength(3)
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: 'Compress 2 images' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -116,7 +116,7 @@ describe('IMG-02 compress images', () => {
     await addImages()
 
     mockStartJob('failed', { code: 'image-too-large', args: { name: 'beach.jpg' } })
-    fireEvent.click(screen.getByRole('button', { name: /^Compress \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
 
     expect(
       await screen.findByText(
@@ -132,14 +132,14 @@ describe('a finished job message can be closed', () => {
     await addImages()
 
     mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: /^Compress \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
     expect(await screen.findByText(/^Done\./)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(screen.queryByText(/^Done\./)).toBeNull()
 
     await addImages()
     mockStartJob('failed', { code: 'file-damaged', args: {} })
-    fireEvent.click(screen.getByRole('button', { name: /^Compress \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
     expect(await screen.findByText('This job stopped')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(screen.queryByText('This job stopped')).toBeNull()

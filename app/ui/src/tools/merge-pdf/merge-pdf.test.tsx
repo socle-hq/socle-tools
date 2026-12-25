@@ -17,7 +17,7 @@ describe('PDF-01 merge PDFs', () => {
     expect(fileNames()).toEqual(['scan-contract.pdf', 'annex.pdf', 'report-2026.pdf'])
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: 'Merge 3 PDFs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Merge' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -40,7 +40,7 @@ describe('PDF-01 merge PDFs', () => {
     )
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: 'Merge 3 PDFs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Merge' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -53,7 +53,7 @@ describe('PDF-01 merge PDFs', () => {
     await addPdfs()
 
     mockStartJob('failed', { code: 'pdf-encrypted', args: { name: 'scan-contract.pdf' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Merge 3 PDFs' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Merge' }))
 
     await act(async () => {
       await router.navigate({ to: '/queue' })

@@ -42,7 +42,7 @@ describe('START-03 criterion 1: Home is one place to start', () => {
     renderApp('/')
     await screen.findByRole('heading', { name: HOME_HEADING })
 
-    const shortcut = screen.getByRole('link', { name: 'Save a video or a sound from a link' })
+    const shortcut = screen.getByRole('link', { name: 'Download media' })
     expect(shortcut.getAttribute('href')).toBe('/tools/video/download-video')
 
     fireEvent.click(shortcut)
@@ -176,7 +176,7 @@ describe('START-03 criterion 4: Back returns where a tool was opened from', () =
     renderApp('/')
     await screen.findByRole('heading', { name: HOME_HEADING })
 
-    fireEvent.click(screen.getByRole('link', { name: 'Make a PDF smaller' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Compress PDF' }))
 
     expect(await screen.findByRole('heading', { name: 'Compress PDF' })).toBeTruthy()
 

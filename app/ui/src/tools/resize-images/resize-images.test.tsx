@@ -7,7 +7,7 @@ afterEach(() => {
 })
 
 function resizeButton(): HTMLButtonElement {
-  return screen.getByRole('button', { name: /^Resize \d+ images$/ }) as HTMLButtonElement
+  return screen.getByRole('button', { name: 'Resize' }) as HTMLButtonElement
 }
 
 describe('IMG-03 resize images', () => {

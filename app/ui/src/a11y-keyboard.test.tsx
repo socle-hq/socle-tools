@@ -243,7 +243,7 @@ describe('criterion 1: every action is reachable with the keyboard, focus is vis
 
     const option = screen.getByRole('radio', { name: /Recommended/ })
     const change = screen.getByRole('button', { name: 'Change' })
-    const main = screen.getByRole('button', { name: 'Compress 3 PDFs' })
+    const main = screen.getByRole('button', { name: 'Compress' })
 
     expect(option.compareDocumentPosition(change) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(change.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

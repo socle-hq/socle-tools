@@ -20,7 +20,7 @@ describe('IMG-01 convert images', () => {
 
     fireEvent.change(quality, { target: { value: '70' } })
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: /^Convert \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -49,7 +49,7 @@ describe('IMG-01 convert images', () => {
 
     fireEvent.change(background, { target: { value: '#123456' } })
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: /^Convert \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -97,7 +97,7 @@ describe('IMG-01 convert images', () => {
 
     fireEvent.click(keep)
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: /^Convert \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -113,7 +113,7 @@ describe('IMG-01 convert images', () => {
     expect(screen.getAllByText('Already in this format').length).toBeGreaterThan(0)
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: /^Convert \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -142,7 +142,7 @@ describe('IMG-01 convert images', () => {
     await addImages()
 
     mockStartJob('failed', { code: 'image-format-unsupported', args: { name: 'photo.heic' } })
-    fireEvent.click(screen.getByRole('button', { name: /^Convert \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
     expect(
       await screen.findByText(
@@ -155,7 +155,7 @@ describe('IMG-01 convert images', () => {
     openTool('images', 'convert-images')
     await addImages()
 
-    fireEvent.click(screen.getByRole('button', { name: /^Convert \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
     expect(await screen.findByText(/\d+%/)).toBeTruthy()
     fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }))

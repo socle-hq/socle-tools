@@ -14,14 +14,14 @@ describe('criterion MEDIA-06: convert audio between MP3, WAV, FLAC, AAC, OGG and
     openTool('video', 'convert-audio')
     await screen.findByRole('heading', { name: 'Convert audio' })
 
-    expect((screen.getByRole('button', { name: 'Convert audio' }) as HTMLButtonElement).disabled).toBe(true)
+    expect((screen.getByRole('button', { name: 'Convert' }) as HTMLButtonElement).disabled).toBe(true)
 
     fireEvent.click(screen.getByRole('button', { name: 'Add audio files' }))
     expect(await screen.findByText('episode.mp3')).toBeTruthy()
 
     expect(screen.getByRole('radio', { name: 'MP3' }).getAttribute('aria-checked')).toBe('true')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Convert audio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
     await waitFor(() => {
       expect(startJob).toHaveBeenCalled()
@@ -56,7 +56,7 @@ describe('criterion MEDIA-06: convert audio between MP3, WAV, FLAC, AAC, OGG and
         await screen.findByText('episode.mp3')
       }
       fireEvent.click(screen.getByRole('radio', { name: label }))
-      fireEvent.click(screen.getByRole('button', { name: 'Convert audio' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
       await waitFor(() => {
         expect(startJob).toHaveBeenCalledTimes(index + 1)
@@ -74,7 +74,7 @@ describe('criterion MEDIA-06: convert audio between MP3, WAV, FLAC, AAC, OGG and
     expect(await screen.findByText('episode.mp3')).toBeTruthy()
     expect(screen.getByText('Already in this format')).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Convert audio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
     await waitFor(() => {
       expect(startJob).toHaveBeenCalled()

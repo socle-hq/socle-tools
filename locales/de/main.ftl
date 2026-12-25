@@ -63,6 +63,18 @@ tool-convert-audio-description = MP3, WAV, FLAC, AAC, OGG oder M4A
 tool-download-video-name = Medien herunterladen
 tool-download-video-description = Von einem Video- oder Audiolink
 
+## The button that starts each tool
+
+action-merge = Zusammenfügen
+action-split = Teilen
+action-extract-pages = Seiten extrahieren
+action-compress = Komprimieren
+action-create-images = Bilder erstellen
+action-create-pdf = PDF erstellen
+action-convert = Umwandeln
+action-resize = Größe ändern
+action-extract = Extrahieren
+
 ## Screens
 
 home-title = Start
@@ -107,8 +119,6 @@ format-flac = FLAC
 format-aac = AAC
 format-ogg = OGG
 
-convert-video-action = Video umwandeln
-
 compress-video-preset = Wofür ist das Video?
 compress-video-message = Für eine Nachricht
 compress-video-message-detail = Bis 720p · WhatsApp, Telegram, Signal, Messenger
@@ -119,13 +129,10 @@ compress-video-size-detail = Bis 720p · Discord, Formular mit Größenlimit
 compress-video-size-label = Größe in MB
 compress-video-lighter = Kleinere Datei
 compress-video-lighter-detail = Das Bild behält seine Maße
-compress-video-action = Video komprimieren
 
 extract-audio-format = Format
-extract-audio-action = Audio extrahieren
 
 convert-audio-format = Format
-convert-audio-action = Audio umwandeln
 convert-audio-lossless-note = WAV und FLAC machen den Klang nicht besser: Was in der Originaldatei fehlt, kommt nicht zurück.
 file-same-format = Bereits in diesem Format
 
@@ -163,10 +170,6 @@ download-speed = { $speed }/s
 download-time-left = { $time } verbleibend
 download-meta = { $site } · { $duration } · bis { $quality }
 download-meta-audio = { $site } · { $duration } · nur Audio
-download-action = { $quality } herunterladen · { $size }
-download-action-no-size = { $quality } herunterladen
-download-action-audio = Audio herunterladen · { $size }
-download-action-audio-no-size = Audio herunterladen
 download-action-idle = Herunterladen
 error-link-unsupported = Dieser Link kann nicht heruntergeladen werden. Kopieren Sie die Adresse der Videoseite und versuchen Sie es erneut.
 error-link-private = Dieses Video ist privat oder nicht mehr verfügbar. Prüfen Sie, ob es sich in Ihrem Browser öffnen lässt.
@@ -249,11 +252,6 @@ background = Hintergrund
 background-hint = Transparente Bereiche erhalten diese Farbe.
 keep-metadata = Angaben zum Foto behalten
 keep-metadata-hint = Aus: Das Aufnahmedatum bleibt, der Ort wird entfernt. Ein: Alles bleibt, auch der Ort.
-convert-cta = { $count ->
-    [one] { $count } Bild umwandeln
-   *[other] { $count } Bilder umwandeln
-  }
-convert-cta-plain = Bilder umwandeln
 
 compress-level = Stufe
 level-light = Leicht
@@ -263,20 +261,10 @@ images-level-recommended-hint = Viel kleiner, gleiches Aussehen
 images-level-strong-hint = Kleinste Größe, Bilder weniger scharf
 allow-lossy-png = PNG-Bilder noch kleiner machen
 allow-lossy-png-hint = Die Dateien werden viel kleiner, die Bilder verlieren aber einige Farben.
-compress-images-cta = { $count ->
-    [one] { $count } Bild komprimieren
-   *[other] { $count } Bilder komprimieren
-  }
-compress-images-cta-plain = Bilder komprimieren
 
 pdf-level-light-hint = Beste Qualität, Datei etwas kleiner
 pdf-level-recommended-hint = Viel kleiner, Seiten bleiben scharf
 pdf-level-strong-hint = Kleinste Größe, Bilder weniger scharf
-compress-pdf-cta = { $count ->
-    [one] { $count } PDF komprimieren
-   *[other] { $count } PDFs komprimieren
-  }
-compress-pdf-cta-plain = PDFs komprimieren
 
 resize-by = Größe ändern nach
 resize-longest = Längste Seite
@@ -289,19 +277,9 @@ do-not-enlarge = Nicht vergrößern
 do-not-enlarge-hint = Bilder, die schon kleiner als die gewählte Größe sind, bleiben unverändert.
 unit-px = px
 unit-percent = %
-resize-cta = { $count ->
-    [one] Größe von { $count } Bild ändern
-   *[other] Größe von { $count } Bildern ändern
-  }
-resize-cta-plain = Bildgröße ändern
 
 merge-options = Optionen
 merge-bookmarks = Pro Datei ein Lesezeichen hinzufügen
-merge-cta = { $count ->
-    [one] { $count } PDF zusammenfügen
-   *[other] { $count } PDFs zusammenfügen
-  }
-merge-cta-plain = PDFs zusammenfügen
 
 split-mode = Art der Teilung
 split-every = Seite für Seite
@@ -313,19 +291,12 @@ pages-error-missing = { $pages ->
    *[other] Dieses PDF hat { $pages } Seiten. Seite { $page } gibt es nicht.
   }
 pages-error-format = Schreiben Sie die Seiten so: 1-3, 7, 10-12.
-split-cta-every = In einzelne Seiten teilen
-split-cta-pages = Seiten extrahieren
 
 pdf-images-format = Format
 pdf-images-resolution = Auflösung
 dpi-72 = 72 dpi
 dpi-150 = 150 dpi
 dpi-300 = 300 dpi
-pdf-images-cta = { $count ->
-    [one] { $count } Bild erstellen
-   *[other] { $count } Bilder erstellen
-  }
-pdf-images-cta-plain = Bilder erstellen
 
 page-size = Seitengröße
 page-size-a4 = A4
@@ -334,11 +305,6 @@ page-size-fit = An Bild anpassen
 margins = Ränder
 unit-mm = mm
 field-error-margin = Geben Sie einen Rand zwischen 0 und 50 mm ein.
-images-pdf-cta = { $count ->
-    [one] PDF aus { $count } Bild erstellen
-   *[other] PDF aus { $count } Bildern erstellen
-  }
-images-pdf-cta-plain = PDF erstellen
 
 ## IMG-02
 
@@ -356,10 +322,6 @@ home-search-placeholder = Was möchten Sie tun? Komprimieren, herunterladen …
 home-search-no-results = Dafür gibt es noch kein Werkzeug. Probieren Sie „komprimieren“, „umwandeln“ oder „herunterladen“.
 home-results-label = Passende Werkzeuge
 home-common-tasks = Häufige Aufgaben
-home-shortcut-compress-pdf = PDF verkleinern
-home-shortcut-convert-images = iPhone-Fotos in JPG
-home-shortcut-compress-video = Video zum Verschicken verkleinern
-home-shortcut-download-video = Video oder Ton von einem Link speichern
 home-looking-for = Suchen Sie etwas anderes?
 home-browse-all = Alle Werkzeuge ansehen
 

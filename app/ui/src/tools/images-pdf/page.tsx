@@ -68,9 +68,7 @@ export function ImagesPdfPage() {
               void tool.start(options)
             }}
           >
-            {tool.files.length > 0
-              ? t('images-pdf-cta', { count: tool.files.length })
-              : t('images-pdf-cta-plain')}
+            {t('action-create-pdf')}
           </Button>
         </Panel>
       </ToolLayout>
