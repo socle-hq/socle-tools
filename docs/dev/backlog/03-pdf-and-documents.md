@@ -38,7 +38,7 @@ As a user, I split a PDF into parts or extract chosen pages, so that I keep only
 
 - Given a 20-page PDF, when I choose "Every page", then 20 one-page PDFs are written in a folder named after the file.
 - Given I type `1-3, 7, 10-12`, when I extract, then one PDF with those 7 pages is written.
-- Given `25` on a 20-page PDF, when I type it, then the field shows the error before I can start.
+- Given `25` on a 20-page PDF, when I type it and leave the field, then the field shows the error and I cannot start.
 
 Refs: PLAN §4 · ARCHITECTURE §5.4
 

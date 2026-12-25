@@ -9,11 +9,14 @@ interface DroppedFilesState {
   error: string | null
   /** True once a tool screen has taken the files, so a remount does not add them again. */
   delivered: boolean
+  /** The tool was picked on the drop screen: skipped files are not announced. */
+  toolChosen: boolean
   /** A file drag is over the window; drives the Home highlight. */
   dragging: boolean
   setFiles(files: ClassifiedFile[]): void
   setError(code: string): void
   assignToTool(toolId: string): void
+  openInTool(toolId: string): void
   markDelivered(): void
   setDragging(dragging: boolean): void
   clear(): void
@@ -26,6 +29,7 @@ export const useDroppedFilesStore = create<DroppedFilesState>((set) => ({
   toolId: null,
   error: null,
   delivered: false,
+  toolChosen: false,
   dragging: false,
   setFiles(files) {
     set({ files, error: null, toolId: null, delivered: false })
@@ -34,7 +38,10 @@ export const useDroppedFilesStore = create<DroppedFilesState>((set) => ({
     set({ files: [], error: code, toolId: null, delivered: false })
   },
   assignToTool(toolId) {
-    set({ toolId, delivered: false })
+    set({ toolId, delivered: false, toolChosen: false })
+  },
+  openInTool(toolId) {
+    set({ toolId, delivered: false, toolChosen: true })
   },
   markDelivered() {
     set({ delivered: true })
@@ -43,7 +50,7 @@ export const useDroppedFilesStore = create<DroppedFilesState>((set) => ({
     set({ dragging })
   },
   clear() {
-    set({ files: [], toolId: null, error: null, delivered: false, dragging: false })
+    set({ files: [], toolId: null, error: null, delivered: false, toolChosen: false, dragging: false })
   },
 }))
 

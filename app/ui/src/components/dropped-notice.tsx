@@ -6,17 +6,18 @@ import { fileName } from '@/lib/file-drop'
 import { useFluent } from '@/lib/i18n/context'
 import { dropOutcome, useDroppedFilesStore } from '@/lib/stores/dropped-files'
 
-// Shown on a tool screen when dropped files were skipped or could not be read (START-04).
+// Shown when files dropped on a tool screen were skipped or could not be read (START-04).
 // When every file was added, the list itself shows it: nothing is announced.
 export function DroppedNotice({ toolId }: { toolId: string | null }) {
   const { t } = useFluent()
   const files = useDroppedFilesStore((state) => state.files)
   const assignedToolId = useDroppedFilesStore((state) => state.toolId)
   const error = useDroppedFilesStore((state) => state.error)
+  const toolChosen = useDroppedFilesStore((state) => state.toolChosen)
   const clear = useDroppedFilesStore((state) => state.clear)
 
   const entry = toolId ? findTool(toolId) : undefined
-  if (!toolId || assignedToolId !== toolId || !entry) {
+  if (toolChosen || !toolId || assignedToolId !== toolId || !entry) {
     return null
   }
   if (error === null && files.length === 0) {

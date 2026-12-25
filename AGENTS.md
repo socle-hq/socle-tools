@@ -39,7 +39,7 @@ Read this before any work on Socle Tools: code, interface, documentation or desi
 
 - Colours: **Pine #0B4F4A + Pink #FF7AA2**, kept after exploring other accents. Do not reopen unless the maintainer asks.
 - One logo for the whole brand. A product is named "Socle" + a plain word ("Socle Tools") and uses the Socle Tools lockup in `app/ui/src/assets/brand/`. App icons carry no text. Brand files are never redrawn or recoloured in code.
-- The code is GPL-3.0-only; the names, logos and icons are not (`TRADEMARKS.md`). No logo of another brand is added to the repository.
+- The code is GPL-3.0; the names, logos and icons are not (`TRADEMARKS.md`). No logo of another brand is added to the repository.
 
 ## Design decisions
 

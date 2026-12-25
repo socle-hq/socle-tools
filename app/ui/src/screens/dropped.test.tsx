@@ -61,6 +61,21 @@ describe('START-04 criterion 2: a mix of images and videos suggests tools for ea
   })
 })
 
+describe('START-04: choosing a tool for dropped files shows no notice', () => {
+  it('opens the tool with the files it accepts and announces nothing', async () => {
+    resetStores()
+    renderApp('/')
+    await screen.findByRole('heading', { name: HOME_HEADING })
+
+    dropFiles('scan.pdf', 'photo.png')
+    fireEvent.click(await screen.findByRole('link', { name: /Compress PDF/ }))
+
+    expect(await screen.findByRole('heading', { name: 'Compress PDF' })).toBeTruthy()
+    expect(fileNames()).toEqual(['scan.pdf'])
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+})
+
 describe('dropped summary names the formats', () => {
   it('names one format, and lists mixed formats in the order they appear', async () => {
     resetStores()
