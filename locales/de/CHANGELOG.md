@@ -9,6 +9,6 @@ Die erste Version von Socle Tools.
 ### Neu
 
 - **PDF**: zusammenfügen, teilen, komprimieren, Seiten in Bilder und Bilder in ein PDF umwandeln.
-- **Bilder**: umwandeln (auch iPhone-Fotos), komprimieren, Größe ändern.
+- **Bilder**: umwandeln, komprimieren, Größe ändern.
 - **Video und Audio**: umwandeln, Videos komprimieren, Ton extrahieren.
 - **Herunterladen**: ein Video oder nur den Ton über einen Link speichern.

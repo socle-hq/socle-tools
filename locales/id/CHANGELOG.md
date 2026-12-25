@@ -9,6 +9,6 @@ Versi pertama Socle Tools.
 ### Baru
 
 - **PDF**: gabungkan, pisahkan, kompres, ubah halaman menjadi gambar dan gambar menjadi PDF.
-- **Gambar**: konversi (termasuk foto iPhone), kompres, ubah ukuran.
+- **Gambar**: konversi, kompres, ubah ukuran.
 - **Video dan audio**: konversi, kompres video, ekstrak suara.
 - **Unduhan**: simpan video atau audionya saja dari tautan.
