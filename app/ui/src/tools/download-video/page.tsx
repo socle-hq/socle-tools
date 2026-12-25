@@ -39,22 +39,6 @@ function qualityDetail(quality: DownloadQuality, translator: Translator): string
   })
 }
 
-function actionLabel(quality: DownloadQuality | null, translator: Translator): string {
-  if (!quality) {
-    return translator.t('download-action-idle')
-  }
-  const size = quality.sizeBytes === null ? null : formatBytes(quality.sizeBytes, translator)
-  if (quality.height === null) {
-    return size
-      ? translator.t('download-action-audio', { size })
-      : translator.t('download-action-audio-no-size')
-  }
-  const title = qualityTitle(quality, translator)
-  return size
-    ? translator.t('download-action', { quality: title, size })
-    : translator.t('download-action-no-size', { quality: title })
-}
-
 function messageFor(error: EngineError, translator: Translator): string {
   return translator.t(errorMessageKey(error.code), errorArgs(error))
 }
@@ -455,7 +439,7 @@ export function DownloadVideoPage() {
               }}
             >
               <Download className="size-4" aria-hidden />
-              {actionLabel(selected, translator)}
+              {t('download-action-idle')}
             </Button>
           </div>
         </Panel>

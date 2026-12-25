@@ -49,7 +49,7 @@ export function ExtractAudioPage() {
             }}
           >
             <AudioWaveform className="size-4" aria-hidden />
-            {t('extract-audio-action')}
+            {t('action-extract')}
           </Button>
         </Panel>
       </ToolLayout>

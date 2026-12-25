@@ -63,6 +63,18 @@ tool-convert-audio-description = MP3, WAV, FLAC, AAC, OGG or M4A
 tool-download-video-name = Download media
 tool-download-video-description = From a video or audio link
 
+## The button that starts each tool
+
+action-merge = Merge
+action-split = Split
+action-extract-pages = Extract pages
+action-compress = Compress
+action-create-images = Create images
+action-create-pdf = Create PDF
+action-convert = Convert
+action-resize = Resize
+action-extract = Extract
+
 ## Screens
 
 home-title = Home
@@ -107,8 +119,6 @@ format-flac = FLAC
 format-aac = AAC
 format-ogg = OGG
 
-convert-video-action = Convert video
-
 compress-video-preset = What is the video for?
 compress-video-message = For a message
 compress-video-message-detail = Up to 720p · WhatsApp, Telegram, Signal, Messenger
@@ -119,13 +129,10 @@ compress-video-size-detail = Up to 720p · Discord, a form with a size limit
 compress-video-size-label = Size in MB
 compress-video-lighter = Smaller file
 compress-video-lighter-detail = The picture keeps its dimensions
-compress-video-action = Compress video
 
 extract-audio-format = Format
-extract-audio-action = Extract audio
 
 convert-audio-format = Format
-convert-audio-action = Convert audio
 convert-audio-lossless-note = WAV and FLAC do not make the sound better: what the original file lost does not come back.
 file-same-format = Already in this format
 
@@ -163,10 +170,6 @@ download-speed = { $speed }/s
 download-time-left = { $time } left
 download-meta = { $site } · { $duration } · up to { $quality }
 download-meta-audio = { $site } · { $duration } · audio only
-download-action = Download { $quality } · { $size }
-download-action-no-size = Download { $quality }
-download-action-audio = Download audio · { $size }
-download-action-audio-no-size = Download audio
 download-action-idle = Download
 error-link-unsupported = This link cannot be downloaded. Copy the address of the video page and try again.
 error-link-private = This video is private or no longer available. Check that it opens in your browser.
@@ -250,11 +253,6 @@ background = Background
 background-hint = Transparent areas use this colour.
 keep-metadata = Keep photo details
 keep-metadata-hint = Off: the date taken is kept, not the location. On: everything is kept, location included.
-convert-cta = { $count ->
-    [one] Convert { $count } image
-   *[other] Convert { $count } images
-  }
-convert-cta-plain = Convert images
 
 compress-level = Level
 level-light = Light
@@ -264,20 +262,10 @@ images-level-recommended-hint = Much lighter, same look
 images-level-strong-hint = Smallest size, images less sharp
 allow-lossy-png = Make PNG images even smaller
 allow-lossy-png-hint = The files are much smaller, but the images lose a few colours.
-compress-images-cta = { $count ->
-    [one] Compress { $count } image
-   *[other] Compress { $count } images
-  }
-compress-images-cta-plain = Compress images
 
 pdf-level-light-hint = Best quality, file a little smaller
 pdf-level-recommended-hint = Much smaller, pages stay sharp
 pdf-level-strong-hint = Smallest size, images less sharp
-compress-pdf-cta = { $count ->
-    [one] Compress { $count } PDF
-   *[other] Compress { $count } PDFs
-  }
-compress-pdf-cta-plain = Compress PDFs
 
 resize-by = Resize by
 resize-longest = Longest side
@@ -290,19 +278,9 @@ do-not-enlarge = Do not enlarge
 do-not-enlarge-hint = Images already smaller than the size you choose stay as they are.
 unit-px = px
 unit-percent = %
-resize-cta = { $count ->
-    [one] Resize { $count } image
-   *[other] Resize { $count } images
-  }
-resize-cta-plain = Resize images
 
 merge-options = Options
 merge-bookmarks = Add a bookmark per file
-merge-cta = { $count ->
-    [one] Merge { $count } PDF
-   *[other] Merge { $count } PDFs
-  }
-merge-cta-plain = Merge PDFs
 
 split-mode = How to split
 split-every = Page by page
@@ -314,19 +292,12 @@ pages-error-missing = { $pages ->
    *[other] This PDF has { $pages } pages. Page { $page } does not exist.
   }
 pages-error-format = Write the pages like this: 1-3, 7, 10-12.
-split-cta-every = Split into pages
-split-cta-pages = Extract pages
 
 pdf-images-format = Format
 pdf-images-resolution = Resolution
 dpi-72 = 72 dpi
 dpi-150 = 150 dpi
 dpi-300 = 300 dpi
-pdf-images-cta = { $count ->
-    [one] Make { $count } image
-   *[other] Make { $count } images
-  }
-pdf-images-cta-plain = Make images
 
 page-size = Page size
 page-size-a4 = A4
@@ -335,11 +306,6 @@ page-size-fit = Fit image
 margins = Margins
 unit-mm = mm
 field-error-margin = Enter a margin between 0 and 50 mm.
-images-pdf-cta = { $count ->
-    [one] Create a PDF from { $count } image
-   *[other] Create a PDF from { $count } images
-  }
-images-pdf-cta-plain = Create PDF
 
 ## IMG-02
 
@@ -357,10 +323,6 @@ home-search-placeholder = What do you want to do? Compress, convert, download…
 home-search-no-results = No tool for that yet. Try “compress”, “convert” or “download”.
 home-results-label = Matching tools
 home-common-tasks = Common tasks
-home-shortcut-compress-pdf = Make a PDF smaller
-home-shortcut-convert-images = iPhone photos to JPG
-home-shortcut-compress-video = A video that’s easy to send
-home-shortcut-download-video = Save a video or a sound from a link
 home-looking-for = Looking for something else?
 home-browse-all = Browse all tools
 

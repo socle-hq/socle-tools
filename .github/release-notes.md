@@ -28,7 +28,7 @@ This version doesn't have an Apple or Microsoft certificate yet, so Windows and 
 **Mac**
 
 1. Open the `.dmg` and drag **Socle Tools** to **Applications**.
-2. Open **Terminal** (Applications > Utilities), paste this line and press Return:
+2. Open **Applications**, type **Terminal** and open it. Paste this line and press Return:
 
    ```
    xattr -dr com.apple.quarantine "/Applications/Socle Tools.app"

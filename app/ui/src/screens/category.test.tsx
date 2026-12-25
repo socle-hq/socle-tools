@@ -64,7 +64,7 @@ describe('START-15 criterion 3: Download video opens from Home and from a tool l
     resetStores()
     const home = renderApp('/')
 
-    fireEvent.click(await screen.findByRole('link', { name: 'Save a video or a sound from a link' }))
+    fireEvent.click(await screen.findByRole('link', { name: 'Download media' }))
     expect(await screen.findByRole('heading', { name: 'Download media' })).toBeTruthy()
     home.unmount()
 

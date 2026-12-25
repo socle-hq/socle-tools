@@ -16,7 +16,7 @@ describe('PDF-04 turn PDF pages into images', () => {
     expect(screen.getByRole('radio', { name: '150 dpi' }).getAttribute('aria-checked')).toBe('true')
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: 'Make 20 images' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Create images' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()
@@ -41,7 +41,7 @@ describe('PDF-04 turn PDF pages into images', () => {
     fireEvent.change(quality, { target: { value: '70' } })
 
     const start = mockStartJob('done')
-    fireEvent.click(screen.getByRole('button', { name: 'Make 20 images' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Create images' }))
 
     await waitFor(() => {
       expect(start).toHaveBeenCalled()

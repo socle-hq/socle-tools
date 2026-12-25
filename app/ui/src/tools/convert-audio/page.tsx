@@ -67,7 +67,7 @@ export function ConvertAudioPage() {
             }}
           >
             <Music className="size-4" aria-hidden />
-            {t('convert-audio-action')}
+            {t('action-convert')}
           </Button>
         </Panel>
       </ToolLayout>

@@ -14,14 +14,14 @@ describe('criterion MEDIA-01: convert a video to MP4, MOV, MKV, AVI or WEBM', ()
     openTool('video', 'convert-video')
     await screen.findByRole('heading', { name: 'Convert video' })
 
-    expect((screen.getByRole('button', { name: 'Convert video' }) as HTMLButtonElement).disabled).toBe(true)
+    expect((screen.getByRole('button', { name: 'Convert' }) as HTMLButtonElement).disabled).toBe(true)
 
     fireEvent.click(screen.getByRole('button', { name: 'Add videos' }))
     expect(await screen.findByText('clip.mov')).toBeTruthy()
 
     expect(screen.getByRole('radio', { name: 'MP4' }).getAttribute('aria-checked')).toBe('true')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Convert video' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
     await waitFor(() => {
       expect(startJob).toHaveBeenCalled()
@@ -55,7 +55,7 @@ describe('criterion MEDIA-01: convert a video to MP4, MOV, MKV, AVI or WEBM', ()
         await screen.findByText('clip.mov')
       }
       fireEvent.click(screen.getByRole('radio', { name: label }))
-      fireEvent.click(screen.getByRole('button', { name: 'Convert video' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
 
       await waitFor(() => {
         expect(startJob).toHaveBeenCalledTimes(index + 1)
@@ -75,6 +75,6 @@ describe('criterion MEDIA-01: convert a video to MP4, MOV, MKV, AVI or WEBM', ()
     }
 
     expect(await screen.findByText('No video yet. Add one to start.')).toBeTruthy()
-    expect((screen.getByRole('button', { name: 'Convert video' }) as HTMLButtonElement).disabled).toBe(true)
+    expect((screen.getByRole('button', { name: 'Convert' }) as HTMLButtonElement).disabled).toBe(true)
   })
 })

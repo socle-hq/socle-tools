@@ -94,7 +94,7 @@ describe('criterion JOB-01: follow every job in the queue', () => {
     const { router } = renderApp('/tools/images/convert-images')
     await screen.findByRole('heading', { name: 'Convert images' })
     await addImages()
-    fireEvent.click(screen.getByRole('button', { name: /^Convert \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Convert' }))
     await waitFor(() => {
       expect(useJobsStore.getState().jobs).toHaveLength(1)
     })
@@ -107,7 +107,7 @@ describe('criterion JOB-01: follow every job in the queue', () => {
     })
     await screen.findByRole('heading', { name: 'Compress images' })
     await addImages()
-    fireEvent.click(screen.getByRole('button', { name: /^Compress \d+ images$/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Compress' }))
     await waitFor(() => {
       expect(useJobsStore.getState().jobs).toHaveLength(2)
     })

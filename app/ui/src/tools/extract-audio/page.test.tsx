@@ -14,14 +14,14 @@ describe('criterion MEDIA-03: extract the audio of a video', () => {
     openTool('video', 'extract-audio')
     await screen.findByRole('heading', { name: 'Extract audio' })
 
-    expect((screen.getByRole('button', { name: 'Extract audio' }) as HTMLButtonElement).disabled).toBe(true)
+    expect((screen.getByRole('button', { name: 'Extract' }) as HTMLButtonElement).disabled).toBe(true)
 
     fireEvent.click(screen.getByRole('button', { name: 'Add videos' }))
     expect(await screen.findByText('interview.mp4')).toBeTruthy()
 
     expect(screen.getByRole('radio', { name: 'MP3' }).getAttribute('aria-checked')).toBe('true')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Extract audio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Extract' }))
 
     await waitFor(() => {
       expect(startJob).toHaveBeenCalled()
@@ -53,7 +53,7 @@ describe('criterion MEDIA-03: extract the audio of a video', () => {
         await screen.findByText('interview.mp4')
       }
       fireEvent.click(screen.getByRole('radio', { name: label }))
-      fireEvent.click(screen.getByRole('button', { name: 'Extract audio' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Extract' }))
 
       await waitFor(() => {
         expect(startJob).toHaveBeenCalledTimes(index + 1)
@@ -69,7 +69,7 @@ describe('criterion MEDIA-03: extract the audio of a video', () => {
     expect(await screen.findByText('interview.mp4')).toBeTruthy()
 
     mockStartJob('failed', { code: 'no-audio-track', args: { name: 'interview.mp4' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Extract audio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Extract' }))
 
     expect(
       await screen.findByText('interview.mp4 has no sound to extract. Choose a video with sound.'),

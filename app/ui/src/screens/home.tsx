@@ -9,10 +9,10 @@ import { useFluent } from '@/lib/i18n/context'
 import { useDroppedFilesStore } from '@/lib/stores/dropped-files'
 
 const SHORTCUTS = [
-  { toolId: 'compress-pdf', labelKey: 'home-shortcut-compress-pdf', icon: Shrink },
-  { toolId: 'convert-images', labelKey: 'home-shortcut-convert-images', icon: ArrowLeftRight },
-  { toolId: 'compress-video', labelKey: 'home-shortcut-compress-video', icon: Film },
-  { toolId: 'download-video', labelKey: 'home-shortcut-download-video', icon: Download },
+  { toolId: 'compress-pdf', icon: Shrink },
+  { toolId: 'convert-images', icon: ArrowLeftRight },
+  { toolId: 'compress-video', icon: Film },
+  { toolId: 'download-video', icon: Download },
 ] as const
 
 export function HomeScreen() {
@@ -79,14 +79,7 @@ export function HomeScreen() {
           if (!entry) {
             return null
           }
-          return (
-            <ShortcutChip
-              key={shortcut.toolId}
-              entry={entry}
-              labelKey={shortcut.labelKey}
-              icon={shortcut.icon}
-            />
-          )
+          return <ShortcutChip key={shortcut.toolId} entry={entry} icon={shortcut.icon} />
         })}
       </div>
 
@@ -103,15 +96,7 @@ export function HomeScreen() {
   )
 }
 
-function ShortcutChip({
-  entry,
-  labelKey,
-  icon: Icon,
-}: {
-  entry: ToolEntry
-  labelKey: string
-  icon: LucideIcon
-}) {
+function ShortcutChip({ entry, icon: Icon }: { entry: ToolEntry; icon: LucideIcon }) {
   const { t } = useFluent()
 
   return (
@@ -121,7 +106,7 @@ function ShortcutChip({
       className="inline-flex h-[34px] items-center gap-2 rounded-full bg-surface px-3.5 text-sm font-medium shadow-[0_0_0_1px_var(--border)] transition-[box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_var(--border-strong),var(--shadow-sm)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <Icon className="size-4 text-primary" aria-hidden />
-      {t(labelKey)}
+      {t(entry.tool.nameKey)}
     </Link>
   )
 }

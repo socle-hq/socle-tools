@@ -71,7 +71,7 @@ As a user, I pick the quality and format among those available, so that I save s
 
 - Given a pasted link, when it is analysed, then a "Quality" list shows each resolution the video offers, from the highest (for example 4K 2160p, 2K 1440p) to the lowest (480p), each with its common name, its resolution, its format and an estimated size, then "Audio only" last.
 - Given the list, when it first shows, then the best quality up to Full HD (1080p) is selected and marked "Recommended", and the lowest video quality is marked "Smallest video".
-- Given I choose another quality, when the choice changes, then the download button shows it with its size ("Download 4K · 1.9 GB").
+- Given I choose another quality, when I click Download, then that quality is downloaded; its size is in the list, not on the button.
 - Given a quality the video does not offer, when the list is built, then it is not shown; sizes are labelled as estimates.
 - Given a Mac and 2K or 4K selected, when I look under the list, then a line says QuickTime cannot open this quality and most other players can.
 

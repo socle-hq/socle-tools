@@ -33,7 +33,7 @@ File names are the same in every version; the release page says which version it
 ## macOS
 
 1. Open the `.dmg` and drag **Socle Tools** to **Applications**.
-2. Open **Terminal** (in **Applications > Utilities**).
+2. Open **Applications**, type **Terminal** and open it.
 3. Copy this line, paste it in Terminal and press Return:
 
    ```
