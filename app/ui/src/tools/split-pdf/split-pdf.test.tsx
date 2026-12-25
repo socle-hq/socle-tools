@@ -74,11 +74,33 @@ describe('PDF-02 split a PDF or extract pages', () => {
 
     fireEvent.click(screen.getByRole('radio', { name: 'Choose pages' }))
     fireEvent.change(screen.getByLabelText('Pages to extract'), { target: { value: '25' } })
+    fireEvent.blur(screen.getByLabelText('Pages to extract'))
 
     await waitFor(() => {
       expect(screen.getByText('This PDF has 20 pages. Page 25 does not exist.')).toBeTruthy()
     })
     expect((screen.getByRole('button', { name: 'Extract pages' }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('shows no error until the pages field is left or Enter is pressed', async () => {
+    openTool('pdf', 'split-pdf')
+    await addPdfs('Add a PDF')
+    fireEvent.click(screen.getByRole('radio', { name: 'Choose pages' }))
+
+    const field = screen.getByLabelText('Pages to extract')
+    expect(field.getAttribute('aria-invalid')).toBeNull()
+
+    fireEvent.change(field, { target: { value: '1-' } })
+    expect(field.getAttribute('aria-invalid')).toBeNull()
+
+    fireEvent.blur(field)
+    expect(field.getAttribute('aria-invalid')).toBe('true')
+
+    fireEvent.change(field, { target: { value: '3-' } })
+    expect(field.getAttribute('aria-invalid')).toBeNull()
+
+    fireEvent.keyDown(field, { key: 'Enter' })
+    expect(field.getAttribute('aria-invalid')).toBe('true')
   })
 
   it('a failed page count leaves the format check and the job reports the real error', async () => {

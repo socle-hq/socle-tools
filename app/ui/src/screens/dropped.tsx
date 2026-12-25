@@ -28,7 +28,7 @@ export function DroppedScreen() {
   const navigate = useNavigate()
   const files = useDroppedFilesStore((state) => state.files)
   const error = useDroppedFilesStore((state) => state.error)
-  const assignToTool = useDroppedFilesStore((state) => state.assignToTool)
+  const openInTool = useDroppedFilesStore((state) => state.openInTool)
   const clear = useDroppedFilesStore((state) => state.clear)
 
   const groups = KIND_ORDER.map((kind) => {
@@ -125,7 +125,7 @@ export function DroppedScreen() {
                   category={entry.category}
                   tool={entry.tool}
                   variant="row"
-                  onSelect={() => assignToTool(entry.tool.id)}
+                  onSelect={() => openInTool(entry.tool.id)}
                 />
               ))}
             </div>

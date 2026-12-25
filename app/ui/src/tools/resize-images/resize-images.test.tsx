@@ -90,6 +90,7 @@ describe('IMG-03 resize images', () => {
     const field = screen.getByLabelText('Longest side')
     for (const bad of ['12.5', '0', '30001']) {
       fireEvent.change(field, { target: { value: bad } })
+      fireEvent.blur(field)
       expect(screen.getByText('Enter a whole number between 1 and 30000.')).toBeTruthy()
       expect(resizeButton().disabled).toBe(true)
     }

@@ -1,4 +1,4 @@
-import { useId, useRef, type ReactNode } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 function nextOptionIndex(key: string, index: number, total: number): number | null {
@@ -157,7 +157,10 @@ export function TextField({
   disabled,
   maxLength,
 }: TextFieldProps) {
-  const describedBy = error || hint ? `${id}-message` : undefined
+  // An error waits until the field is left or Enter is pressed, so an untouched or half-typed value is never red.
+  const [checked, setChecked] = useState(false)
+  const shownError = checked ? error : null
+  const describedBy = shownError || hint ? `${id}-message` : undefined
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -168,7 +171,7 @@ export function TextField({
         className={cn(
           'flex h-10 items-center gap-2 rounded-md border border-input bg-surface px-3 shadow-sm',
           'transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/20',
-          error && 'border-destructive focus-within:border-destructive focus-within:ring-destructive/20',
+          shownError && 'border-destructive focus-within:border-destructive focus-within:ring-destructive/20',
           disabled && 'opacity-45',
         )}
       >
@@ -176,20 +179,29 @@ export function TextField({
           id={id}
           value={value}
           onChange={(event) => {
+            setChecked(false)
             onChange(event.target.value)
+          }}
+          onBlur={() => {
+            setChecked(true)
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              setChecked(true)
+            }
           }}
           inputMode={inputMode}
           disabled={disabled}
           maxLength={maxLength}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={shownError ? true : undefined}
           aria-describedby={describedBy}
           className="min-w-0 flex-1 border-0 bg-transparent text-foreground outline-none"
         />
         {suffix ? <span className="text-sm text-muted-foreground">{suffix}</span> : null}
       </div>
-      {error ? (
+      {shownError ? (
         <span id={`${id}-message`} className="text-sm text-destructive-text">
-          {error}
+          {shownError}
         </span>
       ) : hint ? (
         <span id={`${id}-message`} className="text-sm text-muted-foreground">

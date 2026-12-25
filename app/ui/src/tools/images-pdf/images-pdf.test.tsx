@@ -78,6 +78,7 @@ describe('PDF-05 turn images into a PDF', () => {
 
     await addImages()
     fireEvent.change(screen.getByLabelText('Margins'), { target: { value: '5.5' } })
+    fireEvent.blur(screen.getByLabelText('Margins'))
     expect(screen.getByText('Enter a margin between 0 and 50 mm.')).toBeTruthy()
     expect(create().disabled).toBe(true)
 
