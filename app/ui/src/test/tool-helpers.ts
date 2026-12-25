@@ -13,6 +13,13 @@ export async function addImages(): Promise<void> {
   await screen.findByText('IMG_4012.HEIC')
 }
 
+/** Adds the named pictures instead of the sample ones. */
+export async function addImagesNamed(...names: string[]): Promise<void> {
+  vi.spyOn(api, 'pick_files').mockResolvedValue(names.map((name) => `/home/you/Pictures/${name}`))
+  fireEvent.click(await screen.findByRole('button', { name: 'Add images' }))
+  await screen.findByText(names[0])
+}
+
 export async function addPdfs(label: 'Add PDFs' | 'Add a PDF' = 'Add PDFs'): Promise<void> {
   fireEvent.click(await screen.findByRole('button', { name: label }))
   await screen.findByText('report-2026.pdf')

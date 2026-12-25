@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { api } from '@/lib/api/api'
-import { addImages, mockStartJob, openTool, startInput } from '@/test/tool-helpers'
+import { addImages, addImagesNamed, mockStartJob, openTool, startInput } from '@/test/tool-helpers'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -64,6 +64,29 @@ describe('IMG-02 compress images', () => {
       expect(start).toHaveBeenCalled()
     })
     expect(startInput(start).options).toMatchObject({ lossy_png: true })
+  })
+
+  it('offers the PNG option only when there is a PNG', async () => {
+    openTool('images', 'compress-images')
+    await screen.findByRole('heading', { name: 'Compress images' })
+    expect(screen.queryByRole('switch')).toBeNull()
+
+    await addImagesNamed('beach.jpg')
+    expect(screen.queryByRole('switch')).toBeNull()
+    expect(screen.getByRole('radio', { name: /Strong/ })).toBeTruthy()
+
+    await addImagesNamed('logo.png')
+    expect(screen.getByRole('switch', { name: 'Make PNG images even smaller' })).toBeTruthy()
+    expect(screen.getByRole('radio', { name: /Strong/ })).toBeTruthy()
+  })
+
+  it('offers the level for PNG files alone only once they may lose colours', async () => {
+    openTool('images', 'compress-images')
+    await addImagesNamed('logo.png')
+    expect(screen.queryByRole('radio', { name: /Strong/ })).toBeNull()
+
+    fireEvent.click(screen.getByRole('switch', { name: 'Make PNG images even smaller' }))
+    expect(screen.getByRole('radio', { name: /Strong/ })).toBeTruthy()
   })
 
   it('leaves out the pictures the engine cannot compress and says so on those files', async () => {

@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { FileList } from '@/components/tool/file-list'
 import { JobStatus } from '@/components/tool/job-status'
 import { OutputRow, Panel, ToolLayout } from '@/components/tool/tool-page'
-import { RadioCards, Switch, type RadioCardOption } from '@/components/tool/controls'
+import { FieldGroup, RadioCards, Switch, type RadioCardOption } from '@/components/tool/controls'
 import { useToolJob } from '@/components/tool/use-tool-job'
 import type { CompressLevel, CompressOptions } from '@/lib/bindings'
 import { useFluent } from '@/lib/i18n/context'
@@ -22,6 +22,9 @@ export function CompressImagesPage() {
   const [level, setLevel] = useState<CompressLevel>('recommended')
   const [lossyPng, setLossyPng] = useState(false)
   const supported = tool.supported.length
+  const pngCount = tool.supported.filter((file) => file.format === 'png').length
+  // The level changes nothing for a PNG kept lossless.
+  const usesLevel = lossyPng || pngCount === 0 || pngCount < supported
 
   const levels: RadioCardOption<CompressLevel>[] = [
     { value: 'recommended', label: t('level-recommended'), hint: t('images-level-recommended-hint') },
@@ -44,20 +47,26 @@ export function CompressImagesPage() {
             onRemove={tool.removeFile}
           />
         </Panel>
-        <Panel title={t('compress-level')}>
-          <RadioCards<CompressLevel>
-            label={t('compress-level')}
-            value={level}
-            options={levels}
-            onChange={setLevel}
-            columns={2}
-          />
-          <Switch
-            label={t('allow-lossy-png')}
-            hint={t('allow-lossy-png-hint')}
-            checked={lossyPng}
-            onChange={setLossyPng}
-          />
+        <Panel>
+          {pngCount > 0 ? (
+            <Switch
+              label={t('allow-lossy-png')}
+              hint={t('allow-lossy-png-hint')}
+              checked={lossyPng}
+              onChange={setLossyPng}
+            />
+          ) : null}
+          {usesLevel ? (
+            <FieldGroup title={t('compress-level')}>
+              <RadioCards<CompressLevel>
+                label={t('compress-level')}
+                value={level}
+                options={levels}
+                onChange={setLevel}
+                columns={2}
+              />
+            </FieldGroup>
+          ) : null}
           <OutputRow outputFolder={tool.outputFolder} onChoose={tool.chooseOutputFolder} />
           <JobStatus job={tool.job} onCancel={() => void tool.cancel()} onDismiss={tool.dismiss} />
           <Button

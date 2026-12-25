@@ -14,6 +14,10 @@ import { useFluent } from '@/lib/i18n/context'
 const FORMATS: Format[] = ['jpg', 'png', 'webp', 'avif', 'tiff', 'bmp']
 const LOSSY_FORMATS: Format[] = ['jpg', 'avif']
 const BACKGROUND_FORMATS: Format[] = ['jpg', 'bmp']
+/** The engine writes photo details in these formats only. */
+const DETAILS_FORMATS: Format[] = ['jpg', 'png', 'webp']
+/** The detected formats whose pictures can have transparent areas. */
+const TRANSPARENT_INPUTS: ReadonlySet<string> = new Set(['png', 'webp', 'avif', 'tiff', 'gif'])
 
 // The engine names a JPEG `jpeg`; the target the screen writes is `jpg`. Every other target keeps
 // the engine's name.
@@ -39,7 +43,9 @@ export function ConvertImagesPage() {
   const [background, setBackground] = useState('#ffffff')
 
   const lossy = LOSSY_FORMATS.includes(format)
-  const usesBackground = BACKGROUND_FORMATS.includes(format)
+  const usesBackground =
+    BACKGROUND_FORMATS.includes(format) &&
+    tool.supported.some((file) => file.format !== null && TRANSPARENT_INPUTS.has(file.format))
   const supported = tool.supported.length
   const options: ConvertOptions = {
     format,
@@ -102,12 +108,14 @@ export function ConvertImagesPage() {
               <span className="text-sm text-muted-foreground">{t('background-hint')}</span>
             </div>
           ) : null}
-          <Switch
-            label={t('keep-metadata')}
-            hint={t('keep-metadata-hint')}
-            checked={keepMetadata}
-            onChange={setKeepMetadata}
-          />
+          {DETAILS_FORMATS.includes(format) ? (
+            <Switch
+              label={t('keep-metadata')}
+              hint={t('keep-metadata-hint')}
+              checked={keepMetadata}
+              onChange={setKeepMetadata}
+            />
+          ) : null}
           <OutputRow outputFolder={tool.outputFolder} onChoose={tool.chooseOutputFolder} />
           <JobStatus job={tool.job} onCancel={() => void tool.cancel()} onDismiss={tool.dismiss} />
           <Button
