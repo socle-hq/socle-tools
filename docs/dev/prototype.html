@@ -370,7 +370,6 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .dr-files li{display:flex;align-items:center;gap:20px;height:36px;padding:0 14px 0 22px}
 .dr-files .icon{width:16px;height:16px;flex:none;color:var(--muted-foreground)}
 .dr-files b{flex:1;min-width:0;font-weight:500;font-size:var(--text-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dr-files li span{flex:none;font-size:var(--text-sm)}
 .drop.active{border-color:var(--border-strong);border-style:solid;background:var(--surface)}
 .drop.active .d-ico{background:var(--primary-soft);color:var(--primary-soft-foreground)}
 
@@ -1078,17 +1077,17 @@ S.home={nav:'home',label:'Home',note:'<b>Home.</b> One place to start: drop file
  <span class="browse">Looking for something else? <button data-go="browse">Browse all tools</button></span>
 </div>`};
 /* Files dropped: the row says what arrived, the names open on demand and scroll inside, so the tools never move far down */
-const dropFiles=(list)=>`<ul class="dr-files" id="dr-files" tabindex="0" aria-label="Files">${list.map(([i,n,m])=>`<li>${ic(i)}<b title="${n}">${n}</b><span>${m}</span></li>`).join('')}</ul>`;
+const dropFiles=(list)=>`<ul class="dr-files" id="dr-files" tabindex="0" aria-label="Files">${list.map(([i,n])=>`<li>${ic(i)}<b title="${n}">${n}</b></li>`).join('')}</ul>`;
 const dropRow=(title,sub,icon,list=null,open=false)=>`<div class="drop ready"><div class="dr-head"><span class="st">${ic(icon)}</span><div class="f"><b title="${title}">${title}</b><span>${sub}</span></div>${list?`<button class="btn btn-ghost btn-sm jtoggle" type="button" aria-expanded="${open}" aria-controls="dr-files"><span class="t-show">Show files</span><span class="t-hide">Hide files</span>${ic('chev')}</button>`:''}</div>${list?(open?dropFiles(list):dropFiles(list).replace('<ul ','<ul hidden ')):''}</div>`;
 const dropPage=(row,groups,alert='')=>`<div class="page"><div class="pick">
  <div class="ph"><h1>What do you want to do?</h1><span class="spacer"></span><button class="btn btn-ghost" data-go="home">${ic('x')}Cancel</button></div>
  ${row}${alert?`<div class="alert warn">${ic('alert')}<div><span>${alert}</span></div></div>`:''}
  ${groups.map(([label,tools])=>`${label?`<div class="section-label">${label}</div>`:''}<div class="tools list">${tools.map(card).join('')}</div>`).join('')}</div></div>`;
-const DROP_PDFS=['scan-contract','report-2026','invoice-0921','Contrat de location appartement Lyon 2026 signé par les deux parties','annex-a','annex-b','minutes-march','minutes-april','minutes-may','quote-kitchen','quote-bathroom','insurance-home','insurance-car','payslip-01','payslip-02','payslip-03','payslip-04','payslip-05','tax-notice-2025','school-form','train-tickets','warranty-fridge','manual-camera','recipe-book'].map((n,k)=>['file',n+'.pdf',(k*7%23+12)%24+2+' pages']);
-const DROP_PHOTOS=Array.from({length:14},(_,k)=>['image','IMG_40'+(12+k)+(k<10?'.HEIC':'.JPG'),k<10?'HEIC':'JPG']);
+const DROP_PDFS=['scan-contract','report-2026','invoice-0921','Contrat de location appartement Lyon 2026 signé par les deux parties','annex-a','annex-b','minutes-march','minutes-april','minutes-may','quote-kitchen','quote-bathroom','insurance-home','insurance-car','payslip-01','payslip-02','payslip-03','payslip-04','payslip-05','tax-notice-2025','school-form','train-tickets','warranty-fridge','manual-camera','recipe-book'].map(n=>['file',n+'.pdf']);
+const DROP_PHOTOS=Array.from({length:14},(_,k)=>['image','IMG_40'+(12+k)+(k<10?'.HEIC':'.JPG')]);
 const pdfTools=TOOLS.pdf.slice(0,4),imageTools=[TOOLS.pdf[4],...TOOLS.images];
 S.dropped={nav:'home',label:'Files dropped',note:'<b>Files dropped.</b> Three PDFs were dropped on Home: one quiet row says what arrived, and the tools that fit follow in the same column. Files of one kind need no heading (START-04).',html:()=>dropPage(dropRow('3 files ready','3 PDFs','file',DROP_PDFS.slice(0,3)),[['',pdfTools]])};
-S['dropped-one']={nav:'home',label:'Files dropped · one file',note:'<b>One file.</b> The row shows its name; there is no list to open.',html:()=>dropPage(dropRow('scan-contract.pdf','PDF · 14 pages','file'),[['',pdfTools]])};
+S['dropped-one']={nav:'home',label:'Files dropped · one file',note:'<b>One file.</b> The row shows its name; there is no list to open.',html:()=>dropPage(dropRow('scan-contract.pdf','1 PDF','file'),[['',pdfTools]])};
 S['dropped-many']={nav:'home',label:'Files dropped · many files',note:'<b>Many files.</b> 24 PDFs take the same room as three: the names stay folded, so the tools do not move.',html:()=>dropPage(dropRow('24 files ready','24 PDFs','file',DROP_PDFS),[['',pdfTools]])};
 S['dropped-many-open']={nav:'home',label:'Files dropped · list open',note:'<b>List open.</b> Show files opens the names. The list scrolls inside the row, so the tools stay on the screen however many files there are.',html:()=>dropPage(dropRow('24 files ready','24 PDFs','file',DROP_PDFS,true),[['',pdfTools]])};
 S['dropped-mixed']={nav:'home',label:'Files dropped · mixed',note:'<b>Several kinds.</b> A heading per kind says which files each list of tools is for. Files that cannot be opened are named, two at most, then counted.',html:()=>dropPage(dropRow('38 files ready','24 PDFs · 14 images (HEIC, JPG)','file',[...DROP_PDFS,...DROP_PHOTOS]),[['For the 24 PDFs',pdfTools],['For the 14 images',imageTools]],'Socle Tools could not open Scans, notes.pages and 5 more. Drop files rather than folders, and check that each file still opens.')};
