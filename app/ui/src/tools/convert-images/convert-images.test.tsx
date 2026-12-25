@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { addImages, mockStartJob, openTool, startInput } from '@/test/tool-helpers'
+import { addImages, addImagesNamed, mockStartJob, openTool, startInput } from '@/test/tool-helpers'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -55,6 +55,32 @@ describe('IMG-01 convert images', () => {
       expect(start).toHaveBeenCalled()
     })
     expect(startInput(start).options).toMatchObject({ format: 'bmp', background: '#123456' })
+  })
+
+  it('offers the background only when a picture can have transparent areas', async () => {
+    openTool('images', 'convert-images')
+    await screen.findByRole('heading', { name: 'Convert images' })
+    expect(screen.queryByLabelText('Background')).toBeNull()
+
+    await addImagesNamed('photo.heic')
+    expect(screen.queryByLabelText('Background')).toBeNull()
+
+    await addImagesNamed('logo.png')
+    expect(screen.getByLabelText('Background')).toBeTruthy()
+  })
+
+  it('offers to keep the photo details only for formats that can hold them', async () => {
+    openTool('images', 'convert-images')
+    await screen.findByRole('heading', { name: 'Convert images' })
+
+    for (const name of ['JPG', 'PNG', 'WEBP']) {
+      fireEvent.click(screen.getByRole('radio', { name }))
+      expect(screen.getByRole('switch', { name: 'Keep photo details' })).toBeTruthy()
+    }
+    for (const name of ['AVIF', 'TIFF', 'BMP']) {
+      fireEvent.click(screen.getByRole('radio', { name }))
+      expect(screen.queryByRole('switch', { name: 'Keep photo details' })).toBeNull()
+    }
   })
 
   it('IMG-01 criterion 3: Keep metadata is off by default and sent as keep_metadata', async () => {

@@ -43,7 +43,8 @@ export function ResizeImagesPage() {
   const options: ResizeOptions = {
     mode: ENGINE_MODES[mode],
     value: amount,
-    do_not_enlarge: doNotEnlarge,
+    // A percentage above 100 asks to enlarge.
+    do_not_enlarge: mode !== 'percent' && doNotEnlarge,
     format: null,
     quality: 85,
   }
@@ -83,12 +84,14 @@ export function ResizeImagesPage() {
             suffix={mode === 'percent' ? t('unit-percent') : t('unit-px')}
             inputMode="numeric"
           />
-          <Switch
-            label={t('do-not-enlarge')}
-            hint={t('do-not-enlarge-hint')}
-            checked={doNotEnlarge}
-            onChange={setDoNotEnlarge}
-          />
+          {mode === 'percent' ? null : (
+            <Switch
+              label={t('do-not-enlarge')}
+              hint={t('do-not-enlarge-hint')}
+              checked={doNotEnlarge}
+              onChange={setDoNotEnlarge}
+            />
+          )}
           <OutputRow outputFolder={tool.outputFolder} onChoose={tool.chooseOutputFolder} />
           <JobStatus job={tool.job} onCancel={() => void tool.cancel()} onDismiss={tool.dismiss} />
           <Button
