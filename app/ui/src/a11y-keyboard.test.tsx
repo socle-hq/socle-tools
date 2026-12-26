@@ -187,7 +187,7 @@ describe('criterion 1: every action is reachable with the keyboard, focus is vis
     fireEvent.click(await screen.findByRole('button', { name: 'Choose files' }))
 
     expect(await screen.findByRole('heading', { name: 'What do you want to do?' })).toBeTruthy()
-    expect(screen.getByText('scan.pdf')).toBeTruthy()
+    expect(screen.getByText('1 file ready')).toBeTruthy()
   })
 
   it('reaches Cancel, Retry and Show in folder in the queue with the focus ring', async () => {
