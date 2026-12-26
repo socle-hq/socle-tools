@@ -97,14 +97,15 @@ describe('START-04: many dropped files', () => {
     expect(screen.queryByRole('list', { name: 'Files' })).toBeNull()
   })
 
-  it('shows the name of a single file, with no list to open', async () => {
+  it('shows the name of a single file under the count, with no list to open', async () => {
     resetStores()
     renderApp('/')
     await screen.findByRole('heading', { name: HOME_HEADING })
 
     dropFiles('scan.pdf')
 
-    expect(await screen.findByText('scan.pdf')).toBeTruthy()
+    expect(await screen.findByText('1 file ready')).toBeTruthy()
+    expect(screen.getByText('scan.pdf')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Show files' })).toBeNull()
   })
 
