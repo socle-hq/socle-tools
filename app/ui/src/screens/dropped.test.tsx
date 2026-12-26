@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { api } from '@/lib/api/api'
 import { mockApi } from '@/lib/api/mock'
@@ -53,7 +53,7 @@ describe('START-04 criterion 2: a mix of images and videos suggests tools for ea
     dropFiles('sea.jpg', 'logo.png', 'phone.heic', 'clip.mp4', 'holiday.mov')
 
     expect(await screen.findByRole('heading', { name: 'What do you want to do?' })).toBeTruthy()
-    expect(screen.getByText('3 images (JPG, PNG, HEIC) · 2 videos (MP4, MOV)')).toBeTruthy()
+    expect(screen.getByText('3 images · 2 videos')).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'For the 3 images' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'For the 2 videos' })).toBeTruthy()
     expect(screen.getByRole('link', { name: /Convert images/ })).toBeTruthy()
@@ -74,6 +74,49 @@ describe('START-04: choosing a tool for dropped files shows no notice', () => {
     expect(await screen.findByRole('heading', { name: 'Compress PDF' })).toBeTruthy()
     expect(fileNames()).toEqual(['scan.pdf'])
     expect(screen.queryByRole('status')).toBeNull()
+  })
+})
+
+describe('START-04: many dropped files', () => {
+  it('keeps the names folded, then lists them all on demand', async () => {
+    resetStores()
+    renderApp('/')
+    await screen.findByRole('heading', { name: HOME_HEADING })
+
+    const names = Array.from({ length: 24 }, (_, index) => `scan-${index + 1}.pdf`)
+    dropFiles(...names)
+
+    expect(await screen.findByText('24 files ready')).toBeTruthy()
+    expect(screen.queryByRole('list', { name: 'Files' })).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show files' }))
+    const list = screen.getByRole('list', { name: 'Files' })
+    expect(within(list).getAllByRole('listitem')).toHaveLength(24)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hide files' }))
+    expect(screen.queryByRole('list', { name: 'Files' })).toBeNull()
+  })
+
+  it('shows the name of a single file, with no list to open', async () => {
+    resetStores()
+    renderApp('/')
+    await screen.findByRole('heading', { name: HOME_HEADING })
+
+    dropFiles('scan.pdf')
+
+    expect(await screen.findByText('scan.pdf')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Show files' })).toBeNull()
+  })
+
+  it('names two unsupported files, then counts the others', async () => {
+    resetStores()
+    renderApp('/')
+    await screen.findByRole('heading', { name: HOME_HEADING })
+
+    dropFiles('a.txt', 'b.txt', 'c.txt', 'd.txt', 'scan.pdf', 'report.pdf')
+
+    expect(await screen.findByText(/not supported yet: a\.txt, b\.txt and 2 more\./)).toBeTruthy()
+    expect(screen.getByText('2 files ready')).toBeTruthy()
   })
 })
 

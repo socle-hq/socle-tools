@@ -365,6 +365,8 @@ dropped-files-ready = { $count ->
     [one] 1 Datei bereit
    *[other] { $count } Dateien bereit
   }
+dropped-show-files = Dateien anzeigen
+dropped-hide-files = Dateien ausblenden
 dropped-kind-pdf = { $count ->
     [one] 1 PDF
    *[other] { $count } PDFs
