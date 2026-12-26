@@ -354,6 +354,22 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 .drop{border:1.5px dashed var(--border-strong);border-radius:var(--radius-2xl);padding:26px 28px;display:flex;align-items:center;gap:18px;background:var(--surface);transition:all var(--duration-base) var(--ease-out)}
 .drop .d-ico{width:46px;height:46px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary-soft-foreground);flex:none}
 .drop b{display:block;font-size:var(--text-base);font-weight:600}.drop span{color:var(--muted-foreground)}
+/* Files dropped: one column, and the files in a quiet row like the tools under it */
+.pick{display:flex;flex-direction:column;gap:22px;max-width:640px}
+.drop.ready{display:block;padding:0;border:0;border-radius:var(--radius-lg);box-shadow:0 0 0 1px var(--border);overflow:hidden}
+.dr-head{display:flex;align-items:center;gap:var(--space-3);padding:12px 14px}
+.dr-head .f{flex:1;min-width:0}.dr-head .f b,.dr-head .f span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-head .f span{display:block;font-size:var(--text-sm)}
+.dr-head .jtoggle span{color:inherit}.dr-head .st{color:var(--primary-soft-foreground)}
+.dr-head .jtoggle{flex:none;gap:6px;margin-right:calc(var(--space-3) * -1);color:var(--muted-foreground)}.dr-head .jtoggle:hover{color:var(--foreground)}
+.dr-head .jtoggle .icon{margin:0;transition:transform var(--duration-base) var(--ease-out)}
+.dr-head .jtoggle[aria-expanded="true"] .icon{transform:rotate(180deg)}
+.jtoggle .t-hide,.jtoggle[aria-expanded="true"] .t-show{display:none}.jtoggle[aria-expanded="true"] .t-hide{display:inline}
+.dr-files{max-height:212px;overflow-y:auto;border-top:1px solid var(--border);padding:6px 0;margin:0;list-style:none}
+.dr-files[hidden]{display:none}
+.dr-files li{display:flex;align-items:center;gap:20px;height:36px;padding:0 14px 0 22px}
+.dr-files .icon{width:16px;height:16px;flex:none;color:var(--muted-foreground)}
+.dr-files b{flex:1;min-width:0;font-weight:500;font-size:var(--text-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drop.active{border-color:var(--border-strong);border-style:solid;background:var(--surface)}
 .drop.active .d-ico{background:var(--primary-soft);color:var(--primary-soft-foreground)}
 
@@ -1060,15 +1076,23 @@ S.home={nav:'home',label:'Home',note:'<b>Home.</b> One place to start: drop file
  </div>
  <span class="browse">Looking for something else? <button data-go="browse">Browse all tools</button></span>
 </div>`};
-S.dropped={nav:'home',label:'Files dropped',note:'<b>Files dropped.</b> Three PDFs and two photos were dropped on Home: the app suggests the tools that fit each kind. A folder dropped with them is named as unreadable; files of a kind no tool handles are listed the same way (START-04).',html:()=>`<div class="page">
+/* Files dropped: the row says what arrived, the names open on demand and scroll inside, so the tools never move far down */
+const dropFiles=(list)=>`<ul class="dr-files" id="dr-files" tabindex="0" aria-label="Files">${list.map(([i,n])=>`<li>${ic(i)}<b title="${n}">${n}</b></li>`).join('')}</ul>`;
+const dropRow=(title,sub,icon,list=null,open=false)=>`<div class="drop ready"><div class="dr-head"><span class="st">${ic(icon)}</span><div class="f"><b title="${title}">${title}</b><span>${sub}</span></div>${list?`<button class="btn btn-ghost btn-sm jtoggle" type="button" aria-expanded="${open}" aria-controls="dr-files"><span class="t-show">Show files</span><span class="t-hide">Hide files</span>${ic('chev')}</button>`:''}</div>${list?(open?dropFiles(list):dropFiles(list).replace('<ul ','<ul hidden ')):''}</div>`;
+const dropPage=(row,groups,alert='')=>`<div class="page"><div class="pick">
  <div class="ph"><h1>What do you want to do?</h1><span class="spacer"></span><button class="btn btn-ghost" data-go="home">${ic('x')}Cancel</button></div>
- <div class="drop active"><div class="d-ico">${ic('upload','lg')}</div><div><b>5 files ready</b><span>3 PDFs · 2 images (HEIC)</span></div></div>
- <div class="alert warn">${ic('alert')}<div><span>Socle Tools could not open Scans. Drop files rather than folders, and check that each file still opens.</span></div></div>
- <div class="section-label">For the 3 PDFs</div><div class="tools list">${TOOLS.pdf.map(card).join('')}</div>
- <div class="section-label">For the 2 images</div><div class="tools list">${[TOOLS.pdf[4],TOOLS.images[0],TOOLS.images[1],TOOLS.images[2]].map(card).join('')}</div></div>`};
-S['dropped-empty']={nav:'home',label:'Files dropped · empty',note:'<b>Files dropped, nothing yet.</b> The screen dropped files open on, when nothing was added.',html:()=>`<div class="page">
- <div class="ph"><h1>What do you want to do?</h1><span class="spacer"></span><button class="btn btn-ghost" data-go="home">${ic('x')}Cancel</button></div>
- <div class="drop"><div class="d-ico">${ic('upload','lg')}</div><div><b>Drop files anywhere in the window to see the tools that fit them.</b><span>Socle Tools opens PDFs, images, video and audio.</span></div></div></div>`};
+ ${row}${alert?`<div class="alert warn">${ic('alert')}<div><span>${alert}</span></div></div>`:''}
+ ${groups.map(([label,tools])=>`${label?`<div class="section-label">${label}</div>`:''}<div class="tools list">${tools.map(card).join('')}</div>`).join('')}</div></div>`;
+const DROP_PDFS=['scan-contract','report-2026','invoice-0921','Contrat de location appartement Lyon 2026 signé par les deux parties','annex-a','annex-b','minutes-march','minutes-april','minutes-may','quote-kitchen','quote-bathroom','insurance-home','insurance-car','payslip-01','payslip-02','payslip-03','payslip-04','payslip-05','tax-notice-2025','school-form','train-tickets','warranty-fridge','manual-camera','recipe-book'].map(n=>['file',n+'.pdf']);
+const DROP_PHOTOS=Array.from({length:14},(_,k)=>['image','IMG_40'+(12+k)+(k<10?'.HEIC':'.JPG')]);
+const pdfTools=TOOLS.pdf.slice(0,4),imageTools=[TOOLS.pdf[4],...TOOLS.images];
+S.dropped={nav:'home',label:'Files dropped',note:'<b>Files dropped.</b> Three PDFs were dropped on Home: one quiet row says what arrived, and the tools that fit follow in the same column. Files of one kind need no heading (START-04).',html:()=>dropPage(dropRow('3 files ready','3 PDFs','file',DROP_PDFS.slice(0,3)),[['',pdfTools]])};
+S['dropped-one']={nav:'home',label:'Files dropped · one file',note:'<b>One file.</b> The row shows its name; there is no list to open.',html:()=>dropPage(dropRow('scan-contract.pdf','1 PDF','file'),[['',pdfTools]])};
+S['dropped-many']={nav:'home',label:'Files dropped · many files',note:'<b>Many files.</b> 24 PDFs take the same room as three: the names stay folded, so the tools do not move.',html:()=>dropPage(dropRow('24 files ready','24 PDFs','file',DROP_PDFS),[['',pdfTools]])};
+S['dropped-many-open']={nav:'home',label:'Files dropped · list open',note:'<b>List open.</b> Show files opens the names. The list scrolls inside the row, so the tools stay on the screen however many files there are.',html:()=>dropPage(dropRow('24 files ready','24 PDFs','file',DROP_PDFS,true),[['',pdfTools]])};
+S['dropped-mixed']={nav:'home',label:'Files dropped · mixed',note:'<b>Several kinds.</b> A heading per kind says which files each list of tools is for. Files that cannot be opened are named, two at most, then counted.',html:()=>dropPage(dropRow('38 files ready','24 PDFs · 14 images','file',[...DROP_PDFS,...DROP_PHOTOS]),[['For the 24 PDFs',pdfTools],['For the 14 images',imageTools]],'Socle Tools could not open Scans, notes.pages and 5 more. Drop files rather than folders, and check that each file still opens.')};
+S['dropped-all']={nav:'home',label:'Files dropped · every kind',note:'<b>Every kind at once.</b> With several kinds the second line only counts them, so it always fits: four kinds at most. Formats are named when there is one kind, as in "14 images (HEIC, JPG)".',html:()=>dropPage(dropRow('47 files ready','24 PDFs · 14 images · 6 videos · 3 audio files','file',[...DROP_PDFS,...DROP_PHOTOS,...['holiday','birthday','interview','demo','concert','garden'].map(n=>['film',n+'.mp4']),...['episode-1','episode-2','voice-memo'].map(n=>['audio',n+'.mp3'])]),[['For the 24 PDFs',pdfTools],['For the 14 images',imageTools],['For the 6 videos',TOOLS.video.slice(0,3)],['For the 3 audio files',[TOOLS.video[3]]]])};
+S['dropped-empty']={nav:'home',label:'Files dropped · empty',note:'<b>Files dropped, nothing yet.</b> The screen dropped files open on, when nothing was added.',html:()=>dropPage(`<div class="drop"><div class="d-ico">${ic('upload','lg')}</div><div><b>Drop files anywhere in the window to see the tools that fit them.</b><span>Socle Tools opens PDFs, images, video and audio.</span></div></div>`,[])};
 const catPage=(k,label,i,nav,description)=>({nav,label,note:`<b>${label}.</b> The category page from the sidebar.`,html:()=>`<div class="page"><div class="ph"><h1>${label}</h1></div><div class="tools list">${TOOLS[k].map(card).join('')}</div></div>`});
 S['cat-pdf']=catPage('pdf','PDF','file','cat-pdf','Merge, split, compress and convert PDFs.');S['cat-images']=catPage('images','Images','image','cat-images','Convert, compress and resize photos.');S['cat-video']=catPage('video','Video and audio','film','cat-video','Convert, compress or save a video from a link, and extract its sound.');
 S.browse={nav:'',label:'All tools',note:'<b>All tools.</b> Every tool in this version, by category, reached from Home’s “Browse all tools”.',html:()=>`<div class="page"><div class="ph"><h1>All tools</h1></div>
@@ -1342,7 +1366,7 @@ S['convert-audio']={nav:'cat-video',label:'Convert audio',note:'<b>Convert audio
   <div class="panel">${seg('Format',['MP3','WAV','FLAC','AAC','OGG','M4A'],0)}<span class="hint">WAV and FLAC do not make the sound better: what the original file lost does not come back.</span>${outRow()}<button class="btn btn-primary wfull" data-go="queue">${ic('music')}Convert</button></div></div></div>`};
 
 const GROUPS=[
- ['Start',['welcome','splash','home','dropped','dropped-empty','browse','palette']],
+ ['Start',['welcome','splash','home','dropped','dropped-one','dropped-many','dropped-many-open','dropped-mixed','dropped-all','dropped-empty','browse','palette']],
  ['PDF',['cat-pdf','compress-pdf','compress-pdf-empty','compress-pdf-running','compress-pdf-done','compress-pdf-notice','split-pdf','merge-pdf','pdf-images','images-pdf']],
  ['Images',['cat-images','convert-images','compress-images','resize-images']],
  ['Video and audio',['cat-video','convert-video','compress-video','compress-video-error','extract-audio','convert-audio']],

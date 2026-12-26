@@ -70,6 +70,7 @@ As a user, I drop files anywhere in the window and see the tools that fit them, 
 
 - Given I drop three PDFs on Home, when they are classified, then PDF tools are suggested and choosing one opens it with the three files.
 - Given I drop a mix of images and videos, when they are classified, then tools for each kind are suggested with the number of files concerned.
+- Given I drop many files, when they are classified, then one row says how many are ready and counts each kind, with the formats when there is one kind; Show files opens their names in a list that scrolls inside the row. A single file shows its name, and files that cannot be used are named, two at most, then counted.
 - Given I drop a file no tool supports, when it is classified, then a message says which kinds of files are supported.
 - Given a tool screen is open, when I drop files on it, then compatible files are added and incompatible ones are listed as skipped in a notice; when every file was added, no notice appears, the list shows them. Choosing a tool after a drop on Home shows no notice either.
 

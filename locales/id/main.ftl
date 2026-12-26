@@ -366,6 +366,8 @@ dropped-files-ready = { $count ->
     [one] 1 file siap
    *[other] { $count } file siap
   }
+dropped-show-files = Tampilkan file
+dropped-hide-files = Sembunyikan file
 dropped-kind-pdf = { $count ->
     [one] 1 PDF
    *[other] { $count } PDF

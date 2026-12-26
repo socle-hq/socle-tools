@@ -1,7 +1,6 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import {
   ArrowUpRight,
-  AudioWaveform,
   Ban,
   ChevronDown,
   ChevronRight,
@@ -9,9 +8,7 @@ import {
   CircleCheck,
   Clock,
   FileText,
-  Film,
   FolderOpen,
-  Image,
   Info,
   RotateCcw,
   X,
@@ -29,6 +26,7 @@ import { kindOfPath } from '@/lib/file-kind'
 import { formatBytes } from '@/lib/format-bytes'
 import { useFluent } from '@/lib/i18n/context'
 import type { Translator } from '@/lib/i18n/messages'
+import { KIND_ICONS } from '@/lib/kind-icons'
 import { openReport } from '@/lib/report'
 import { fileName, middleName, outputFolders, remainingMinutes, rowTitle, type OutputFolder } from './format'
 import { TruncatedText } from '@/components/ui/truncated-text'
@@ -46,14 +44,6 @@ interface JobRowProps {
 
 const VISIBLE_OUTPUTS = 3
 const VISIBLE_FILES = 5
-
-const KIND_ICONS: Record<FileKind, LucideIcon> = {
-  pdf: FileText,
-  image: Image,
-  video: Film,
-  audio: AudioWaveform,
-  other: FileText,
-}
 
 const KIND_LABEL_KEYS: Record<FileKind, string> = {
   pdf: 'queue-kind-pdf',
