@@ -22,7 +22,6 @@ export function DroppedFilesRow({ files, summary }: { files: ClassifiedFile[]; s
   const single = files.length === 1
   const sameKind = files.every((file) => file.kind === first.kind)
   const Icon = sameKind ? KIND_ICONS[first.kind] : FileText
-  const title = single ? fileName(first.path) : t('dropped-files-ready', { count: files.length })
 
   return (
     <div
@@ -34,10 +33,10 @@ export function DroppedFilesRow({ files, summary }: { files: ClassifiedFile[]; s
           <Icon className="size-4" aria-hidden />
         </span>
         <span className="min-w-0 flex-1">
-          <b className="block font-semibold">
-            <TruncatedText className="block">{title}</TruncatedText>
-          </b>
-          <TruncatedText className="block text-sm text-muted-foreground">{summary}</TruncatedText>
+          <b className="block font-semibold">{t('dropped-files-ready', { count: files.length })}</b>
+          <TruncatedText className="block text-sm text-muted-foreground">
+            {single ? fileName(first.path) : summary}
+          </TruncatedText>
         </span>
         {single ? null : (
           <Button
