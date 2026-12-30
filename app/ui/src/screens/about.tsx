@@ -107,7 +107,7 @@ export function AboutScreen() {
   return (
     <div className="flex flex-col gap-4">
       <section className="flex flex-col gap-4 rounded-2xl bg-surface p-5 shadow-[0_0_0_1px_var(--border)]">
-        <img src={lockup} alt={t('app-name')} className="h-[26px] w-fit" />
+        <img src={lockup} alt={t('app-name')} className="h-[26px] w-auto self-start" />
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <div className="flex min-w-0 flex-col gap-0.5">
             {version !== null ? (
