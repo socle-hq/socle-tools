@@ -37,7 +37,7 @@ rfd = "0.18.0"
 infer = "0.22.0"
 process-wrap = { version = "11.0.0", default-features = false }
 quote = "1.0.47"
-rusqlite = { version = "0.43.0", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 # ring is the TLS crypto provider: aws-lc-rs, rustls' default, carries the OpenSSL licence.
 rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
 schemars = "1.2.3"
