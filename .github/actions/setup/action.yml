@@ -48,7 +48,7 @@ runs:
           const tools = Object.entries(CARGO_TOOLS).map(([tool, { version }]) => tool + '@' + version)
           console.log('tools=' + tools.join(','))
         " >> "$GITHUB_OUTPUT"
-    - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
+    - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
       with:
         tool: ${{ steps.licence-tools.outputs.tools }}
     # dav1d's assembly for Intel needs NASM, which the Intel macOS runners do not have.
